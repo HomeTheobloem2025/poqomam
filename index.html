@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 ¡Aprende Poqomam Jugando! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Fredoka', sans-serif; min-height: 100vh; background: linear-gradient(-45deg, #FFDEE9, #B5FFFC, #FFE5B4, #C9B6FF, #A8E6CF, #FFD3B6); background-size: 400% 400%; animation: rainbowBG 12s ease infinite; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; overflow-x: hidden; position: relative; }
+        @keyframes rainbowBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .decoracion { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+        .decor-item { position: absolute; font-size: 40px; animation: flotar 6s ease-in-out infinite; opacity: 0.85; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15)); }
+        @keyframes flotar { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-25px) rotate(5deg); } }
+        @keyframes flotarLento { 0%, 100% { transform: translateY(0) translateX(0); } 50% { transform: translateY(-30px) translateX(15px); } }
+        .d1 { top: 5%; left: 5%; animation-delay: 0s; font-size: 55px; }
+        .d2 { top: 15%; right: 8%; animation-delay: 1s; font-size: 60px; animation-name: flotarLento; }
+        .d3 { bottom: 10%; left: 8%; animation-delay: 2s; font-size: 50px; }
+        .d4 { bottom: 15%; right: 5%; animation-delay: 0.5s; font-size: 65px; animation-name: flotarLento; }
+        .d5 { top: 40%; left: 2%; animation-delay: 1.5s; font-size: 45px; }
+        .d6 { top: 50%; right: 2%; animation-delay: 2.5s; font-size: 50px; }
+        .d7 { top: 25%; left: 45%; animation-delay: 0.8s; font-size: 38px; }
+        .d8 { bottom: 30%; right: 40%; animation-delay: 1.8s; font-size: 42px; }
+        .d9 { top: 70%; left: 30%; animation-delay: 2.2s; font-size: 48px; }
+        .d10 { top: 8%; left: 70%; animation-delay: 1.2s; font-size: 52px; }
+        .titulo-principal { font-family: 'Baloo 2', cursive; font-size: clamp(38px, 7vw, 85px); font-weight: 800; text-align: center; margin-bottom: 15px; position: relative; z-index: 3; line-height: 1.1; letter-spacing: 2px; background: linear-gradient(90deg, #FF6B9D, #FFB347, #FFD93D, #6BCB77, #4D96FF, #9B5DE5, #FF6B9D); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brillarTitulo 4s linear infinite; filter: drop-shadow(3px 3px 0 rgba(255,255,255,0.9)) drop-shadow(5px 5px 10px rgba(0,0,0,0.15)); }
+        @keyframes brillarTitulo { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+        .subtitulo { font-family: 'Fredoka', sans-serif; font-size: clamp(16px, 2.5vw, 24px); color: #6B4E9B; font-weight: 600; text-align: center; margin-bottom: 40px; z-index: 3; position: relative; background: rgba(255, 255, 255, 0.75); padding: 10px 28px; border-radius: 30px; border: 3px dashed #FF6B9D; box-shadow: 0 4px 12px rgba(0,0,0,0.08); animation: pulsoSuave 2.5s ease-in-out infinite; }
+        @keyframes pulsoSuave { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+        .contenedor-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1400px; width: 100%; padding: 20px; z-index: 3; position: relative; }
+        .card { background: #ffffff; border-radius: 35px; padding: 35px 25px; text-align: center; text-decoration: none; color: #333; position: relative; overflow: hidden; border: 5px solid #ffffff; box-shadow: 0 12px 30px rgba(0,0,0,0.15), 0 0 0 5px rgba(255,255,255,0.5); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.5); cursor: pointer; animation: entradaCard 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.5) backwards; }
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.15s; }
+        .card:nth-child(3) { animation-delay: 0.2s; }
+        .card:nth-child(4) { animation-delay: 0.25s; }
+        .card:nth-child(5) { animation-delay: 0.3s; }
+        .card:nth-child(6) { animation-delay: 0.35s; }
+        .card:nth-child(7) { animation-delay: 0.4s; }
+        .card:nth-child(8) { animation-delay: 0.45s; }
+        .card:nth-child(9) { animation-delay: 0.5s; }
+        .card:nth-child(10) { animation-delay: 0.55s; }
+        .card:nth-child(11) { animation-delay: 0.6s; }
+        .card:nth-child(12) { animation-delay: 0.65s; }
+        .card:nth-child(13) { animation-delay: 0.7s; }
+        .card:nth-child(14) { animation-delay: 0.75s; }
+        .card:nth-child(15) { animation-delay: 0.8s; }
+        .card:nth-child(16) { animation-delay: 0.85s; }
+        .card:nth-child(17) { animation-delay: 0.9s; }
+        .card:nth-child(18) { animation-delay: 0.95s; }
+        .card:nth-child(19) { animation-delay: 1s; }
+        .card:nth-child(20) { animation-delay: 1.05s; }
+        .card:nth-child(21) { animation-delay: 1.1s; }
+        .card:nth-child(22) { animation-delay: 1.15s; }
+        .card:nth-child(23) { animation-delay: 1.2s; }
+        .card:nth-child(24) { animation-delay: 1.25s; }
+        .card:nth-child(25) { animation-delay: 1.3s; }
+        @keyframes entradaCard { from { opacity: 0; transform: translateY(50px) scale(0.8); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .card:nth-child(1) { background: linear-gradient(145deg, #FFE5F1, #FFB6D9); border-color: #FF6B9D; }
+        .card:nth-child(2) { background: linear-gradient(145deg, #E5F4FF, #B6E0FF); border-color: #4D96FF; }
+        .card:nth-child(3) { background: linear-gradient(145deg, #E5FFE9, #B6F0C2); border-color: #6BCB77; }
+        .card:nth-child(4) { background: linear-gradient(145deg, #FFF0D5, #FFD59E); border-color: #FFB347; }
+        .card:nth-child(5) { background: linear-gradient(145deg, #F0E5FF, #D5B6FF); border-color: #9B5DE5; }
+        .card:nth-child(6) { background: linear-gradient(145deg, #E5FFFC, #B6F0EB); border-color: #4DD0E1; }
+        .card:nth-child(7) { background: linear-gradient(145deg, #FFE5E5, #FFB6B6); border-color: #FF6B6B; }
+        .card:nth-child(8) { background: linear-gradient(145deg, #FFF9D5, #FFE99E); border-color: #FFC107; }
+        .card:nth-child(9) { background: linear-gradient(145deg, #FFE0D5, #FFB59E); border-color: #FF7043; }
+        .card:nth-child(10) { background: linear-gradient(145deg, #D5F0FF, #9ED9FF); border-color: #29B6F6; }
+        .card:nth-child(11) { background: linear-gradient(145deg, #D5FFE5, #9EFFC2); border-color: #26A69A; }
+        .card:nth-child(12) { background: linear-gradient(145deg, #FFD5F0, #FF9ED9); border-color: #EC407A; }
+        .card:nth-child(13) { background: linear-gradient(145deg, #E8D5FF, #C9A0FF); border-color: #9C27B0; }
+        .card:nth-child(14) { background: linear-gradient(145deg, #D5FFEA, #9EFFC9); border-color: #00BCD4; }
+        .card:nth-child(15) { background: linear-gradient(145deg, #FFE8D5, #FFC9A0); border-color: #FF5722; }
+        .card:nth-child(16) { background: linear-gradient(145deg, #D5E8FF, #A0C9FF); border-color: #3F51B5; }
+        .card:nth-child(17) { background: linear-gradient(145deg, #FFD5D5, #FF9E9E); border-color: #F44336; }
+        .card:nth-child(18) { background: linear-gradient(145deg, #D5F5FF, #9EE8FF); border-color: #00ACC1; }
+        .card:nth-child(19) { background: linear-gradient(145deg, #E0FFD5, #B5FF9E); border-color: #7CB342; }
+        .card:nth-child(20) { background: linear-gradient(145deg, #FFE5F5, #FFB6E5); border-color: #D81B60; }
+        .card:nth-child(21) { background: linear-gradient(145deg, #FFF5D5, #FFE09E); border-color: #F9A825; }
+        .card:nth-child(22) { background: linear-gradient(145deg, #D5E0FF, #9EB5FF); border-color: #3949AB; }
+        .card:nth-child(23) { background: linear-gradient(145deg, #E0D5FF, #B5A0FF); border-color: #673AB7; }
+        .card:nth-child(24) { background: linear-gradient(145deg, #FFE0F0, #FFB6D9); border-color: #E91E63; }
+        .card:nth-child(25) { background: linear-gradient(145deg, #D4F1E8, #A5D6A7); border-color: #2E7D32; }
+        .card::before { content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.6), transparent 60%); opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+        .card:hover::before { opacity: 1; }
+        .card:hover { transform: translateY(-15px) rotate(-2deg) scale(1.05); box-shadow: 0 25px 50px rgba(0,0,0,0.25), 0 0 0 8px rgba(255,255,255,0.6); }
+        .card:nth-child(even):hover { transform: translateY(-15px) rotate(2deg) scale(1.05); }
+        .emoji-grande { font-size: 90px; display: block; margin-bottom: 15px; animation: saltito 2s ease-in-out infinite; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.15)); }
+        @keyframes saltito { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-12px) scale(1.1); } }
+        .card:nth-child(2) .emoji-grande { animation-delay: 0.3s; }
+        .card:nth-child(3) .emoji-grande { animation-delay: 0.6s; }
+        .card:nth-child(4) .emoji-grande { animation-delay: 0.9s; }
+        .card:nth-child(5) .emoji-grande { animation-delay: 1.2s; }
+        .card:nth-child(6) .emoji-grande { animation-delay: 1.5s; }
+        .card:nth-child(7) .emoji-grande { animation-delay: 1.8s; }
+        .card:nth-child(8) .emoji-grande { animation-delay: 2.1s; }
+        .card:nth-child(9) .emoji-grande { animation-delay: 2.4s; }
+        .card:nth-child(10) .emoji-grande { animation-delay: 2.7s; }
+        .card:nth-child(11) .emoji-grande { animation-delay: 3s; }
+        .card:nth-child(12) .emoji-grande { animation-delay: 3.3s; }
+        .card:nth-child(13) .emoji-grande { animation-delay: 3.6s; }
+        .card:nth-child(14) .emoji-grande { animation-delay: 3.9s; }
+        .card:nth-child(15) .emoji-grande { animation-delay: 4.2s; }
+        .card:nth-child(16) .emoji-grande { animation-delay: 4.5s; }
+        .card:nth-child(17) .emoji-grande { animation-delay: 4.8s; }
+        .card:nth-child(18) .emoji-grande { animation-delay: 5.1s; }
+        .card:nth-child(19) .emoji-grande { animation-delay: 5.4s; }
+        .card:nth-child(20) .emoji-grande { animation-delay: 5.7s; }
+        .card:nth-child(21) .emoji-grande { animation-delay: 6s; }
+        .card:nth-child(22) .emoji-grande { animation-delay: 6.3s; }
+        .card:nth-child(23) .emoji-grande { animation-delay: 6.6s; }
+        .card:nth-child(24) .emoji-grande { animation-delay: 6.9s; }
+        .card:nth-child(25) .emoji-grande { animation-delay: 7.2s; }
+        .titulo-card { font-family: 'Baloo 2', cursive; font-size: 22px; font-weight: 800; margin-bottom: 10px; line-height: 1.3; }
+        .card:nth-child(1) .titulo-card { color: #C7386E; }
+        .card:nth-child(2) .titulo-card { color: #2A6FCC; }
+        .card:nth-child(3) .titulo-card { color: #3D9E52; }
+        .card:nth-child(4) .titulo-card { color: #D17A00; }
+        .card:nth-child(5) .titulo-card { color: #6B3FA0; }
+        .card:nth-child(6) .titulo-card { color: #00838F; }
+        .card:nth-child(7) .titulo-card { color: #C62828; }
+        .card:nth-child(8) .titulo-card { color: #B8860B; }
+        .card:nth-child(9) .titulo-card { color: #D84315; }
+        .card:nth-child(10) .titulo-card { color: #0277BD; }
+        .card:nth-child(11) .titulo-card { color: #00695C; }
+        .card:nth-child(12) .titulo-card { color: #AD1457; }
+        .card:nth-child(13) .titulo-card { color: #6A1B9A; }
+        .card:nth-child(14) .titulo-card { color: #00838F; }
+        .card:nth-child(15) .titulo-card { color: #D84315; }
+        .card:nth-child(16) .titulo-card { color: #283593; }
+        .card:nth-child(17) .titulo-card { color: #B71C1C; }
+        .card:nth-child(18) .titulo-card { color: #00838F; }
+        .card:nth-child(19) .titulo-card { color: #33691E; }
+        .card:nth-child(20) .titulo-card { color: #880E4F; }
+        .card:nth-child(21) .titulo-card { color: #E65100; }
+        .card:nth-child(22) .titulo-card { color: #1A237E; }
+        .card:nth-child(23) .titulo-card { color: #4A148C; }
+        .card:nth-child(24) .titulo-card { color: #AD1457; }
+        .card:nth-child(25) .titulo-card { color: #1B5E20; }
+        .descripcion-card { font-size: 15px; color: #555; font-weight: 600; line-height: 1.5; margin-bottom: 20px; }
+        .boton-card { display: inline-block; padding: 12px 26px; border-radius: 50px; font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 18px; color: #fff; box-shadow: 0 6px 0 rgba(0,0,0,0.2); transition: all 0.2s ease; border: 3px solid #fff; }
+        .card:nth-child(1) .boton-card { background: linear-gradient(135deg, #FF6B9D, #FF4D8D); }
+        .card:nth-child(2) .boton-card { background: linear-gradient(135deg, #4D96FF, #2A6FCC); }
+        .card:nth-child(3) .boton-card { background: linear-gradient(135deg, #6BCB77, #3D9E52); }
+        .card:nth-child(4) .boton-card { background: linear-gradient(135deg, #FFB347, #D17A00); }
+        .card:nth-child(5) .boton-card { background: linear-gradient(135deg, #9B5DE5, #6B3FA0); }
+        .card:nth-child(6) .boton-card { background: linear-gradient(135deg, #4DD0E1, #00838F); }
+        .card:nth-child(7) .boton-card { background: linear-gradient(135deg, #FF6B6B, #C62828); }
+        .card:nth-child(8) .boton-card { background: linear-gradient(135deg, #FFC107, #B8860B); }
+        .card:nth-child(9) .boton-card { background: linear-gradient(135deg, #FF7043, #D84315); }
+        .card:nth-child(10) .boton-card { background: linear-gradient(135deg, #29B6F6, #0277BD); }
+        .card:nth-child(11) .boton-card { background: linear-gradient(135deg, #26A69A, #00695C); }
+        .card:nth-child(12) .boton-card { background: linear-gradient(135deg, #EC407A, #AD1457); }
+        .card:nth-child(13) .boton-card { background: linear-gradient(135deg, #9C27B0, #6A1B9A); }
+        .card:nth-child(14) .boton-card { background: linear-gradient(135deg, #00BCD4, #00838F); }
+        .card:nth-child(15) .boton-card { background: linear-gradient(135deg, #FF5722, #D84315); }
+        .card:nth-child(16) .boton-card { background: linear-gradient(135deg, #3F51B5, #283593); }
+        .card:nth-child(17) .boton-card { background: linear-gradient(135deg, #F44336, #B71C1C); }
+        .card:nth-child(18) .boton-card { background: linear-gradient(135deg, #00ACC1, #006064); }
+        .card:nth-child(19) .boton-card { background: linear-gradient(135deg, #7CB342, #33691E); }
+        .card:nth-child(20) .boton-card { background: linear-gradient(135deg, #D81B60, #880E4F); }
+        .card:nth-child(21) .boton-card { background: linear-gradient(135deg, #F9A825, #E65100); }
+        .card:nth-child(22) .boton-card { background: linear-gradient(135deg, #3949AB, #1A237E); }
+        .card:nth-child(23) .boton-card { background: linear-gradient(135deg, #673AB7, #4A148C); }
+        .card:nth-child(24) .boton-card { background: linear-gradient(135deg, #E91E63, #AD1457); }
+        .card:nth-child(25) .boton-card { background: linear-gradient(135deg, #66BB6A, #2E7D32); }
+        .card:hover .boton-card { transform: translateY(-3px); box-shadow: 0 9px 0 rgba(0,0,0,0.2); }
+        .pie { margin-top: 40px; font-size: 18px; color: #6B4E9B; font-weight: 600; z-index: 3; position: relative; text-align: center; background: rgba(255,255,255,0.7); padding: 12px 30px; border-radius: 30px; border: 3px dashed #FFB347; }
+        @media (max-width: 700px) { .contenedor-cards { grid-template-columns: 1fr; gap: 20px; } .emoji-grande { font-size: 70px; } .titulo-card { font-size: 18px; } .decor-item { font-size: 30px; } }
+    </style>
+</head>
+<body>
+
+    <div class="decoracion" aria-hidden="true">
+        <div class="decor-item d1">🌟</div>
+        <div class="decor-item d2">🎈</div>
+        <div class="decor-item d3">⭐</div>
+        <div class="decor-item d4">🎨</div>
+        <div class="decor-item d5">✨</div>
+        <div class="decor-item d6">🧸</div>
+        <div class="decor-item d7">🌸</div>
+        <div class="decor-item d8">🎉</div>
+        <div class="decor-item d9">💖</div>
+        <div class="decor-item d10">🦋</div>
+    </div>
+
+    <h1 class="titulo-principal">🎉 ¡Aprende Poqomam! 🎉</h1>
+    <p class="subtitulo">🌈 ¡Elige tu aventura y empieza a jugar! 🌈</p>
+
+    <div class="contenedor-cards">
+
+        <!-- 1. INTRODUCCIÓN GENERAL -->
+        <a href="pagina1.html" class="card">
+            <span class="emoji-grande">🚀</span>
+            <div class="titulo-card">🌟 Introducción General 📚</div>
+            <p class="descripcion-card">💡 Consejos y estrategias para aprender Poqomam.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 2. REGLA GRAMATICAL EN POQOMAM -->
+        <a href="pagina2.html" class="card">
+            <span class="emoji-grande">📜</span>
+            <div class="titulo-card">📜 Regla Gramatical en Poqomam ✨</div>
+            <p class="descripcion-card">🧠 Aprende las reglas fundamentales del idioma.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 3. EL SUSTANTIVO -->
+        <a href="pagina3.html" class="card">
+            <span class="emoji-grande">🏷️</span>
+            <div class="titulo-card">🏷️ El Sustantivo 🎁</div>
+            <p class="descripcion-card">🎯 Objetos, personas, lugares, animales y naturaleza 🌳</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 4. EL ADJETIVO -->
+        <a href="pagina4.html" class="card">
+            <span class="emoji-grande">🎨</span>
+            <div class="titulo-card">🎨 El Adjetivo ✨</div>
+            <p class="descripcion-card">🌈 Describen características y propiedades 💫</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 5. EL ARTÍCULO -->
+        <a href="pagina5.html" class="card">
+            <span class="emoji-grande">📌</span>
+            <div class="titulo-card">📌 El Artículo 📎</div>
+            <p class="descripcion-card">🎯 Definen o determinan conceptos 🔖</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 6. FRASES SIMPLES CON EL ARTÍCULO Y SUSTANTIVO -->
+        <a href="pagina6.html" class="card">
+            <span class="emoji-grande">📝</span>
+            <div class="titulo-card">📝 Frases Simples: Artículo + Sustantivo ✨</div>
+            <p class="descripcion-card">🧩 Construye tus primeras oraciones en Poqomam.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 7. FRASES SIMPLES CON UN ADJETIVO Y UN SUSTANTIVO -->
+        <a href="pagina7.html" class="card">
+            <span class="emoji-grande">🖌️</span>
+            <div class="titulo-card">🖌️ Frases Simples: Adjetivo + Sustantivo 🌈</div>
+            <p class="descripcion-card">🎨 Combina adjetivos y sustantivos de forma divertida.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 8. FRASES SIMPLES CON UN ARTÍCULO, ADJETIVO Y SUSTANTIVO -->
+        <a href="pagina8.html" class="card">
+            <span class="emoji-grande">🏗️</span>
+            <div class="titulo-card">🏗️ Frases Simples: Artículo + Adjetivo + Sustantivo ✨</div>
+            <p class="descripcion-card">🧱 Construye frases completas y descriptivas.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 9. EL ADVERBIO -->
+        <a href="pagina9.html" class="card">
+            <span class="emoji-grande">⏱️</span>
+            <div class="titulo-card">⏱️ El Adverbio ⏰</div>
+            <p class="descripcion-card">📍 Expresan tiempo, lugar o modo 🗺️</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 10. EL VERBO -->
+        <a href="pagina10.html" class="card">
+            <span class="emoji-grande">🏃</span>
+            <div class="titulo-card">🏃 El Verbo 🎬</div>
+            <p class="descripcion-card">⚡ Acciones y estados en el idioma Poqomam.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 11. CONVERSACIONES BÁSICAS 1 -->
+        <a href="pagina11.html" class="card">
+            <span class="emoji-grande">👋</span>
+            <div class="titulo-card">👋 Conversaciones Básicas 1 💬</div>
+            <p class="descripcion-card">🤝 Diálogos y cortesía social para principiantes.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 12. CONVERSACIONES BÁSICAS 2 -->
+        <a href="pagina12.html" class="card">
+            <span class="emoji-grande">🗣️</span>
+            <div class="titulo-card">🗣️ Conversaciones Básicas 2 💬</div>
+            <p class="descripcion-card">🌟 Amplía tu vocabulario en situaciones cotidianas.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 13. CONVERSACIONES BÁSICAS 3 -->
+        <a href="pagina13.html" class="card">
+            <span class="emoji-grande">💬</span>
+            <div class="titulo-card">💬 Conversaciones Básicas 3 🌟</div>
+            <p class="descripcion-card">🤝 Practica diálogos más fluidos y naturales.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 14. CONVERSACIONES AVANZADAS 1 -->
+        <a href="pagina14.html" class="card">
+            <span class="emoji-grande">🏆</span>
+            <div class="titulo-card">🏆 Conversaciones Avanzadas 1 🎓</div>
+            <p class="descripcion-card">🧠 Desafíos de conversación para estudiantes avanzados.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 15. PÁGINA SOBRANTE (Originalmente 2) -->
+        <a href="pagina15.html" class="card">
+            <span class="emoji-grande">🎨</span>
+            <div class="titulo-card">🌈 Construir frases simples ✨</div>
+            <p class="descripcion-card">📝 Uso del artículo en Poqomam.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 16. PÁGINA SOBRANTE (Originalmente 6) -->
+        <a href="pagina16.html" class="card">
+            <span class="emoji-grande">🧩</span>
+            <div class="titulo-card">🔮 Reto de Plurales 🎯</div>
+            <p class="descripcion-card">🧠 Pon a prueba lo que sabes sobre los plurales.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 17. PÁGINA SOBRANTE (Originalmente 8) -->
+        <a href="pagina17.html" class="card">
+            <span class="emoji-grande">🌊</span>
+            <div class="titulo-card">🌊 Categorías Gramaticales 🐬</div>
+            <p class="descripcion-card">📚 Repasa las 8 categorías gramaticales en el mundo submarino.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 18. PÁGINA SOBRANTE (Originalmente 13) -->
+        <a href="pagina18.html" class="card">
+            <span class="emoji-grande">🐧</span>
+            <div class="titulo-card">🎈 - Categorías Gramaticales 🐼</div>
+            <p class="descripcion-card">⚗️ Repasa las 8 categorías gramaticales con experimentos.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 19. PÁGINA SOBRANTE (Originalmente 14) -->
+        <a href="pagina19.html" class="card">
+            <span class="emoji-grande">🐬</span>
+            <div class="titulo-card">🐬 Reglas Gramaticales - 5 Palabras 🐠</div>
+            <p class="descripcion-card">📐 Adverbio + pronombre + verbo + adjetivo + sustantivo.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 20. PÁGINA SOBRANTE (Originalmente 16) -->
+        <a href="pagina20.html" class="card">
+            <span class="emoji-grande">🏰</span>
+            <div class="titulo-card">🏰  - Estructura de Frases 👑</div>
+            <p class="descripcion-card">⚔️ Regla de la tilde, preposición "ku" y orden de frases.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 21. PÁGINA SOBRANTE (Originalmente 20) -->
+        <a href="pagina21.html" class="card">
+            <span class="emoji-grande">🎮</span>
+            <div class="titulo-card">🎮  - Estructura de Frases ♟️</div>
+            <p class="descripcion-card">🏆 Aprende las reglas gramaticales con piezas de ajedrez.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 22. PÁGINA SOBRANTE (Originalmente 22) -->
+        <a href="pagina22.html" class="card">
+            <span class="emoji-grande">🐻</span>
+            <div class="titulo-card">🐻 - Conversaciones Formales 🎨</div>
+            <p class="descripcion-card">💬 Conversaciones formales y oraciones en Poqomam.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 23. NUEVA PÁGINA: CONVERSACIÓN ESPACIAL -->
+        <a href="pagina23.html" class="card">
+            <span class="emoji-grande">🪐</span>
+            <div class="titulo-card">🪐 Conversación Espacial: Sofía y Armando 🚀</div>
+            <p class="descripcion-card">💬 Practica una conversación completa con evaluación de 15 preguntas.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 24. NUEVA PÁGINA: VIDA ESTUDIANTIL (pagina27.html) -->
+        <a href="pagina27.html" class="card">
+            <span class="emoji-grande">🏫</span>
+            <div class="titulo-card">🏫 Vida Estudiantil 🌈</div>
+            <p class="descripcion-card">📚 Categorías gramaticales: un día en el colegio Theobloem con la Profa. Jenifer, Luis y Julissa.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+        <!-- 25. NUEVA PÁGINA: FASES DE LA REDACCIÓN (pagina28.html) -->
+        <a href="pagina28.html" class="card">
+            <span class="emoji-grande">🌿</span>
+            <div class="titulo-card">🌿Ultima lección--- Fases de la Redacción 📝</div>
+            <p class="descripcion-card">📖 Repaso de contenidos y aplicación práctica: planeación, organización, redacción, revisión, corrección y publicación.</p>
+            <span class="boton-card">¡INGRESAR! ➡️</span>
+        </a>
+
+    </div>
+
+    <div class="pie">💖 ¡Aprender es divertido! 💖</div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultados guardados</title>
+<script src="almacenamiento-local.js"></script>
+<style>
+  body{font-family:system-ui,sans-serif;margin:20px;background:#f5f7fb;color:#1f2937}
+  h1{margin:0 0 12px}
+  .barra{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  button{padding:8px 14px;border:0;border-radius:8px;background:#2563eb;color:#fff;cursor:pointer}
+  button.rojo{background:#dc2626}
+  .tabla{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;background:#fff}
+  th,td{padding:8px 10px;border-bottom:1px solid #e5e7eb;text-align:left;font-size:14px}
+  th{background:#e0e7ff}
+</style>
+</head>
+<body>
+<h1>📊 Resultados guardados en este navegador</h1>
+<div class="barra">
+  <button onclick="descargar()">⬇️ Descargar CSV</button>
+  <button class="rojo" onclick="borrar()">🗑️ Borrar todo</button>
+  <a href="index.html"><button type="button">🏠 Inicio</button></a>
+</div>
+<div class="tabla"><table id="t"></table></div>
+<script>
+function render(){
+  var r=EduStorage.resultados(), u=EduStorage.usuarios(), h='';
+  h+='<tr><th>Fecha</th><th>Página</th><th>Nombre</th><th>Punteo</th><th>Resueltas</th><th>Errores</th></tr>';
+  r.slice().reverse().forEach(function(x){
+    h+='<tr><td>'+new Date(x.fecha).toLocaleString()+'</td><td>'+x.pagina+'</td><td>'+(x.nombre||'')+'</td><td>'+(x.punteo??'')+'</td><td>'+(x.preguntasResueltas??'')+'</td><td>'+(x.errores??'')+'</td></tr>';
+  });
+  Object.keys(u).forEach(function(k){
+    var p=u[k];
+    h+='<tr><td>—</td><td>pagina1.html (progreso)</td><td>'+k+'</td><td>'+p.puntajeTotal+'</td><td>'+p.quizzesCompletados+' quizzes</td><td>'+p.errores+'</td></tr>';
+  });
+  document.getElementById('t').innerHTML=h;
+}
+function descargar(){
+  var r=EduStorage.resultados();
+  var csv='fecha,pagina,nombre,punteo,resueltas,errores\n'+r.map(function(x){
+    return [x.fecha,x.pagina,'"'+(x.nombre||'').replace(/"/g,'""')+'"',x.punteo??'',x.preguntasResueltas??'',x.errores??''].join(',');
+  }).join('\n');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
+  a.download='resultados.csv';a.click();
+}
+function borrar(){ if(confirm('¿Borrar todos los resultados?')){EduStorage.borrarTodo();render();} }
+render();
+</script>
+</body>
+</html>

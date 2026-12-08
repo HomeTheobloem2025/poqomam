@@ -1,0 +1,1500 @@
+﻿﻿﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📰 La Gaceta Poqomam - Adverbios Interrogativos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=UnifrakturCook:wght@700&family=IM+Fell+English:ital@0;1&family=Bungee&family=Pacifico&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --papel-viejo: #f4ecd8;
+            --papel-oscuro: #e8dcc0;
+            --papel-manchado: #d9c9a3;
+            --tinta-negra: #1c1917;
+            --tinta-sepia: #4a3a2a;
+            --tinta-gris: #6b5d4f;
+            --rojo-periodico: #8b1a1a;
+            --azul-periodico: #1a3a5c;
+            --dorado-antiguo: #b8860b;
+            --sombra-papel: rgba(74, 58, 42, 0.3);
+
+            --ocean-deep: #0c4a6e;
+            --ocean-mid: #075985;
+            --ocean-light: #0891b2;
+            --ocean-cyan: #06b6d4;
+            --ocean-aqua: #67e8f9;
+            --ocean-foam: #cffafe;
+            --coral-pink: #ec4899;
+            --coral-orange: #f97316;
+            --coral-purple: #a855f7;
+            --seaweed-green: #10b981;
+            --sand-yellow: #fbbf24;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { overflow-x: hidden; }
+
+        body {
+            font-family: 'IM Fell English', 'Playfair Display', serif;
+            background: #3a2a1a;
+            background-image: radial-gradient(circle at 20% 20%, rgba(74, 58, 42, 0.5) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(50, 30, 10, 0.6) 0%, transparent 50%), repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 2px, transparent 2px, transparent 6px);
+            min-height: 100vh;
+            color: var(--tinta-negra);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 90px 20px 30px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            z-index: 5;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        .header {
+            position: relative;
+            background: var(--papel-viejo);
+            background-image: radial-gradient(circle at 10% 10%, rgba(139, 90, 43, 0.08) 0%, transparent 30%), repeating-linear-gradient(0deg, rgba(74, 58, 42, 0.02) 0px, rgba(74, 58, 42, 0.02) 1px, transparent 1px, transparent 3px);
+            border: 3px solid var(--tinta-negra);
+            padding: 30px 35px 25px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 6px var(--papel-oscuro), 0 0 0 9px var(--tinta-negra);
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .header::before {
+            content: "★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★";
+            display: block;
+            font-size: 0.65rem;
+            color: var(--tinta-sepia);
+            letter-spacing: 6px;
+            margin-bottom: 8px;
+            opacity: 0.7;
+        }
+
+        .header-title {
+            font-family: 'UnifrakturCook', cursive;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: var(--tinta-negra);
+            line-height: 1;
+            letter-spacing: 3px;
+            margin: 10px 0 8px;
+            text-shadow: 2px 2px 0 var(--papel-oscuro);
+        }
+
+        .header-subtitle {
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--tinta-sepia);
+            margin-top: 5px;
+            padding-bottom: 12px;
+            border-bottom: 3px double var(--tinta-negra);
+        }
+
+        .header-mascot {
+            font-size: 3rem;
+            position: absolute;
+            top: 15px; right: 20px;
+            cursor: pointer;
+            animation: mascotBounce 3s infinite ease-in-out;
+            transition: transform 0.3s;
+        }
+        .header-mascot:hover { transform: scale(1.2) rotate(-10deg); }
+        @keyframes mascotBounce { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-8px) rotate(5deg); } }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            width: 100%;
+            padding: 10px;
+        }
+
+        .menu-card {
+            position: relative;
+            background: var(--papel-viejo);
+            border: 3px solid var(--tinta-negra);
+            padding: 30px 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            box-shadow: 5px 5px 0 var(--tinta-negra), 10px 10px 20px var(--sombra-papel);
+            transform: rotate(-1deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            min-height: 220px;
+        }
+
+        .menu-card:nth-child(2) { transform: rotate(1.2deg); }
+        .menu-card:nth-child(3) { transform: rotate(0.8deg); }
+        .menu-card:nth-child(4) { transform: rotate(-1.5deg); }
+        .menu-card:nth-child(5) { transform: rotate(1deg); }
+
+        .menu-card:hover {
+            transform: rotate(0deg) translateY(-6px) scale(1.03);
+            box-shadow: 7px 7px 0 var(--tinta-negra), 14px 14px 30px var(--sombra-papel);
+            background: var(--papel-oscuro);
+        }
+
+        .menu-icon {
+            font-size: 3.5rem;
+            width: 85px; height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--papel-oscuro);
+            border: 2px solid var(--tinta-negra);
+            box-shadow: 3px 3px 0 var(--tinta-sepia);
+            animation: iconBounce 3s infinite ease-in-out;
+        }
+
+        @keyframes iconBounce { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-6px) rotate(4deg); } }
+
+        .menu-card-category {
+            font-family: 'Special Elite', monospace;
+            font-size: 0.65rem;
+            color: var(--rojo-periodico);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .menu-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.35rem;
+            letter-spacing: 1px;
+            color: var(--tinta-negra);
+            text-transform: uppercase;
+            margin: 0;
+            border-bottom: 2px solid var(--tinta-negra);
+            padding-bottom: 6px;
+            width: 100%;
+            line-height: 1.2;
+        }
+
+        .menu-card p {
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--tinta-gris);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(28, 20, 10, 0.85); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+
+        .modal-content {
+            position: relative;
+            background: var(--papel-viejo);
+            border: 3px solid var(--tinta-negra);
+            padding: 50px 40px 35px;
+            width: 95%;
+            max-width: 900px;
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 8px var(--papel-oscuro), 0 0 0 12px var(--tinta-negra);
+        }
+
+        .close-btn {
+            position: absolute; top: 15px; right: 15px;
+            background: var(--rojo-periodico);
+            border: 3px solid var(--tinta-negra);
+            color: #fff;
+            font-size: 1.4rem;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 3px 3px 0 var(--tinta-negra);
+            z-index: 5; font-weight: 800;
+            font-family: 'Playfair Display', serif;
+        }
+        .close-btn:hover { transform: translateY(-3px) rotate(90deg); background: #a52020; }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(1.4rem, 3.5vw, 2rem);
+            text-align: center;
+            color: var(--tinta-negra);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            border-bottom: 4px double var(--tinta-negra);
+        }
+
+        .modal-hero-icon { font-size: 4.5rem; text-align: center; margin-bottom: 15px; }
+
+        .news-panel {
+            background: rgba(255, 255, 255, 0.4);
+            border-left: 5px solid var(--tinta-negra);
+            padding: 18px 22px;
+            margin-bottom: 18px;
+            font-family: 'IM Fell English', serif;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--tinta-negra);
+        }
+
+        .news-panel h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: var(--tinta-negra);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--tinta-sepia);
+            padding-bottom: 5px;
+        }
+
+        .btn-news {
+            width: 100%;
+            background: var(--tinta-negra);
+            color: var(--papel-viejo);
+            border: 3px solid var(--tinta-negra);
+            padding: 16px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.05rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 5px 5px 0 var(--rojo-periodico);
+        }
+        .btn-news:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--rojo-periodico); background: var(--rojo-periodico); }
+        .btn-news.rojo { background: var(--rojo-periodico); box-shadow: 5px 5px 0 var(--tinta-negra); }
+
+        .custom-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--tinta-negra);
+            background: var(--papel-viejo);
+            color: var(--tinta-negra);
+            font-size: 1.05rem;
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            outline: none;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .question-box {
+            background: rgba(255, 255, 255, 0.4);
+            border: 2px solid var(--tinta-negra);
+            padding: 20px 22px 20px 70px;
+            margin-bottom: 15px;
+            position: relative;
+            box-shadow: 4px 4px 0 var(--tinta-sepia);
+        }
+        .question-box::before {
+            content: "❓";
+            position: absolute;
+            top: 50%; left: 15px;
+            transform: translateY(-50%);
+            width: 45px; height: 45px;
+            background: var(--rojo-periodico);
+            color: #fff;
+            border: 2px solid var(--tinta-negra);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+        }
+        .question-box p { font-size: 1.1rem; font-weight: 700; color: var(--tinta-negra); margin-bottom: 8px; }
+
+        /* ============================================================ */
+        /* 🌊 HOJAS DE EJERCICIOS PDF - ESTILO OCÉANO / MARINO          */
+        /* ============================================================ */
+        .modal-pdf-container { max-width: 95% !important; background: #0c4a6e !important; border-color: #06b6d4 !important; }
+        .hojas-lista { display: flex; flex-direction: column; gap: 24px; }
+        .hoja-wrapper {
+            background: linear-gradient(180deg, #075985, #0c4a6e);
+            border: 5px solid #06b6d4;
+            border-radius: 15px;
+            padding: 18px;
+            box-shadow: 0 0 0 4px #0e7490, 0 0 0 8px #0c4a6e, 0 15px 30px rgba(0,0,0,0.6);
+            position: relative;
+        }
+        .hoja-wrapper::before { content: "🐠 🐚 🦀 🐙 🐬"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #0c4a6e; padding: 0 12px; color: #67e8f9; font-size: 14px; letter-spacing: 6px; }
+        .hoja-wrapper h3 {
+            font-family: 'Bungee', cursive;
+            font-size: 20px;
+            color: #cffafe;
+            margin-bottom: 14px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #0c4a6e, 0 0 15px rgba(6, 182, 212, 0.8);
+        }
+        .hoja-acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+        .btn-pdf, .btn-print {
+            padding: 10px 20px; border: 3px solid #06b6d4;
+            border-radius: 10px; font-weight: 900; font-size: 13px;
+            cursor: pointer; transition: .2s ease;
+            font-family: 'Bungee', cursive;
+            letter-spacing: 2px;
+        }
+        .btn-pdf { background: linear-gradient(180deg, #dc2626, #991b1b); color: #cffafe; }
+        .btn-print { background: linear-gradient(180deg, #0891b2, #075985); color: #fff; }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(6, 182, 212, 0.5); }
+        .hoja-scroll { overflow-x: auto; background: #0c4a6e; border-radius: 10px; padding: 14px; border: 3px solid #0e7490; }
+
+        .hoja-carta {
+            width: 21.59cm;
+            height: 27.94cm;
+            max-height: 27.94cm;
+            overflow: hidden;
+            background: #f0f9ff;
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(6, 182, 212, 0.12), transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(16, 185, 129, 0.1), transparent 40%),
+                radial-gradient(circle, rgba(6, 182, 212, 0.08) 1px, transparent 1.5px);
+            background-size: 100% 100%, 100% 100%, 25px 25px;
+            color: #0c4a6e;
+            padding: 0.7cm 0.8cm;
+            margin: 0 auto;
+            font-family: 'Baloo 2', sans-serif;
+            box-sizing: border-box;
+            border: 6px solid #06b6d4;
+            outline: 3px solid #0891b2;
+            outline-offset: -6px;
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+        .hoja-carta::before {
+            content: "🐠 🐚 🦀 🐙 🐬";
+            position: absolute;
+            top: 6px; left: 50%;
+            transform: translateX(-50%);
+            color: #0891b2;
+            font-size: 14px;
+            letter-spacing: 10px;
+        }
+
+        .hoja-carta .hoja-header {
+            background: linear-gradient(135deg, #0891b2, #075985);
+            border: 3px solid #06b6d4;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            margin-top: 10px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            box-shadow: 0 5px 0 #0c4a6e;
+        }
+        .hoja-carta .hoja-header::before {
+            content: "🌊 OCÉANO POQOMAM 🌊";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #cffafe;
+            color: #0c4a6e;
+            font-family: 'Bungee', cursive;
+            font-size: 10px;
+            letter-spacing: 2px;
+            padding: 3px 12px;
+            border-radius: 4px;
+            border: 2px solid #fff;
+            box-shadow: 0 3px 0 #0891b2;
+        }
+        .hoja-carta .hoja-header h1 {
+            font-family: 'Bungee', cursive;
+            font-size: 20px;
+            color: #cffafe;
+            margin: 4px 0 2px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #0c4a6e;
+        }
+        .hoja-carta .hoja-header .subtitulo {
+            font-family: 'Pacifico', cursive;
+            font-size: 12px;
+            color: #67e8f9;
+            margin-top: 3px;
+        }
+        .hoja-carta .hoja-datos {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            font-size: 11px; color: #cffafe; font-weight: 700;
+            margin-top: 6px; gap: 6px;
+            font-family: 'Baloo 2', sans-serif;
+            border-top: 1px dashed #cffafe;
+            padding-top: 6px;
+        }
+        .hoja-carta .hoja-datos .linea {
+            display: inline-block;
+            border-bottom: 1px solid #cffafe;
+            min-width: 80px;
+            margin-left: 4px;
+            height: 12px;
+        }
+        .hoja-carta .hoja-instruccion {
+            background: linear-gradient(180deg, #f0f9ff, #cffafe);
+            border-left: 6px solid #0891b2;
+            border-right: 6px solid #0891b2;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12px;
+            color: #0c4a6e;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+            font-family: 'Baloo 2', sans-serif;
+            box-shadow: 0 3px 0 #0891b2;
+        }
+        .hoja-carta .hoja-instruccion::before { content: "🐠 "; color: #0891b2; }
+        .hoja-carta .hoja-instruccion::after { content: " 🐠"; color: #0891b2; }
+
+        .hoja-carta .hoja-seccion { margin-bottom: 10px; flex: 1 1 auto; }
+        .hoja-carta .hoja-seccion h3 {
+            font-family: 'Bungee', cursive;
+            font-size: 13px;
+            color: #fff;
+            background: linear-gradient(135deg, #0891b2, #075985);
+            border: 2px solid #06b6d4;
+            padding: 5px 14px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            box-shadow: 0 3px 0 #0c4a6e;
+        }
+
+        .hoja-carta .hoja-pregunta {
+            font-size: 13px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            background: rgba(255,255,255,0.8);
+            border: 2px solid #06b6d4;
+            border-left: 6px solid #0891b2;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-family: 'Baloo 2', sans-serif;
+            box-shadow: 0 3px 0 #67e8f9;
+        }
+        .hoja-carta .hoja-pregunta .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            color: #fff;
+            width: 28px; height: 28px;
+            text-align: center; border-radius: 50%;
+            font-weight: 900; font-size: 13px; flex-shrink: 0;
+            font-family: 'Bungee', cursive;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 0 #0c4a6e;
+        }
+        .hoja-carta .hoja-pregunta .emoji-p { font-size: 20px; flex-shrink: 0; }
+        .hoja-carta .hoja-pregunta strong { color: #0891b2; font-size: 13px; font-weight: 800; }
+        .hoja-carta .hoja-pregunta .poq {
+            font-family: 'Baloo 2', sans-serif;
+            color: #075985;
+            font-size: 14px;
+            font-weight: 800;
+            background: rgba(6, 182, 212, 0.15);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 2px dashed #06b6d4;
+        }
+        .hoja-carta .hoja-linea {
+            border-bottom: 2px dotted #0891b2;
+            height: 22px;
+            margin: 4px 0 4px 32px;
+        }
+
+        /* PEZ (traducir) */
+        .pez-item {
+            background: linear-gradient(180deg, #f0f9ff, #cffafe);
+            border: 3px solid #0891b2;
+            border-radius: 30px 30px 30px 30px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 0 #0c4a6e;
+        }
+        .pez-item .pez-icon { font-size: 28px; flex-shrink: 0; }
+        .pez-item .pez-info { flex: 1; }
+        .pez-item .pez-frase {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 15px;
+            color: #075985;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .pez-item .pez-linea {
+            border-bottom: 2px dotted #0891b2;
+            height: 20px;
+        }
+
+        /* CONCHA (ordenar) */
+        .concha-item {
+            background: rgba(255,255,255,0.8);
+            border: 2px solid #0891b2;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #cffafe;
+        }
+        .concha-item .concha-titulo {
+            font-family: 'Bungee', cursive;
+            font-size: 12px;
+            color: #fff;
+            background: linear-gradient(135deg, #0891b2, #075985);
+            padding: 3px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 6px;
+            border: 2px solid #06b6d4;
+        }
+        .concha-item .concha-esp {
+            font-family: 'Pacifico', cursive;
+            font-size: 13px;
+            color: #0891b2;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .concha-item .concha-piezas {
+            background: #f0f9ff;
+            border: 2px dashed #0891b2;
+            border-radius: 8px;
+            padding: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 6px;
+        }
+        .concha-item .concha-piezas span {
+            background: linear-gradient(180deg, #06b6d4, #0891b2);
+            color: #fff;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #0c4a6e;
+        }
+        .concha-item .concha-linea {
+            border-bottom: 2px dotted #0891b2;
+            height: 22px;
+        }
+
+        /* CANGREJO (clasificar) */
+        .cangrejo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .cangrejo-item {
+            background: linear-gradient(180deg, #f0f9ff, #cffafe);
+            border: 3px solid #0891b2;
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+            box-shadow: 0 4px 0 #0c4a6e;
+        }
+        .cangrejo-item .cangrejo-titulo {
+            font-family: 'Bungee', cursive;
+            font-size: 12px;
+            color: #fff;
+            background: linear-gradient(135deg, #0891b2, #075985);
+            padding: 3px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 6px;
+            border: 2px solid #06b6d4;
+        }
+        .cangrejo-item .cangrejo-caja {
+            background: #fff;
+            border: 2px dashed #0891b2;
+            border-radius: 6px;
+            min-height: 40px;
+            padding: 4px;
+        }
+        .cangrejo-banco {
+            background: #f0f9ff;
+            border: 2px dashed #0891b2;
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .cangrejo-banco strong {
+            font-family: 'Bungee', cursive;
+            font-size: 12px;
+            color: #0891b2;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .cangrejo-banco span {
+            display: inline-block;
+            background: linear-gradient(180deg, #06b6d4, #0891b2);
+            color: #fff;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            margin: 2px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #0c4a6e;
+        }
+
+        /* PULPO (completar) */
+        .pulpo-item {
+            background: rgba(255,255,255,0.8);
+            border: 2px solid #0891b2;
+            border-left: 6px solid #0891b2;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #cffafe;
+        }
+        .pulpo-item .pulpo-frase {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 13px;
+            color: #0c4a6e;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .pulpo-item .pulpo-pista {
+            font-family: 'Pacifico', cursive;
+            font-size: 11px;
+            color: #0891b2;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .pulpo-item .pulpo-linea {
+            border-bottom: 2px dotted #0891b2;
+            height: 22px;
+        }
+
+        /* DELFÍN (elegir) */
+        .delfin-item {
+            background: rgba(255,255,255,0.8);
+            border: 2px solid #0891b2;
+            border-left: 6px solid #0891b2;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #cffafe;
+        }
+        .delfin-item .delfin-pregunta {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 13px;
+            color: #0c4a6e;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .delfin-item .delfin-opciones {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+        .delfin-item .delfin-opciones span {
+            background: linear-gradient(180deg, #06b6d4, #0891b2);
+            color: #fff;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #0c4a6e;
+        }
+        .delfin-item .delfin-linea {
+            border-bottom: 2px dotted #0891b2;
+            height: 22px;
+        }
+
+        /* OLA (inventar) */
+        .ola-item {
+            background: rgba(255,255,255,0.8);
+            border: 2px solid #0891b2;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #cffafe;
+        }
+        .ola-item .ola-titulo {
+            font-family: 'Bungee', cursive;
+            font-size: 12px;
+            color: #0891b2;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .ola-item .ola-linea {
+            border-bottom: 2px dotted #0891b2;
+            height: 22px;
+            margin-bottom: 4px;
+        }
+
+        /* CARDUMEN (unir) */
+        .cardumen-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+        }
+        .cardumen-col { display: flex; flex-direction: column; gap: 6px; }
+        .cardumen-item {
+            background: linear-gradient(180deg, #f0f9ff, #cffafe);
+            border: 2px solid #0891b2;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            color: #075985;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 0 #67e8f9;
+        }
+        .cardumen-item .num-c {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            color: #fff;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            flex-shrink: 0;
+            font-family: 'Bungee', cursive;
+            border: 2px solid #fff;
+        }
+        .cardumen-item.destino {
+            background: linear-gradient(135deg, #0891b2, #075985);
+            color: #cffafe;
+        }
+        .cardumen-item.destino .num-c { background: #cffafe; color: #0c4a6e; }
+
+        /* TIBURÓN (corregir) */
+        .tiburon-item {
+            background: rgba(255,255,255,0.8);
+            border: 2px solid #0891b2;
+            border-left: 6px solid #dc2626;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #cffafe;
+        }
+        .tiburon-item .tiburon-frase {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 13px;
+            color: #0c4a6e;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .tiburon-item .tiburon-pista {
+            font-family: 'Pacifico', cursive;
+            font-size: 11px;
+            color: #dc2626;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .tiburon-item .tiburon-linea {
+            border-bottom: 2px dotted #0891b2;
+            height: 22px;
+        }
+
+        /* ARRECIFE (dibujar) */
+        .arrecife-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .arrecife-item {
+            background: linear-gradient(180deg, #f0f9ff, #cffafe);
+            border: 3px solid #0891b2;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 4px 0 #0c4a6e;
+            text-align: center;
+        }
+        .arrecife-item .arrecife-titulo {
+            font-family: 'Bungee', cursive;
+            font-size: 12px;
+            color: #0891b2;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .arrecife-item .arrecife-marco {
+            background: #fff;
+            border: 2px dashed #0891b2;
+            border-radius: 6px;
+            height: 80px;
+            margin-bottom: 6px;
+            position: relative;
+        }
+        .arrecife-item .arrecife-marco::before {
+            content: "🐠";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+            opacity: 0.3;
+        }
+        .arrecife-item .arrecife-linea {
+            border-bottom: 2px dotted #0891b2;
+            height: 20px;
+        }
+
+        /* MARATÓN */
+        .maraton-oceano {
+            background: rgba(255,255,255,0.8);
+            border: 2px solid #0891b2;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 0 #cffafe;
+        }
+        .maraton-oceano .titulo-mar {
+            font-family: 'Bungee', cursive;
+            font-size: 13px;
+            color: #0891b2;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 6px;
+            border-bottom: 2px dashed #0891b2;
+            padding-bottom: 4px;
+        }
+        .maraton-oceano .pregunta-mar {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            color: #0c4a6e;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .maraton-oceano .linea-mar {
+            border-bottom: 2px dotted #0891b2;
+            height: 22px;
+            margin-bottom: 4px;
+        }
+        .maraton-oceano table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 4px;
+        }
+        .maraton-oceano table td {
+            background: #f0f9ff;
+            border: 2px solid #0891b2;
+            padding: 5px 8px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            color: #0c4a6e;
+            border-radius: 6px;
+        }
+        .maraton-oceano table td.titulo-td {
+            background: linear-gradient(135deg, #0891b2, #075985);
+            color: #cffafe;
+            font-family: 'Bungee', cursive;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .hoja-carta .hoja-pie {
+            margin-top: 8px;
+            border-top: 2px double #0891b2;
+            padding-top: 5px;
+            font-size: 10px;
+            color: #0891b2;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'Bungee', cursive;
+            letter-spacing: 2px;
+        }
+        .hoja-carta .hoja-pie::before { content: "🌊 "; color: #0891b2; }
+        .hoja-carta .hoja-pie::after { content: " 🐠"; color: #0891b2; }
+
+        @media (max-width: 550px) {
+            .header-title { font-size: 1.8rem; }
+            .header-mascot { font-size: 2rem; }
+            .menu-grid { grid-template-columns: 1fr; gap: 18px; }
+            .menu-card { padding: 22px 18px; min-height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 15px; left: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 14px 24px; text-decoration: none; border-radius: 12px; font-family: Arial, sans-serif; font-weight: bold; font-size: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); border: 3px solid white; display: flex; align-items: center; gap: 8px;">
+        ⬅ 🏠 VOLVER AL MENÚ
+    </a>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="header-title">La Gaceta Poqomam</h1>
+            <p class="header-subtitle">El diario del idioma maya · Adverbios Interrogativos</p>
+            <div class="header-mascot" onclick="lanzarConfeti()">📰</div>
+        </header>
+
+        <div class="menu-grid">
+            <div class="menu-card" onclick="abrirModal('mRepaso')">
+                <div class="menu-icon">📜</div>
+                <span class="menu-card-category">Memoria del Editor</span>
+                <h3>Repaso Anterior</h3>
+                <p>Lo que vimos en la página anterior</p>
+            </div>
+            <div class="menu-card" onclick="abrirModal('mConcepto')">
+                <div class="menu-icon">📖</div>
+                <span class="menu-card-category">Sección Académica</span>
+                <h3>Concepto</h3>
+                <p>¿Qué son los adverbios?</p>
+            </div>
+            <div class="menu-card" onclick="abrirModal('mVocabulario')">
+                <div class="menu-icon">📚</div>
+                <span class="menu-card-category">Suplemento Cultural</span>
+                <h3>Vocabulario</h3>
+                <p>Los 7 adverbios interrogativos</p>
+            </div>
+            <div class="menu-card" onclick="abrirModal('mFrases')">
+                <div class="menu-icon">🗣️</div>
+                <span class="menu-card-category">Expresión Oral</span>
+                <h3>Frases</h3>
+                <p>Preguntas en Poqomam</p>
+            </div>
+            <div class="menu-card" onclick="abrirModal('mNombre')">
+                <div class="menu-icon">🏆</div>
+                <span class="menu-card-category">Edición Especial</span>
+                <h3>Evaluación</h3>
+                <p>10 preguntas para probar tu conocimiento</p>
+            </div>
+            <div class="menu-card" onclick="abrirModalPDFs()">
+                <div class="menu-icon">🌊</div>
+                <span class="menu-card-category">Suplemento Infantil</span>
+                <h3>Hojas del Océano</h3>
+                <p>🖨️ 10 hojas PDF tamaño carta</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mRepaso" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mRepaso')">&times;</button>
+            <div class="modal-hero-icon">📜</div>
+            <div class="modal-title">Repaso de lo que se vio anteriormente</div>
+            <div class="news-panel">
+                <h4>📖 Página 17: Mundo Maya Poqomam</h4>
+                <p>En la <strong>página anterior</strong> aprendimos 20 frases de conversación completas.</p>
+            </div>
+            <button class="btn-news" onclick="cerrarModal('mRepaso')">Entendido</button>
+        </div>
+    </div>
+
+    <div id="mConcepto" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mConcepto')">&times;</button>
+            <div class="modal-hero-icon">💡</div>
+            <div class="modal-title">¿Qué son los Adverbios?</div>
+            <div class="news-panel">
+                <h4>📌 Definición Gramatical</h4>
+                <p>Sabemos que los adverbios son <strong>palabras invariables</strong> que complementan y modifican el significado de un verbo.</p>
+            </div>
+            <button class="btn-news" onclick="cerrarModal('mConcepto')">Entendido</button>
+        </div>
+    </div>
+
+    <div id="mVocabulario" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mVocabulario')">&times;</button>
+            <div class="modal-hero-icon">📚</div>
+            <div class="modal-title">Vocabulario de Adverbios</div>
+            <div class="news-panel">
+                <p><strong>anyo'</strong> (¿quién?), <strong>ahyo'</strong> (¿dónde?), <strong>kayo' nke</strong> (¿cómo?), <strong>qaj'um</strong> (¿por qué?), <strong>qamaj</strong> (¿para qué?), <strong>jarob'</strong> (¿cuánto?), <strong>jaruj</strong> (¿cuándo?).</p>
+            </div>
+            <button class="btn-news rojo" onclick="cerrarModal('mVocabulario')">Cerrar</button>
+        </div>
+    </div>
+
+    <div id="mFrases" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mFrases')">&times;</button>
+            <div class="modal-hero-icon">💬</div>
+            <div class="modal-title">Frases de Ejemplo</div>
+            <div class="news-panel">
+                <p>Ejemplo: <strong>¿Anyo' wilik wank?</strong> = ¿Quién está allá?</p>
+            </div>
+            <button class="btn-news" onclick="cerrarModal('mFrases')">Continuar</button>
+        </div>
+    </div>
+
+    <div id="mNombre" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mNombre')">&times;</button>
+            <div class="modal-hero-icon">✍️</div>
+            <div class="modal-title">Registro del Lector</div>
+            <input type="text" id="txtNombre" class="custom-input" placeholder="Escribe tu nombre..." maxlength="50">
+            <button class="btn-news" onclick="iniciarQuiz()">Comenzar Evaluación</button>
+            <button class="btn-news rojo" onclick="cerrarModal('mNombre')">Cancelar</button>
+        </div>
+    </div>
+
+    <div id="mQuiz" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mQuiz')">&times;</button>
+            <div class="modal-title">Evaluación</div>
+            <div class="question-box"><p>1️⃣ ¿Cómo se dice '¿quién?' en Poqomam?</p><select id="p1" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">anyo'</option><option value="no">ahyo'</option></select></div>
+            <div class="question-box"><p>2️⃣ ¿Qué significa 'kayo' nke'?</p><select id="p2" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">¿cómo?</option><option value="no">¿cuándo?</option></select></div>
+            <div class="question-box"><p>3️⃣ Traducción de '¿dónde?':</p><select id="p3" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">ahyo'</option><option value="no">jarob'</option></select></div>
+            <div class="question-box"><p>4️⃣ 'jaruj' pregunta sobre:</p><select id="p4" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Tiempo</option><option value="no">Lugar</option></select></div>
+            <div class="question-box"><p>5️⃣ ¿Cómo se dice '¿por qué?':</p><select id="p5" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">qaj'um</option><option value="no">qamaj</option></select></div>
+            <div class="question-box"><p>6️⃣ ¿Qué significa 'jarob''?</p><select id="p6" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">¿cuánto?</option><option value="no">¿quién?</option></select></div>
+            <div class="question-box"><p>7️⃣ 'qamaj' se refiere a:</p><select id="p7" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Finalidad</option><option value="no">Lugar</option></select></div>
+            <div class="question-box"><p>8️⃣ ¿Cómo se dice '¿cuándo?':</p><select id="p8" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">jaruj</option><option value="no">anyo'</option></select></div>
+            <div class="question-box"><p>9️⃣ ¿Qué significa 'anyo''?</p><select id="p9" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">¿quién?</option><option value="no">¿dónde?</option></select></div>
+            <div class="question-box"><p>🔟 ¿Qué tema principal se repasó?</p><select id="p10" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Frases de conversación</option><option value="no">Numeración maya</option></select></div>
+            <button class="btn-news" onclick="guardar()">🏆 ENVIAR RESPUESTAS ✨</button>
+        </div>
+    </div>
+
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-content modal-pdf-container">
+            <button class="close-btn" onclick="cerrarModal('modalPDFs')">&times;</button>
+            <div class="modal-title" style="color: #cffafe;">🌊 Hojas del Océano Poqomam 🐠</div>
+            <p style="font-size: 1.15rem; color: #cffafe; font-weight: 700; margin-bottom: 20px; text-align: center; font-family: 'Baloo 2', sans-serif;">
+                📚 10 hojas con actividades <strong>NUEVAS</strong> con estilo de <strong>océano / fondo marino</strong>.<br>
+                ✏️ Cada hoja se descarga e imprime en <strong>UNA SOLA página carta</strong>.
+            </p>
+            <div class="hojas-lista" id="hojasLista"></div>
+            <button class="btn-news rojo" style="margin-top:20px;" onclick="cerrarModal('modalPDFs')">✖ CERRAR</button>
+        </div>
+    </div>
+
+    <script>
+        const oceanEmojis = ['🐠', '🐚', '🦀', '🐙', '🐬', '🌊', '💧', '🐟', '🐡', '⭐'];
+        const oceanColors = ['#0891b2', '#06b6d4', '#0e7490', '#0c4a6e', '#10b981'];
+        let lastTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTime < 140) return;
+            lastTime = now;
+            const p = document.createElement('div');
+            p.className = 'tinta-particle';
+            p.textContent = oceanEmojis[Math.floor(Math.random() * oceanEmojis.length)];
+            p.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+            p.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+            p.style.fontSize = (Math.random() * 10 + 14) + 'px';
+            p.style.color = oceanColors[Math.floor(Math.random() * oceanColors.length)];
+            p.style.position = 'fixed';
+            p.style.pointerEvents = 'none';
+            p.style.zIndex = '9999';
+            p.style.animation = 'particleFly 1.3s forwards ease-out';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1300);
+        });
+        function abrirModal(id) { document.getElementById(id).style.display = 'flex'; if (id !== 'modalPDFs') { confetti({ particleCount: 50, spread: 80, origin: { y: 0.3 }, colors: oceanColors }); } }
+        function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
+        function lanzarConfeti() { confetti({ particleCount: 120, spread: 100, origin: { y: 0.6 }, colors: oceanColors }); }
+        function iniciarQuiz() {
+            const nombre = document.getElementById('txtNombre').value.trim();
+            if(!nombre) { alert("✍️ Escribe tu nombre."); return; }
+            cerrarModal('mNombre');
+            abrirModal('mQuiz');
+            lanzarConfeti();
+        }
+        async function guardar() {
+            const alumno = document.getElementById('txtNombre').value.trim();
+            if (!alumno) { alert('✍️ Escribe tu nombre.'); return; }
+            let aciertos = 0, resueltas = 0;
+            for (let i = 1; i <= 10; i++) {
+                const el = document.getElementById(`p${i}`);
+                if (el) {
+                    const sel = el.value;
+                    if (sel !== "") resueltas++;
+                    if (sel === "ok") aciertos++;
+                }
+            }
+            const punteo = Math.round((aciertos / 10) * 100);
+            try {
+                const res = await fetch('/api/Adverbios/GuardarPunteo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ NombreEstudiante: alumno, PunteoTotal: punteo, Errores: 10 - aciertos }) });
+                if (res.ok) {
+                    lanzarConfeti();
+                    setTimeout(() => {
+                        alert(`🐠 ¡¡EXCELENTE ${alumno.toUpperCase()}!! 🌊\n\n⭐ Punteo: ${punteo}/100\n✅ Acertaste ${aciertos} de 10.`);
+                        cerrarModal('mQuiz');
+                        window.location.reload();
+                    }, 800);
+                } else { alert('⚠️ Error al guardar.'); }
+            } catch (e) { console.error(e); alert('📡 Problema de conexión.'); }
+        }
+
+        /* ============================================================ */
+        /* 🌊 HOJAS DE EJERCICIOS PDF - ESTILO OCÉANO                   */
+        /* ============================================================ */
+
+        const ADVERBIOS = [
+            { poq:"anyo'", esp:"¿quién?", e:"👤" },
+            { poq:"ahyo'", esp:"¿dónde?", e:"📍" },
+            { poq:"kayo' nke", esp:"¿cómo?", e:"🎨" },
+            { poq:"qaj'um", esp:"¿por qué?", e:"🤔" },
+            { poq:"qamaj", esp:"¿para qué?", e:"💡" },
+            { poq:"jarob'", esp:"¿cuánto?", e:"🔢" },
+            { poq:"jaruj", esp:"¿cuándo?", e:"⏰" }
+        ];
+
+        function revolver(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+        function tomar(arr, n) { return revolver(arr).slice(0, n); }
+
+        function encabezado(numero, titulo, instruccion) {
+            return `
+            <div class="hoja-header">
+                <h1>🌊 OCÉANO POQOMAM 🌊</h1>
+                <div class="subtitulo">Burbuja ${numero} · ${titulo}</div>
+                <div class="hoja-datos">
+                    <span>🐠 Buzo: <span class="linea"></span></span>
+                    <span>📅 Fecha: <span class="linea"></span></span>
+                    <span>⭐ Punteo: <span class="linea"></span></span>
+                </div>
+            </div>
+            <div class="hoja-instruccion">${instruccion}</div>`;
+        }
+        function pie(n) { return `<div class="hoja-pie">Océano Poqomam · Burbuja ${n} de 10 · 🌊 ¡Buena inmersión! 🐠</div>`; }
+
+        /* HOJA 1 — 🐠 NADA Y TRADUCE */
+        function hoja1() {
+            const sel = tomar(ADVERBIOS, 6);
+            let h = encabezado(1, "Nada y Traduce 🐠", "Traduce cada adverbio interrogativo al español mientras el pez nada.");
+            h += `<div class="hoja-seccion"><h3>🐠 ¡Nada con los peces!</h3>`;
+            sel.forEach((a, i) => {
+                h += `<div class="pez-item">
+                    <span class="pez-icon">🐠</span>
+                    <div class="pez-info">
+                        <div class="pez-frase">${i+1}. ${a.e} ${a.poq}</div>
+                        <div style="font-size:11px; color:#0891b2; font-weight:800; margin-bottom:4px;">✏️ Traduce al español:</div>
+                        <div class="pez-linea"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(1);
+        }
+
+        /* HOJA 2 — 🐚 CONCHA CON PALABRAS */
+        function hoja2() {
+            const frases = [
+                { esp:"¿Quién está allá?", partes:["Anyo'", "wilik", "wank?"] },
+                { esp:"¿Dónde están ellos?", partes:["Ahyo'", "wilke'", "keew?"] },
+                { esp:"¿Cómo se hace esto?", partes:["Kayo'", "nke", "i-b'ano'", "wa'?"] },
+                { esp:"¿Cuándo vendrás?", partes:["Jaruj", "tii'", "ti-chal-at?"] }
+            ];
+            let h = encabezado(2, "Concha con Palabras 🐚", "Ordena las palabras dentro de la concha para formar la frase correcta.");
+            h += `<div class="hoja-seccion"><h3>🐚 ¡Abre la concha!</h3>`;
+            frases.forEach((f, i) => {
+                const desorden = revolver([...f.partes]);
+                h += `<div class="concha-item">
+                    <span class="concha-titulo">🐚 CONCHA ${i+1}</span>
+                    <div class="concha-esp">🇪🇸 Significado: <strong>${f.esp}</strong></div>
+                    <div class="concha-piezas">${desorden.map(p => `<span>${p}</span>`).join("")}</div>
+                    <div style="font-size:11px; color:#0891b2; font-weight:700; margin-bottom:4px;">✏️ Escribe la frase en orden:</div>
+                    <div class="concha-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(2);
+        }
+
+        /* HOJA 3 — 🦀 CANGREJO CLASIFICADOR */
+        function hoja3() {
+            const tipos = ["Persona", "Lugar", "Tiempo", "Causa"];
+            const piezas = revolver([
+                {p:"anyo'", t:"Persona"}, {p:"ahyo'", t:"Lugar"}, {p:"jaruj", t:"Tiempo"},
+                {p:"qaj'um", t:"Causa"}, {p:"jarob'", t:"Cantidad"}, {p:"qamaj", t:"Finalidad"},
+                {p:"kayo' nke", t:"Modo"}
+            ]);
+            let h = encabezado(3, "Cangrejo Clasificador 🦀", "Ayuda al cangrejo a clasificar cada adverbio en su caja correcta.");
+            h += `<div class="hoja-seccion"><h3>🦀 ¡Clasifica los adverbios!</h3>
+            <div class="cangrejo-banco">
+                <strong>🦀 CONCHAS DEL CANGREJO:</strong><br>
+                ${piezas.map(p => `<span>${p.p}</span>`).join("")}
+            </div>
+            <div class="cangrejo-grid">`;
+            tipos.forEach(t => {
+                h += `<div class="cangrejo-item">
+                    <span class="cangrejo-titulo">${t}</span>
+                    <div class="cangrejo-caja"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(3);
+        }
+
+        /* HOJA 4 — 🐙 PULPO PREGUNTÓN */
+        function hoja4() {
+            const frases = [
+                { esp:"¿Quién está allá?", hueco:"_______ wilik wank?", tipo:"Persona", e:"👤" },
+                { esp:"¿Dónde están ellos?", hueco:"_______ wilke' keew?", tipo:"Lugar", e:"📍" },
+                { esp:"¿Cómo se hace esto?", hueco:"_______ i-b'ano' wa'?", tipo:"Modo", e:"🎨" },
+                { esp:"¿Cuándo vendrás?", hueco:"_______ ti-chal-at?", tipo:"Tiempo", e:"⏰" },
+                { esp:"¿Cuánto cuesta esto?", hueco:"_______ i-tz'aaq wa'?", tipo:"Cantidad", e:"🔢" },
+                { esp:"¿Por qué estás triste?", hueco:"_______ q'eh-at?", tipo:"Causa", e:"🤔" }
+            ];
+            let h = encabezado(4, "Pulpo Preguntón 🐙", "Completa cada pregunta escribiendo el adverbio que falta.");
+            h += `<div class="hoja-seccion"><h3>🐙 ¡Ayuda al pulpo!</h3>`;
+            frases.forEach((f, i) => {
+                h += `<div class="pulpo-item">
+                    <div class="pulpo-frase">${i+1}. ${f.e} ${f.hueco} <em>(${f.esp})</em></div>
+                    <div class="pulpo-pista">✏️ Escribe el adverbio (${f.tipo}):</div>
+                    <div class="pulpo-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(4);
+        }
+
+        /* HOJA 5 — 🐬 SALTO DEL DELFÍN */
+        function hoja5() {
+            const frases = [
+                { esp:"¿Quién está allá?", correcta:"Anyo'", opciones:["Anyo'", "Ahyo'", "Jaruj"] },
+                { esp:"¿Dónde están ellos?", correcta:"Ahyo'", opciones:["Ahyo'", "Anyo'", "Jarob'"] },
+                { esp:"¿Cómo se hace esto?", correcta:"Kayo' nke", opciones:["Kayo' nke", "Qamaj", "Jaruj"] },
+                { esp:"¿Cuándo vendrás?", correcta:"Jaruj", opciones:["Jaruj", "Jarob'", "Anyo'"] },
+                { esp:"¿Por qué estás triste?", correcta:"Qaj'um", opciones:["Qaj'um", "Qamaj", "Kayo' nke"] },
+                { esp:"¿Cuánto cuesta esto?", correcta:"Jarob'", opciones:["Jarob'", "Jaruj", "Anyo'"] }
+            ];
+            let h = encabezado(5, "Salto del Delfín 🐬", "El delfín solo dice la respuesta correcta. Escribe el adverbio correcto.");
+            h += `<div class="hoja-seccion"><h3>🐬 ¡Sigue al delfín!</h3>`;
+            frases.forEach((f, i) => {
+                h += `<div class="delfin-item">
+                    <div class="delfin-pregunta">${i+1}. ¿Cuál adverbio usarías para: <strong>${f.esp}</strong>?</div>
+                    <div class="delfin-opciones">
+                        ${f.opciones.map(o => `<span>🐬 ${o}</span>`).join("")}
+                    </div>
+                    <div style="font-size:11px; color:#0891b2; font-weight:700; margin-bottom:4px;">✏️ Escribe el correcto:</div>
+                    <div class="delfin-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(5);
+        }
+
+        /* HOJA 6 — 🌊 OLA DE FRASES (INVENTAR) */
+        function hoja6() {
+            const sel = tomar(ADVERBIOS, 6);
+            let h = encabezado(6, "Ola de Frases 🌊", "Inventa una oración en Poqomam usando el adverbio indicado, como una ola del mar.");
+            h += `<div class="hoja-seccion"><h3>🌊 ¡Surfea las olas!</h3>`;
+            sel.forEach((a, i) => {
+                h += `<div class="ola-item">
+                    <span class="ola-titulo">🌊 OLA ${i+1} · ${a.e} ${a.poq} (${a.esp})</span>
+                    <div style="font-size:11px; color:#0891b2; font-weight:700; margin-bottom:4px;">✏️ Escribe tu oración en Poqomam:</div>
+                    <div class="ola-linea"></div>
+                    <div style="font-size:11px; color:#0891b2; font-weight:700; margin-bottom:4px;">✏️ Escribe su significado en español:</div>
+                    <div class="ola-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(6);
+        }
+
+        /* HOJA 7 — 🐟 CARDUMEN DE PREGUNTAS (UNIR) */
+        function hoja7() {
+            const sel = tomar(ADVERBIOS, 6);
+            const der = revolver([...sel]);
+            let h = encabezado(7, "Cardumen de Preguntas 🐟", "Une cada adverbio con su significado, como un cardumen de peces.");
+            h += `<div class="hoja-seccion"><h3>🐟 ¡Une el cardumen!</h3>
+            <div class="cardumen-grid">
+                <div class="cardumen-col">
+                    ${sel.map((a, i) => `<div class="cardumen-item"><span class="num-c">${i+1}</span>🐟 ${a.poq}</div>`).join("")}
+                </div>
+                <div class="cardumen-col">
+                    ${der.map((a, i) => `<div class="cardumen-item destino"><span class="num-c">${String.fromCharCode(65+i)}</span>${a.esp}</div>`).join("")}
+                </div>
+            </div></div>`;
+            return h + pie(7);
+        }
+
+        /* HOJA 8 — 🦈 TIBURÓN CORRECTOR */
+        function hoja8() {
+            const errores = [
+                { mal:"Ahyo' wilik wank", bien:"Anyo' wilik wank", e:"👤" },
+                { mal:"Anyo' wilke' keew", bien:"Ahyo' wilke' keew", e:"📍" },
+                { mal:"Jarob' ti-chal-at", bien:"Jaruj ti-chal-at", e:"⏰" },
+                { mal:"Qamaj q'eh-at", bien:"Qaj'um q'eh-at", e:"🤔" },
+                { mal:"Jaruj i-tz'aaq wa'", bien:"Jarob' i-tz'aaq wa'", e:"🔢" }
+            ];
+            let h = encabezado(8, "Tiburón Corrector 🦈", "El tiburón cometió errores. Corrige cada frase escribiendo la forma correcta.");
+            h += `<div class="hoja-seccion"><h3>🦈 ¡Corrige al tiburón!</h3>`;
+            errores.forEach((e, i) => {
+                h += `<div class="tiburon-item">
+                    <div class="tiburon-frase">🦈 ${i+1}. ${e.e} El tiburón escribió: <strong style="color:#dc2626;">${e.mal}</strong> ❌</div>
+                    <div class="tiburon-pista">✏️ Escribe la forma correcta:</div>
+                    <div class="tiburon-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(8);
+        }
+
+        /* HOJA 9 — 🪸 ARRECIFE DE CORAL (DIBUJAR) */
+        function hoja9() {
+            const escenas = [
+                { p:"¿Quién está allá?", e:"👤" },
+                { p:"¿Dónde están ellos?", e:"📍" },
+                { p:"¿Cuándo vendrás?", e:"⏰" },
+                { p:"¿Cómo se hace esto?", e:"🎨" }
+            ];
+            let h = encabezado(9, "Arrecife de Coral 🪸", "Dibuja la escena según el adverbio y escribe su traducción.");
+            h += `<div class="hoja-seccion"><h3>🪸 ¡Decora el arrecife!</h3>
+            <div class="arrecife-grid">`;
+            escenas.forEach((e, i) => {
+                h += `<div class="arrecife-item">
+                    <span class="arrecife-titulo">${i+1}. ${e.e} ${e.p}</span>
+                    <div class="arrecife-marco"></div>
+                    <div style="font-size:11px; color:#0891b2; font-weight:700; margin-bottom:4px;">✏️ Escribe el adverbio:</div>
+                    <div class="arrecife-linea"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(9);
+        }
+
+        /* HOJA 10 — 🏆 MARATÓN SUBMARINO */
+        function hoja10() {
+            const sel = tomar(ADVERBIOS, 4);
+            let h = encabezado(10, "¡Maratón Submarino! 🏆", "Completa las 4 pruebas del maratón. ¡Tú puedes, buzo!");
+            h += `<div class="hoja-seccion">`;
+            h += `<div class="maraton-oceano">
+                <span class="titulo-mar">🐠 Prueba 1 · Traduce al Poqomam</span>
+                <div class="pregunta-mar">Traduce: "<strong>${sel[0].esp}</strong>"</div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-oceano">
+                <span class="titulo-mar">🐚 Prueba 2 · Traduce al español</span>
+                <div class="pregunta-mar">Traduce: "<strong>${sel[1].poq}</strong>"</div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-oceano">
+                <span class="titulo-mar">🦀 Prueba 3 · Completa la tabla</span>
+                <div class="pregunta-mar">Escribe el significado de cada adverbio:</div>
+                <table>
+                    <tr><td class="titulo-td">anyo'</td><td></td></tr>
+                    <tr><td class="titulo-td">ahyo'</td><td></td></tr>
+                    <tr><td class="titulo-td">jaruj</td><td></td></tr>
+                </table>
+            </div>`;
+            h += `<div class="maraton-oceano">
+                <span class="titulo-mar">🏆 Prueba 4 · Inventa tu pregunta</span>
+                <div class="pregunta-mar">Escribe una pregunta completa en Poqomam:</div>
+                <div class="linea-mar"></div>
+                <div class="linea-mar" style="margin-top:6px;"></div>
+                <div style="font-size:11px; color:#0891b2; font-weight:700; margin-top:6px;">✏️ Adverbio usado: _______________________________</div>
+            </div>`;
+            h += `</div>`;
+            return h + pie(10);
+        }
+
+        const gen = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+        const titulos = {
+            1: "Nada y Traduce",
+            2: "Concha con Palabras",
+            3: "Cangrejo Clasificador",
+            4: "Pulpo Preguntón",
+            5: "Salto del Delfín",
+            6: "Ola de Frases",
+            7: "Cardumen de Preguntas",
+            8: "Tiburón Corrector",
+            9: "Arrecife de Coral",
+            10: "¡Maratón Submarino!"
+        };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `<h3>🌊 Burbuja ${i} · ${titulos[i]} 🐠</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll"><div class="hoja-carta" id="hojaCarta${i}">${gen[i]()}</div></div>`;
+                cont.appendChild(wrapper);
+            }
+            document.getElementById("modalPDFs").style.display = "flex";
+        }
+
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_Poqomam_Oceano.pdf";
+            const opciones = {
+                margin: 0,
+                filename: nombre,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#f0f9ff',
+                    scrollX: 0,
+                    scrollY: 0,
+                    width: el.scrollWidth,
+                    height: el.scrollHeight
+                },
+                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' },
+                pagebreak: { mode: [] }
+            };
+            html2pdf().set(opciones).from(el).save();
+        }
+
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const ventana = window.open('', '', 'width=900,height=1200');
+            const estilos = Array.from(document.styleSheets).map(s => {
+                try { return Array.from(s.cssRules).map(r => r.cssText).join(''); }
+                catch(e){ return ''; }
+            }).join('');
+            ventana.document.write(`
+                <html>
+                <head>
+                    <title>Hoja ${n}</title>
+                    <style>
+                        @page { size: letter portrait; margin: 0; }
+                        html, body { margin: 0; padding: 0; background: #f0f9ff; }
+                        .hoja-carta {
+                            width: 21.59cm !important;
+                            height: 27.94cm !important;
+                            max-height: 27.94cm !important;
+                            overflow: hidden !important;
+                            margin: 0 auto !important;
+                            box-shadow: none !important;
+                        }
+                        ${estilos}
+                    </style>
+                </head>
+                <body>${el.outerHTML}</body>
+                </html>
+            `);
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); ventana.close(); }, 600);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-news') || e.target.closest('.menu-card') || e.target.closest('.header-mascot') || e.target.closest('select') || e.target.closest('.close-btn') || e.target.closest('input') || e.target.closest('.btn-pdf') || e.target.closest('.btn-print') || e.target.closest('.modal-pdf-container')) return;
+            confetti({ particleCount: 12, spread: 45, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }, colors: oceanColors });
+        });
+    </script>
+</body>
+</html>

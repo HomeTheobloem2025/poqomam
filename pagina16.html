@@ -1,0 +1,1373 @@
+﻿﻿﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏰 Reino Poqomam - Estructura de Frases 🌟</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;900&family=MedievalSharp&family=Baloo+2:wght@700;800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --royal-gold: #d4af37;
+            --royal-gold-dark: #a8891f;
+            --royal-gold-light: #f0d76c;
+            --royal-purple: #4a148c;
+            --royal-purple-dark: #2a0a4a;
+            --royal-red: #8b1538;
+            --royal-blue: #1e3a8a;
+            --royal-green: #166534;
+            --stone-gray: #6b7280;
+            --stone-light: #d1d5db;
+            --parchment: #f4e8c1;
+            --parchment-dark: #e0cfa4;
+            --ink-brown: #451a03;
+            --dragon-green: #22c55e;
+            --dragon-red: #dc2626;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { overflow-x: hidden; }
+
+        body {
+            font-family: 'Baloo 2', 'Cinzel', serif;
+            background: radial-gradient(ellipse at 50% 0%, #ffb347 0%, transparent 50%), radial-gradient(ellipse at 50% 100%, #2a0a4a 0%, #4a148c 50%, #1a0529 100%), linear-gradient(180deg, #ff7e5f 0%, #6b2d8f 40%, #2a0a4a 100%);
+            min-height: 100vh;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 30px 20px 100px 20px;
+            position: relative;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(2px 2px at 10% 15%, #fff, transparent), radial-gradient(2px 2px at 30% 8%, #ffe5b4, transparent), radial-gradient(1px 1px at 50% 12%, #fff, transparent), radial-gradient(2px 2px at 70% 5%, #ffe5b4, transparent), radial-gradient(1px 1px at 85% 18%, #fff, transparent);
+            animation: starTwinkle 4s infinite alternate;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes starTwinkle { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+        .castle-bg { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+
+        .torch { position: absolute; font-size: 3rem; animation: torchFlicker 1s infinite alternate; filter: drop-shadow(0 0 20px #ff6600); }
+        @keyframes torchFlicker { 0% { transform: scale(1) rotate(-3deg); } 100% { transform: scale(1.1) rotate(3deg); filter: drop-shadow(0 0 30px #ffaa00) brightness(1.3); } }
+
+        .dragon { position: absolute; font-size: 3.5rem; animation: dragonFly 15s infinite ease-in-out; filter: drop-shadow(0 0 15px #dc2626); z-index: 2; }
+        @keyframes dragonFly { 0% { transform: translate(0, 0) rotate(-5deg); } 50% { transform: translate(60vw, 20px) rotate(-5deg); } 100% { transform: translate(105vw, 10px) rotate(0deg); } }
+
+        .banner { position: absolute; font-size: 2.5rem; animation: bannerWave 3s infinite ease-in-out; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); }
+        @keyframes bannerWave { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+        .royal-particle { position: fixed; pointer-events: none; font-size: 1.8rem; z-index: 9999; animation: particleFly 1.3s forwards ease-out; }
+        @keyframes particleFly { 0% { opacity: 1; transform: scale(1) rotate(0deg); } 100% { opacity: 0; transform: scale(0.2) translateY(-80px) rotate(360deg); } }
+
+        .container { width: 100%; max-width: 1000px; z-index: 10; position: relative; display: flex; flex-direction: column; gap: 35px; align-items: center; padding-top: 20px; }
+
+        .royal-header {
+            position: relative;
+            background: linear-gradient(135deg, var(--royal-purple) 0%, var(--royal-red) 50%, var(--royal-purple-dark) 100%);
+            border: 8px solid var(--royal-gold);
+            border-radius: 20px;
+            padding: 35px 45px;
+            width: 100%;
+            box-shadow: 0 0 0 4px var(--royal-gold-dark), 0 0 0 8px #1a0529, 0 25px 60px rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .royal-header::before, .royal-header::after { content: "⚜"; position: absolute; font-size: 2rem; color: var(--royal-gold); text-shadow: 0 0 15px var(--royal-gold); }
+        .royal-header::before { top: 8px; left: 12px; }
+        .royal-header::after { bottom: 8px; right: 12px; }
+
+        .header-content h1 { font-family: 'Cinzel Decorative', serif; font-weight: 900; font-size: clamp(1.3rem, 3vw, 2.2rem); letter-spacing: 3px; color: var(--royal-gold-light); text-shadow: 2px 2px 0 #000, 4px 4px 12px rgba(0,0,0,0.9), 0 0 30px var(--royal-gold); }
+        .header-content p { font-family: 'MedievalSharp', cursive; font-size: 1.2rem; color: var(--royal-gold); letter-spacing: 3px; margin-top: 10px; }
+
+        .header-mascot { font-size: 5rem; cursor: pointer; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.7)); animation: mascotBounce 3s infinite ease-in-out; transition: transform 0.3s; }
+        .header-mascot:hover { transform: scale(1.25) rotate(-12deg); }
+        @keyframes mascotBounce { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-15px) rotate(5deg); } }
+
+        .repaso-anterior-royal {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(74, 20, 140, 0.95), rgba(139, 21, 56, 0.95));
+            border: 5px solid var(--royal-gold);
+            border-radius: 20px;
+            padding: 28px 32px;
+            box-shadow: 0 0 0 4px var(--royal-gold-dark), 0 15px 40px rgba(0,0,0,0.6);
+            text-align: center;
+        }
+
+        .repaso-anterior-royal h3 { font-family: 'Cinzel Decorative', serif; color: var(--royal-gold-light); font-size: 1.3rem; margin-bottom: 15px; letter-spacing: 2px; text-shadow: 2px 2px 0 #000; }
+        .repaso-anterior-royal p { font-size: 1.05rem; color: #fff; font-weight: 700; line-height: 1.7; }
+        .repaso-anterior-royal strong { color: var(--royal-gold); font-family: 'MedievalSharp', cursive; }
+
+        .shields-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; width: 100%; padding: 15px; }
+
+        .shield-card {
+            position: relative;
+            padding: 50px 25px 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: linear-gradient(180deg, #6b7280 0%, #4b5563 100%);
+            border: 6px solid var(--royal-gold);
+            border-radius: 20px 20px 50% 50% / 20px 20px 100% 100%;
+            box-shadow: 0 15px 0 var(--royal-gold-dark), 0 25px 50px rgba(0,0,0,0.7);
+        }
+
+        .shield-1 { background: linear-gradient(180deg, var(--royal-blue) 0%, #1a2058 100%); }
+        .shield-2 { background: linear-gradient(180deg, var(--royal-red) 0%, #5a0d24 100%); }
+        .shield-3 { background: linear-gradient(180deg, var(--royal-green) 0%, #0d3319 100%); }
+        .shield-4 { background: linear-gradient(180deg, var(--royal-purple) 0%, #2a0a4a 100%); }
+        .shield-5 { background: linear-gradient(180deg, #DC2626 0%, #7F1D1D 100%); }
+
+        .shield-card:hover { transform: translateY(-15px) scale(1.05) rotate(-2deg); box-shadow: 0 22px 0 var(--royal-gold-dark), 0 0 80px var(--royal-gold); }
+
+        .shield-icon { font-size: 5rem; margin-bottom: 15px; display: inline-block; animation: iconBounce 2.5s infinite ease-in-out; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.7)); }
+        @keyframes iconBounce { 0%, 100% { transform: rotate(-6deg) scale(1); } 50% { transform: rotate(6deg) scale(1.1); } }
+
+        .shield-card h3 { font-family: 'Cinzel Decorative', serif; font-weight: 900; font-size: 1.2rem; letter-spacing: 2px; color: var(--royal-gold-light); margin-bottom: 8px; text-shadow: 2px 2px 0 rgba(0,0,0,0.8); }
+        .shield-card p { font-family: 'MedievalSharp', cursive; font-size: 0.95rem; color: #fff; background: rgba(0, 0, 0, 0.5); padding: 5px 14px; border-radius: 15px; display: inline-block; border: 2px dashed var(--royal-gold); }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(10, 2, 25, 0.95); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+
+        .modal-content {
+            position: relative;
+            background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+            border: 12px solid var(--royal-gold);
+            border-radius: 15px;
+            padding: 60px 45px 45px;
+            width: 95%;
+            max-width: 950px;
+            max-height: 92vh;
+            overflow-y: auto;
+            color: var(--ink-brown);
+            box-shadow: 0 0 0 5px var(--royal-gold-dark), 0 0 0 10px #1a0529, 0 30px 70px rgba(0,0,0,0.8);
+            text-align: left;
+        }
+
+        .close-btn { position: absolute; top: 15px; right: 15px; background: linear-gradient(180deg, var(--royal-red), #5a0d24); border: 4px solid var(--royal-gold); color: var(--royal-gold-light); font-size: 1.4rem; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 0 var(--royal-gold-dark); z-index: 5; font-weight: 800; }
+        .close-btn:hover { transform: translateY(-3px) rotate(90deg); }
+
+        .modal-title { font-family: 'Cinzel Decorative', serif; font-weight: 900; font-size: clamp(1.2rem, 3vw, 1.9rem); color: var(--royal-gold-light); text-align: center; margin-bottom: 30px; letter-spacing: 2px; padding: 18px 35px; background: linear-gradient(135deg, var(--royal-purple), var(--royal-red)); border: 4px solid var(--royal-gold); border-radius: 15px; display: inline-block; position: relative; left: 50%; transform: translateX(-50%); box-shadow: 0 8px 0 var(--royal-gold-dark); }
+
+        .info-scroll { background: rgba(255, 255, 255, 0.6); border: 3px solid var(--royal-gold); border-left: 8px solid var(--royal-red); border-radius: 12px; padding: 22px 28px; font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px; color: var(--ink-brown); font-weight: 700; }
+
+        .btn-royal { width: 100%; background: linear-gradient(180deg, var(--royal-gold) 0%, var(--royal-gold-dark) 100%); color: var(--royal-purple-dark); border: 4px solid #fff; border-radius: 15px; padding: 18px; font-family: 'Cinzel Decorative', serif; font-weight: 900; font-size: 1.2rem; letter-spacing: 3px; cursor: pointer; margin-top: 20px; box-shadow: 0 8px 0 #5a4a0f; transition: all 0.2s; }
+        .btn-royal:hover { transform: translateY(-4px); }
+        .btn-royal.red { background: linear-gradient(180deg, var(--royal-red), #5a0d24); color: var(--royal-gold-light); }
+        .btn-royal.purple { background: linear-gradient(180deg, var(--royal-purple), var(--royal-purple-dark)); color: var(--royal-gold-light); }
+
+        .custom-input { width: 100%; padding: 15px 22px; border-radius: 10px; border: 4px solid var(--royal-gold); background: var(--parchment); color: var(--ink-brown); font-size: 1.15rem; font-weight: 700; margin-top: 10px; outline: none; text-align: center; }
+
+        .question-box { background: rgba(255,255,255,0.6); padding: 20px 22px 20px 70px; border-radius: 12px; margin-bottom: 15px; border: 3px solid var(--royal-gold); position: relative; }
+        .question-box::before { content: "⚔️"; position: absolute; top: 50%; left: 15px; transform: translateY(-50%); width: 45px; height: 45px; background: linear-gradient(135deg, var(--royal-red), var(--royal-purple)); color: #fff; border: 3px solid var(--royal-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .question-box p { font-size: 1.1rem; font-weight: 700; color: var(--ink-brown); margin-bottom: 8px; }
+
+        /* ============================================================ */
+        /* 📜 HOJAS DE EJERCICIOS PDF - ESTILO PERGAMINO MEDIEVAL       */
+        /* ============================================================ */
+        .modal-pdf-container { max-width: 95% !important; background: #2a0a4a !important; border-color: #d4af37 !important; }
+        .hojas-lista { display: flex; flex-direction: column; gap: 24px; }
+        .hoja-wrapper {
+            background: linear-gradient(180deg, #4a148c, #2a0a4a);
+            border: 6px solid #d4af37;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 0 0 4px #a8891f, 0 0 0 8px #1a0529, 0 15px 30px rgba(0,0,0,0.7);
+            position: relative;
+        }
+        .hoja-wrapper::before { content: "⚜ 📜 ⚔️ 🛡️ 👑"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #2a0a4a; padding: 0 12px; color: #d4af37; font-size: 14px; letter-spacing: 6px; }
+        .hoja-wrapper h3 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 20px;
+            color: #f0d76c;
+            margin-bottom: 14px;
+            text-align: center;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 0 #000, 0 0 20px rgba(212, 175, 55, 0.8);
+        }
+        .hoja-acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+        .btn-pdf, .btn-print {
+            padding: 10px 20px; border: 3px solid #d4af37;
+            border-radius: 8px; font-weight: 900; font-size: 13px;
+            cursor: pointer; transition: .2s ease;
+            font-family: 'Cinzel Decorative', serif;
+            letter-spacing: 2px;
+        }
+        .btn-pdf { background: linear-gradient(180deg, #DC2626, #7F1D1D); color: #f0d76c; }
+        .btn-print { background: linear-gradient(180deg, #166534, #14532d); color: #fff; }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(212, 175, 55, 0.5); }
+        .hoja-scroll { overflow-x: auto; background: #1a0529; border-radius: 10px; padding: 14px; border: 3px solid #a8891f; }
+
+        .hoja-carta {
+            width: 21.59cm;
+            height: 27.94cm;
+            max-height: 27.94cm;
+            overflow: hidden;
+            background: #f4e8c1;
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(212, 175, 55, 0.15), transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(139, 21, 56, 0.08), transparent 40%),
+                radial-gradient(circle, rgba(69, 26, 3, 0.08) 1px, transparent 1.5px);
+            background-size: 100% 100%, 100% 100%, 20px 20px;
+            color: #451a03;
+            padding: 0.7cm 0.8cm;
+            margin: 0 auto;
+            font-family: 'IM Fell English', 'Cinzel', serif;
+            box-sizing: border-box;
+            border: 8px solid #d4af37;
+            outline: 3px solid #a8891f;
+            outline-offset: -8px;
+            border-radius: 8px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+        .hoja-carta::before {
+            content: "⚜ 📜 ⚔️ 🛡️ 👑";
+            position: absolute;
+            top: 6px; left: 50%;
+            transform: translateX(-50%);
+            color: #8b1538;
+            font-size: 14px;
+            letter-spacing: 10px;
+        }
+
+        .hoja-carta .hoja-header {
+            background: linear-gradient(135deg, #4a148c, #8b1538);
+            border: 4px solid #d4af37;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            margin-top: 10px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            box-shadow: 0 5px 0 #a8891f;
+        }
+        .hoja-carta .hoja-header::before {
+            content: "⚜ DECRETO REAL POQOMAM ⚜";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #d4af37;
+            color: #2a0a4a;
+            font-family: 'Cinzel Decorative', serif;
+            font-weight: 900;
+            font-size: 10px;
+            letter-spacing: 2px;
+            padding: 3px 12px;
+            border-radius: 4px;
+            border: 2px solid #fff;
+            box-shadow: 0 3px 0 #5a4a0f;
+        }
+        .hoja-carta .hoja-header h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-weight: 900;
+            font-size: 20px;
+            color: #f0d76c;
+            margin: 4px 0 2px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #2a0a4a;
+        }
+        .hoja-carta .hoja-header .subtitulo {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 12px;
+            color: #f0d76c;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+        .hoja-carta .hoja-datos {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            font-size: 11px; color: #f0d76c; font-weight: 700;
+            margin-top: 6px; gap: 6px;
+            font-family: 'MedievalSharp', cursive;
+            border-top: 1px dashed #f0d76c;
+            padding-top: 6px;
+        }
+        .hoja-carta .hoja-datos .linea {
+            display: inline-block;
+            border-bottom: 1px solid #f0d76c;
+            min-width: 80px;
+            margin-left: 4px;
+            height: 12px;
+        }
+        .hoja-carta .hoja-instruccion {
+            background: linear-gradient(180deg, #fef3c7, #fde68a);
+            border-left: 6px solid #8b1538;
+            border-right: 6px solid #8b1538;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12px;
+            color: #451a03;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+            font-family: 'IM Fell English', cursive;
+            font-style: italic;
+            box-shadow: 0 3px 0 #a8891f;
+        }
+        .hoja-carta .hoja-instruccion::before { content: "⚜ "; color: #8b1538; }
+        .hoja-carta .hoja-instruccion::after { content: " ⚜"; color: #8b1538; }
+
+        .hoja-carta .hoja-seccion { margin-bottom: 10px; flex: 1 1 auto; }
+        .hoja-carta .hoja-seccion h3 {
+            font-family: 'Cinzel Decorative', serif;
+            font-weight: 900;
+            font-size: 13px;
+            color: #fff;
+            background: linear-gradient(135deg, #4a148c, #8b1538);
+            border: 2px solid #d4af37;
+            padding: 5px 14px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            box-shadow: 0 3px 0 #2a0a4a;
+        }
+
+        .hoja-carta .hoja-pregunta {
+            font-size: 13px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid #a8891f;
+            border-left: 6px solid #8b1538;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-family: 'Baloo 2', sans-serif;
+            box-shadow: 0 3px 0 #e0cfa4;
+        }
+        .hoja-carta .hoja-pregunta .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #d4af37, #a8891f);
+            color: #2a0a4a;
+            width: 28px; height: 28px;
+            text-align: center; border-radius: 50%;
+            font-weight: 900; font-size: 13px; flex-shrink: 0;
+            font-family: 'Cinzel Decorative', serif;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 0 #5a4a0f;
+        }
+        .hoja-carta .hoja-pregunta .emoji-p { font-size: 20px; flex-shrink: 0; }
+        .hoja-carta .hoja-pregunta strong { color: #8b1538; font-size: 13px; font-weight: 800; }
+        .hoja-carta .hoja-pregunta .poq {
+            font-family: 'MedievalSharp', cursive;
+            color: #4a148c;
+            font-size: 14px;
+            font-weight: 700;
+            background: rgba(212, 175, 55, 0.25);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 2px dashed #d4af37;
+        }
+        .hoja-carta .hoja-linea {
+            border-bottom: 2px dotted #8b1538;
+            height: 22px;
+            margin: 4px 0 4px 32px;
+        }
+
+        /* PERGAMINO */
+        .pergamino-item {
+            background: linear-gradient(180deg, #fef9e7, #fde68a);
+            border: 3px solid #a8891f;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            box-shadow: 0 4px 0 #5a4a0f;
+        }
+        .pergamino-item::before, .pergamino-item::after {
+            content: "⚜";
+            position: absolute;
+            font-size: 14px;
+            color: #8b1538;
+        }
+        .pergamino-item::before { top: 4px; left: 6px; }
+        .pergamino-item::after { bottom: 4px; right: 6px; }
+        .pergamino-item .pergamino-icon { font-size: 28px; flex-shrink: 0; }
+        .pergamino-item .pergamino-info { flex: 1; }
+        .pergamino-item .pergamino-frase {
+            font-family: 'IM Fell English', cursive;
+            font-size: 15px;
+            color: #4a148c;
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-style: italic;
+        }
+        .pergamino-item .pergamino-linea {
+            border-bottom: 2px dotted #8b1538;
+            height: 20px;
+        }
+
+        /* ESCUDO HERÁLDICO */
+        .escudo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .escudo-item {
+            background: rgba(255,255,255,0.7);
+            border: 3px solid #a8891f;
+            border-radius: 20px 20px 50% 50% / 20px 20px 100% 100%;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 4px 0 #5a4a0f;
+        }
+        .escudo-item .escudo-titulo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 12px;
+            color: #fff;
+            background: linear-gradient(135deg, #8b1538, #4a148c);
+            padding: 3px 10px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 6px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 2px 0 #2a0a4a;
+        }
+        .escudo-item .escudo-caja {
+            background: #fef9e7;
+            border: 2px dashed #8b1538;
+            border-radius: 8px;
+            min-height: 50px;
+            padding: 6px;
+        }
+        .escudo-banco {
+            background: #fef9e7;
+            border: 3px solid #a8891f;
+            border-radius: 10px;
+            padding: 8px;
+            margin-bottom: 10px;
+            text-align: center;
+            box-shadow: 0 4px 0 #5a4a0f;
+        }
+        .escudo-banco strong {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 12px;
+            color: #8b1538;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .escudo-banco span {
+            display: inline-block;
+            background: linear-gradient(180deg, #d4af37, #a8891f);
+            color: #2a0a4a;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            margin: 2px;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #5a4a0f;
+        }
+
+        /* ORDEN DE CABALLERÍA */
+        .orden-item {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #a8891f;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #e0cfa4;
+        }
+        .orden-item .orden-titulo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 12px;
+            color: #fff;
+            background: linear-gradient(135deg, #8b1538, #4a148c);
+            padding: 3px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 6px;
+            border: 2px solid #d4af37;
+        }
+        .orden-item .orden-esp {
+            font-family: 'IM Fell English', cursive;
+            font-size: 12px;
+            color: #451a03;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-style: italic;
+        }
+        .orden-item .orden-piezas {
+            background: #fef9e7;
+            border: 2px dashed #8b1538;
+            border-radius: 8px;
+            padding: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 6px;
+        }
+        .orden-item .orden-piezas span {
+            background: linear-gradient(180deg, #d4af37, #a8891f);
+            color: #2a0a4a;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #5a4a0f;
+        }
+        .orden-item .orden-linea {
+            border-bottom: 2px dotted #8b1538;
+            height: 22px;
+        }
+
+        /* CORONA DEL REY */
+        .corona-item {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #a8891f;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #e0cfa4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .corona-item .corona-icon { font-size: 28px; flex-shrink: 0; }
+        .corona-item .corona-info { flex: 1; }
+        .corona-item .corona-frase {
+            font-family: 'IM Fell English', cursive;
+            font-size: 14px;
+            color: #4a148c;
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-style: italic;
+        }
+        .corona-item .corona-linea {
+            border-bottom: 2px dotted #8b1538;
+            height: 20px;
+        }
+
+        /* TORRE DEL CASTILLO */
+        .torre-item {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #a8891f;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #e0cfa4;
+        }
+        .torre-item .torre-titulo {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 12px;
+            color: #8b1538;
+            margin-bottom: 6px;
+            display: block;
+            letter-spacing: 1px;
+        }
+        .torre-item .torre-bloque {
+            background: linear-gradient(180deg, #fef9e7, #fde68a);
+            border: 2px solid #a8891f;
+            border-radius: 6px;
+            padding: 5px 10px;
+            margin-bottom: 4px;
+            font-family: 'IM Fell English', cursive;
+            font-size: 12px;
+            color: #451a03;
+            font-weight: 700;
+        }
+        .torre-item .torre-linea {
+            border-bottom: 2px dotted #8b1538;
+            height: 20px;
+            margin-bottom: 4px;
+        }
+
+        /* CUEVA DEL DRAGÓN */
+        .cueva-item {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #a8891f;
+            border-left: 6px solid #8b1538;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #e0cfa4;
+        }
+        .cueva-item .cueva-pregunta {
+            font-family: 'IM Fell English', cursive;
+            font-size: 13px;
+            color: #451a03;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+        .cueva-item .cueva-opciones {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+        .cueva-item .cueva-opciones span {
+            background: linear-gradient(180deg, #d4af37, #a8891f);
+            color: #2a0a4a;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #5a4a0f;
+        }
+        .cueva-item .cueva-linea {
+            border-bottom: 2px dotted #8b1538;
+            height: 22px;
+        }
+
+        /* LLAVE DE LA MAZMORRA */
+        .llave-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+        }
+        .llave-col { display: flex; flex-direction: column; gap: 6px; }
+        .llave-item {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #a8891f;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 12px;
+            font-weight: 700;
+            color: #4a148c;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 0 #e0cfa4;
+        }
+        .llave-item .num-ll {
+            background: linear-gradient(135deg, #d4af37, #a8891f);
+            color: #2a0a4a;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            flex-shrink: 0;
+            font-family: 'Cinzel Decorative', serif;
+            border: 2px solid #fff;
+        }
+        .llave-item.destino {
+            background: linear-gradient(135deg, #8b1538, #4a148c);
+            color: #f0d76c;
+        }
+        .llave-item.destino .num-ll { background: #d4af37; color: #2a0a4a; }
+
+        /* SALA DEL TRONO */
+        .trono-item {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #a8891f;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #e0cfa4;
+        }
+        .trono-item .trono-pista {
+            font-family: 'IM Fell English', cursive;
+            font-size: 13px;
+            color: #4a148c;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-style: italic;
+        }
+        .trono-item .trono-linea {
+            border-bottom: 2px dotted #8b1538;
+            height: 22px;
+            margin-bottom: 4px;
+        }
+
+        /* EDICTO REAL */
+        .edicto-item {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #a8891f;
+            border-left: 6px solid #DC2626;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #e0cfa4;
+        }
+        .edicto-item .edicto-frase {
+            font-family: 'IM Fell English', cursive;
+            font-size: 13px;
+            color: #451a03;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-style: italic;
+        }
+        .edicto-item .edicto-pista {
+            font-family: 'MedievalSharp', cursive;
+            font-size: 11px;
+            color: #8b1538;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .edicto-item .edicto-linea {
+            border-bottom: 2px dotted #8b1538;
+            height: 22px;
+        }
+
+        /* MARATÓN */
+        .maraton-reino {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #a8891f;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 0 #e0cfa4;
+        }
+        .maraton-reino .titulo-mar {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 13px;
+            color: #8b1538;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 6px;
+            border-bottom: 2px dashed #a8891f;
+            padding-bottom: 4px;
+        }
+        .maraton-reino .pregunta-mar {
+            font-family: 'IM Fell English', cursive;
+            font-size: 12px;
+            color: #451a03;
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-style: italic;
+        }
+        .maraton-reino .linea-mar {
+            border-bottom: 2px dotted #8b1538;
+            height: 22px;
+            margin-bottom: 4px;
+        }
+        .maraton-reino .opciones-mar {
+            background: #fef9e7;
+            border: 2px dashed #8b1538;
+            border-radius: 8px;
+            padding: 6px;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .maraton-reino .opciones-mar span {
+            display: inline-block;
+            background: linear-gradient(180deg, #d4af37, #a8891f);
+            color: #2a0a4a;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            margin: 2px;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #5a4a0f;
+        }
+        .maraton-reino table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 4px;
+        }
+        .maraton-reino table td {
+            background: #fef9e7;
+            border: 2px solid #a8891f;
+            padding: 5px 8px;
+            font-family: 'MedievalSharp', cursive;
+            font-size: 12px;
+            color: #451a03;
+            border-radius: 6px;
+        }
+        .maraton-reino table td.titulo-td {
+            background: linear-gradient(135deg, #8b1538, #4a148c);
+            color: #f0d76c;
+            font-family: 'Cinzel Decorative', serif;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .hoja-carta .hoja-pie {
+            margin-top: 8px;
+            border-top: 2px double #a8891f;
+            padding-top: 5px;
+            font-size: 10px;
+            color: #8b1538;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'Cinzel Decorative', serif;
+            letter-spacing: 2px;
+        }
+        .hoja-carta .hoja-pie::before { content: "⚜ "; color: #a8891f; }
+        .hoja-carta .hoja-pie::after { content: " ⚜"; color: #a8891f; }
+
+        @media (max-width: 600px) {
+            .repaso-anterior-royal { padding: 20px 18px; }
+            .header-content h1 { font-size: 1.1rem; }
+            .header-mascot { font-size: 3.5rem; }
+            .shield-card h3 { font-size: 1rem; }
+            .modal-content { padding: 45px 18px 30px; border-width: 8px; }
+            .modal-title { font-size: 1rem; padding: 12px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 45px; right: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 12px 22px; text-decoration: none; border-radius: 12px; font-family: 'Cinzel Decorative', serif; font-weight: 900; font-size: 0.85rem; box-shadow: 0 6px 20px rgba(0,0,0,0.5); border: 3px solid white; display: flex; align-items: center; gap: 6px;">
+        ⬅️ MENÚ PRINCIPAL 🏠✨
+    </a>
+
+    <div class="castle-bg">
+        <div class="torch" style="top: 15%; left: 3%;">🔥</div>
+        <div class="torch" style="top: 45%; right: 4%;">🔥</div>
+        <div class="torch" style="top: 75%; left: 5%;">🔥</div>
+        <div class="dragon" style="top: 15%; left: -50px;">🐉</div>
+        <div class="dragon" style="top: 55%; left: -50px; animation-delay: 8s;">🐉</div>
+        <div class="banner" style="top: 25%; right: 3%;">⚔️</div>
+        <div class="banner" style="top: 65%; left: 4%;">🛡️</div>
+        <div class="banner" style="top: 85%; right: 5%;">👑</div>
+    </div>
+
+    <div class="container">
+        <header class="royal-header">
+            <div class="header-content">
+                <h1>🏰 ESTRUCTURA DE FRASES ✨🚀</h1>
+                <p>— 👑 Reino Poqomam 👑 —</p>
+            </div>
+            <div class="header-mascot" onclick="lanzarConfeti()">🐉</div>
+        </header>
+
+        <div class="shields-grid">
+            <div class="shield-card shield-1" onclick="abrirModal('mConcepto')">
+                <div class="shield-icon">📜</div>
+                <h3>📜 REGLAS Y CONCEPTO</h3>
+                <p>💡 Estructura y Tildes</p>
+            </div>
+            <div class="shield-card shield-2" onclick="abrirModal('mVocabulario')">
+                <div class="shield-icon">⚔️</div>
+                <h3>⚔️ VOCABULARIO</h3>
+                <p>🔑 Palabras para Frases</p>
+            </div>
+            <div class="shield-card shield-3" onclick="abrirModal('mEjemplos')">
+                <div class="shield-icon">🛡️</div>
+                <h3>🛡️ FRASES ILUSTRADAS</h3>
+                <p>🧩 Ejemplos Paso a Paso</p>
+            </div>
+            <div class="shield-card shield-4" onclick="abrirModal('mNombre')">
+                <div class="shield-icon">👑</div>
+                <h3>👑 DESAFÍO REAL</h3>
+                <p>⭐ Examen de Frases</p>
+            </div>
+            <div class="shield-card shield-5" onclick="abrirModalPDFs()">
+                <div class="shield-icon">📜</div>
+                <h3>📜 HOJAS REINO</h3>
+                <p>🖨️ 10 hojas PDF</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mConcepto" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mConcepto')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">📜 Reglas de la Estructura 🏗️✨</div></div>
+            <div class="info-scroll" style="text-align: center;"><p style="font-size: 3rem;">📜⚔️🛡️</p></div>
+            <button class="btn-royal red" onclick="cerrarModal('mConcepto')">⚜ ENTENDIDO 🚀✨</button>
+        </div>
+    </div>
+
+    <div id="mVocabulario" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mVocabulario')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">⚔️ Vocabulario para Frases 📖✨</div></div>
+            <div class="info-scroll" style="text-align: center;"><p style="font-size: 3rem;">⚔️📚⚜️</p></div>
+            <button class="btn-royal red" onclick="cerrarModal('mVocabulario')">⚜ CONTINUAR 🚀✨</button>
+        </div>
+    </div>
+
+    <div id="mEjemplos" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mEjemplos')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🛡️ Análisis Ilustrado 🔍✨</div></div>
+            <div class="info-scroll" style="text-align: center;"><p style="font-size: 3rem;">🛡️💬⚜️</p></div>
+            <button class="btn-royal red" onclick="cerrarModal('mEjemplos')">⚜ SEGUIR ADELANTE 🚀✨</button>
+        </div>
+    </div>
+
+    <div id="mNombre" class="modal-overlay">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="close-btn" onclick="cerrarModal('mNombre')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">👑 Registro de Héroe 🛡️✨</div></div>
+            <label style="font-weight: 800; color: var(--royal-purple); font-size: 1.05rem;">⚜ NOMBRE DEL ESTUDIANTE 👤:</label>
+            <input type="text" id="txtNombre" class="custom-input" placeholder="✍️ Tu nombre completo..." maxlength="50">
+            <button class="btn-royal" onclick="iniciarQuiz()">⚔️ COMENZAR EXAMEN 🚀🔥</button>
+        </div>
+    </div>
+
+    <div id="mQuiz" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mQuiz')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">⚔️ Examen: Estructura de Frases 🛡️🔥</div></div>
+            <div class="question-box"><p>1️⃣ ¿Cómo se traduce la preposición 'hasta' 🛑 en Poqomam?</p><select id="p1" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">ku 🔗</option><option value="no">(ir) 🏃</option></select></div>
+            <div class="question-box"><p>2️⃣ En la frase 'Kayo' nke (ir) winaq', ¿qué función cumple 'kayo' nke' ❓?</p><select id="p2" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Adverbio interrogativo ❓</option><option value="no">Verbo 🏃</option></select></div>
+            <div class="question-box"><p>3️⃣ ¿Qué significa 'kayo' nke' en español?</p><select id="p3" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">¿cómo? ❓</option><option value="no">¿dónde? 📍</option></select></div>
+            <div class="question-box"><p>4️⃣ ¿Qué significa '(ir)' 🏃 en las frases practicadas?</p><select id="p4" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">ir 🏃💨</option><option value="no">comer 🍎</option></select></div>
+            <div class="question-box"><p>5️⃣ ¿Qué función gramatical cumple 'winaq' 👤 en la frase?</p><select id="p5" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Sustantivo 👤</option><option value="no">Verbo 🏃</option></select></div>
+            <div class="question-box"><p>6️⃣ Si un adverbio de tiempo lleva tilde ✍️, significa que es:</p><select id="p6" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Una pregunta ❓</option><option value="no">Una respuesta 💬</option></select></div>
+            <div class="question-box"><p>7️⃣ Si un adverbio de tiempo NO lleva tilde ✍️, significa que es:</p><select id="p7" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Una respuesta 💬</option><option value="no">Una pregunta ❓</option></select></div>
+            <div class="question-box"><p>8️⃣ ¿Cuál es el orden básico para estructurar frases 🏗️ en Poqomam?</p><select id="p8" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Adverbio + Verbo + Sustantivo 🎯</option><option value="no">Sustantivo + Verbo + Adverbio 🔄</option></select></div>
+            <div class="question-box"><p>9️⃣ ¿Cuál es la traducción de la frase 'Kayo' nke (ir) winaq'?</p><select id="p9" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">¿Cómo va la persona? 🏃‍♂️</option><option value="no">¿Dónde está la persona? 📍</option></select></div>
+            <div class="question-box"><p>🔟 ¿Qué tema estudiamos en la página anterior a esta lección?</p><select id="p10" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Adverbios Interrogativos ❓</option><option value="no">Los Números Mayas 🔢</option></select></div>
+            <button class="btn-royal" onclick="guardar()">⚔️ ENVIAR RESPUESTAS ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL HOJAS REINO PDF -->
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-content modal-pdf-container">
+            <button class="close-btn" onclick="cerrarModal('modalPDFs')">&times;</button>
+            <div class="modal-title" style="color: #f0d76c;">📜 Hojas del Reino Poqomam ⚜️</div>
+            <p style="font-size: 1.15rem; color: #f0d76c; font-weight: 700; margin-bottom: 20px; text-align: center; font-family: 'MedievalSharp', cursive;">
+                📚 10 hojas con actividades <strong>NUEVAS</strong> con estilo de <strong>pergamino medieval / castillo real</strong>.<br>
+                ✏️ Cada hoja se descarga e imprime en <strong>UNA SOLA página carta</strong>.
+            </p>
+            <div class="hojas-lista" id="hojasLista"></div>
+            <button class="btn-royal red" style="margin-top:20px;" onclick="cerrarModal('modalPDFs')">✖ CERRAR</button>
+        </div>
+    </div>
+
+    <script>
+        const royalColors = ['#d4af37', '#a8891f', '#f0d76c', '#8b1538', '#4a148c'];
+        const royalEmojis = ['⚜️', '👑', '🛡️', '⚔️', '🐉', '🏰', '✨', '⭐', '🔥', '💎'];
+        let lastTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTime < 90) return;
+            lastTime = now;
+            const p = document.createElement('div');
+            p.className = 'royal-particle';
+            p.textContent = royalEmojis[Math.floor(Math.random() * royalEmojis.length)];
+            p.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+            p.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+            p.style.fontSize = (Math.random() * 12 + 14) + 'px';
+            p.style.color = royalColors[Math.floor(Math.random() * royalColors.length)];
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1300);
+        });
+        function abrirModal(id) { document.getElementById(id).style.display = 'flex'; if (id !== 'modalPDFs') { confetti({ particleCount: 50, spread: 80, origin: { y: 0.3 }, colors: royalColors }); } }
+        function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
+        function lanzarConfeti() { confetti({ particleCount: 100, spread: 100, origin: { y: 0.6 }, colors: royalColors }); }
+        function iniciarQuiz() {
+            const input = document.getElementById('txtNombre').value.trim();
+            if (!input) { alert('⚔️ Escribe tu nombre.'); return; }
+            document.getElementById('lblEstudiante').innerText = input.toUpperCase();
+            cerrarModal('mNombre');
+            abrirModal('mQuiz');
+            lanzarConfeti();
+        }
+        async function guardar() {
+            const alumno = document.getElementById('txtNombre').value.trim();
+            if (!alumno) { alert('⚔️ Escribe tu nombre.'); return; }
+            let aciertos = 0, resueltas = 0;
+            for (let i = 1; i <= 10; i++) {
+                const el = document.getElementById(`p${i}`);
+                if (el) {
+                    const sel = el.value;
+                    if (sel !== "") resueltas++;
+                    if (sel === "ok") aciertos++;
+                }
+            }
+            const punteo = Math.round((aciertos / 10) * 100);
+            try {
+                const res = await fetch('/api/AdverbiosEstructura/GuardarPunteo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ NombreEstudiante: alumno, PunteoTotal: punteo, PreguntasResueltas: resueltas }) });
+                if (res.ok) {
+                    lanzarConfeti();
+                    setTimeout(() => {
+                        alert(`👑 ¡¡EXCELENTE ${alumno.toUpperCase()}!! ⚔️\n\n⭐ Punteo: ${punteo}/100\n✅ Acertaste ${aciertos} de 10.`);
+                        cerrarModal('mQuiz');
+                        window.location.reload();
+                    }, 800);
+                } else { alert('⚠️ Error al guardar.'); }
+            } catch (e) { console.error(e); alert('📡 Problema de conexión.'); }
+        }
+
+        /* ============================================================ */
+        /* 📜 HOJAS DE EJERCICIOS PDF - ESTILO PERGAMINO MEDIEVAL       */
+        /* ============================================================ */
+
+        const FRASES_REINO = [
+            { poq:"Anyo' xbe", esp:"¿Quién se fue?", e:"👤" },
+            { poq:"Ahyo' wile ri ja", esp:"¿Dónde está la casa?", e:"🏠" },
+            { poq:"Kayo' nke xbe", esp:"¿Cómo se fue?", e:"🤔" },
+            { poq:"Jaruj xooq'", esp:"¿Cuándo llovió?", e:"🌧️" },
+            { poq:"Jarob' ri kinwa", esp:"¿Cuánto es el maíz?", e:"🌽" },
+            { poq:"Qaj'um xbe", esp:"¿Por qué se fue?", e:"❓" },
+            { poq:"Qamaj ri juuj", esp:"¿Para qué es el libro?", e:"📚" },
+            { poq:"Ku xbe ri winaq", esp:"¿Hasta dónde fue la persona?", e:"🛑" }
+        ];
+
+        function revolver(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+        function tomar(arr, n) { return revolver(arr).slice(0, n); }
+
+        function encabezado(numero, titulo, instruccion) {
+            return `
+            <div class="hoja-header">
+                <h1>⚜ DECRETO REAL POQOMAM ⚜</h1>
+                <div class="subtitulo">Rollo ${numero} · ${titulo}</div>
+                <div class="hoja-datos">
+                    <span>👑 Caballero: <span class="linea"></span></span>
+                    <span>📅 Fecha: <span class="linea"></span></span>
+                    <span>⭐ Punteo: <span class="linea"></span></span>
+                </div>
+            </div>
+            <div class="hoja-instruccion">${instruccion}</div>`;
+        }
+        function pie(n) { return `<div class="hoja-pie">Reino Poqomam · Rollo ${n} de 10 · ⚜ ¡Buena aventura! 🐉</div>`; }
+
+        /* HOJA 1 — 📜 PERGAMINO REAL */
+        function hoja1() {
+            const sel = tomar(FRASES_REINO, 5);
+            let h = encabezado(1, "Pergamino Real 📜", "Traduce cada frase como si fuera un decreto del rey. Escribe su significado en español.");
+            h += `<div class="hoja-seccion"><h3>📜 Decretos del rey</h3>`;
+            sel.forEach((f, i) => {
+                h += `<div class="pergamino-item">
+                    <span class="pergamino-icon">📜</span>
+                    <div class="pergamino-info">
+                        <div class="pergamino-frase">${i+1}. ${f.e} <strong>${f.poq}</strong></div>
+                        <div style="font-size:11px; color:#8b1538; font-weight:800; margin-bottom:4px;">✏️ Traduce al español:</div>
+                        <div class="pergamino-linea"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(1);
+        }
+
+        /* HOJA 2 — 🛡️ ESCUDO HERÁLDICO */
+        function hoja2() {
+            const tipos = ["Adverbio", "Verbo", "Sustantivo", "Preposición"];
+            const piezas = revolver([
+                {p:"anyo'", t:"Adverbio"}, {p:"xbe", t:"Verbo"}, {p:"winaq", t:"Sustantivo"},
+                {p:"ku", t:"Preposición"}, {p:"ahyo'", t:"Adverbio"}, {p:"wile", t:"Verbo"},
+                {p:"ja", t:"Sustantivo"}, {p:"jaruj", t:"Adverbio"}
+            ]);
+            let h = encabezado(2, "Escudo Heráldico 🛡️", "Coloca cada palabra en el escudo de su función gramatical correspondiente.");
+            h += `<div class="hoja-seccion"><h3>🛡️ ¡Clasifica las palabras!</h3>
+            <div class="escudo-banco">
+                <strong>⚔️ PALABRAS DEL REINO:</strong><br>
+                ${piezas.map(p => `<span>${p.p}</span>`).join("")}
+            </div>
+            <div class="escudo-grid">`;
+            tipos.forEach(t => {
+                h += `<div class="escudo-item">
+                    <span class="escudo-titulo">${t}</span>
+                    <div class="escudo-caja"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(2);
+        }
+
+        /* HOJA 3 — ⚔️ ORDEN DE CABALLERÍA */
+        function hoja3() {
+            const frases = [
+                { esp:"¿Dónde está la casa?", partes:["Ahyo'", "wile", "ri", "ja?"] },
+                { esp:"¿Quién se fue?", partes:["Anyo'", "xbe?"] },
+                { esp:"¿Cuándo llovió?", partes:["Jaruj", "xooq'?"] },
+                { esp:"¿Cuánto es el maíz?", partes:["Jarob'", "ri", "kinwa?"] }
+            ];
+            let h = encabezado(3, "Orden de Caballería ⚔️", "Ordena las palabras para formar el juramento del caballero (la frase correcta).");
+            h += `<div class="hoja-seccion"><h3>⚔️ ¡Recita el juramento!</h3>`;
+            frases.forEach((f, i) => {
+                const desorden = revolver([...f.partes]);
+                h += `<div class="orden-item">
+                    <span class="orden-titulo">⚔️ JURAMENTO ${i+1}</span>
+                    <div class="orden-esp">🇪🇸 Significado: <strong>${f.esp}</strong></div>
+                    <div class="orden-piezas">${desorden.map(p => `<span>${p}</span>`).join("")}</div>
+                    <div style="font-size:11px; color:#8b1538; font-weight:700; margin-bottom:4px;">✏️ Escribe la frase en orden:</div>
+                    <div class="orden-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(3);
+        }
+
+        /* HOJA 4 — 👑 CORONA DEL REY */
+        function hoja4() {
+            const frases = [
+                { esp:"¿Dónde está el libro?", hueco:"_______ wile ri juuj?", tipo:"Lugar", e:"📚" },
+                { esp:"¿Quién es el niño?", hueco:"_______ ri ak'?", tipo:"Persona", e:"👦" },
+                { esp:"¿Cuánto es el maíz?", hueco:"_______ ri kinwa?", tipo:"Cantidad", e:"🌽" },
+                { esp:"¿Cuándo se fue?", hueco:"_______ xbe?", tipo:"Tiempo", e:"🚶" },
+                { esp:"¿Cómo se fue?", hueco:"_______ xbe?", tipo:"Modo", e:"🏃" },
+                { esp:"¿Hasta dónde fue?", hueco:"_______ xbe?", tipo:"Preposición", e:"🛑" }
+            ];
+            let h = encabezado(4, "Corona del Rey 👑", "Completa cada frase con la joya correcta (el adverbio interrogativo que falta).");
+            h += `<div class="hoja-seccion"><h3>👑 ¡Coloca las joyas!</h3>`;
+            frases.forEach((f, i) => {
+                h += `<div class="corona-item">
+                    <span class="corona-icon">${f.e}</span>
+                    <div class="corona-info">
+                        <div class="corona-frase">${i+1}. ${f.hueco} <em>(${f.esp})</em></div>
+                        <div style="font-size:11px; color:#8b1538; font-weight:800; margin-bottom:4px;">✏️ Tipo de joya: ${f.tipo}</div>
+                        <div class="corona-linea"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(4);
+        }
+
+        /* HOJA 5 — 🏰 TORRE DEL CASTILLO */
+        function hoja5() {
+            const sel = tomar(FRASES_REINO, 4);
+            let h = encabezado(5, "Torre del Castillo 🏰", "Apila los bloques en el orden correcto para construir la frase.");
+            h += `<div class="hoja-seccion"><h3>🏰 ¡Construye la torre!</h3>`;
+            sel.forEach((f, i) => {
+                const partes = f.poq.split(" ");
+                h += `<div class="torre-item">
+                    <span class="torre-titulo">🏰 Torre ${i+1}: ${f.esp}</span>
+                    ${partes.map((p, j) => `<div class="torre-bloque">🧱 Bloque ${j+1}: ${p}</div>`).join("")}
+                    <div style="font-size:11px; color:#8b1538; font-weight:700; margin-top:6px; margin-bottom:4px;">✏️ Escribe la frase completa:</div>
+                    <div class="torre-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(5);
+        }
+
+        /* HOJA 6 — 🐉 CUEVA DEL DRAGÓN */
+        function hoja6() {
+            const frases = [
+                { esp:"¿Dónde está la casa?", correcta:"Ahyo' wile ri ja", opciones:["Ahyo' wile ri ja", "Anyo' wile ri ja", "Jaruj wile ri ja"] },
+                { esp:"¿Quién se fue?", correcta:"Anyo' xbe", opciones:["Anyo' xbe", "Ahyo' xbe", "Jarob' xbe"] },
+                { esp:"¿Cuánto es el maíz?", correcta:"Jarob' ri kinwa", opciones:["Jarob' ri kinwa", "Jaruj ri kinwa", "Anyo' ri kinwa"] },
+                { esp:"¿Cuándo llovió?", correcta:"Jaruj xooq'", opciones:["Jaruj xooq'", "Jarob' xooq'", "Ahyo' xooq'"] }
+            ];
+            let h = encabezado(6, "Cueva del Dragón 🐉", "Solo una opción es correcta. Marca la frase que el dragón aceptará.");
+            h += `<div class="hoja-seccion"><h3>🐉 ¡Escapa del dragón!</h3>`;
+            frases.forEach((f, i) => {
+                h += `<div class="cueva-item">
+                    <div class="cueva-pregunta">${i+1}. ¿Cómo se dice: <strong>${f.esp}</strong>?</div>
+                    <div class="cueva-opciones">
+                        ${f.opciones.map(o => `<span>🐉 ${o}</span>`).join("")}
+                    </div>
+                    <div style="font-size:11px; color:#8b1538; font-weight:700; margin-bottom:4px;">✏️ Escribe la respuesta correcta:</div>
+                    <div class="cueva-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(6);
+        }
+
+        /* HOJA 7 — 🗝️ LLAVE DE LA MAZMORRA */
+        function hoja7() {
+            const sel = tomar(FRASES_REINO, 6);
+            const der = revolver([...sel]);
+            let h = encabezado(7, "Llave de la Mazmorra 🗝️", "Une cada frase en Poqomam con su significado en español para abrir la mazmorra.");
+            h += `<div class="hoja-seccion"><h3>🗝️ ¡Encuentra la llave!</h3>
+            <div class="llave-grid">
+                <div class="llave-col">
+                    ${sel.map((f, i) => `<div class="llave-item"><span class="num-ll">${i+1}</span>🗝️ ${f.poq}</div>`).join("")}
+                </div>
+                <div class="llave-col">
+                    ${der.map((f, i) => `<div class="llave-item destino"><span class="num-ll">${String.fromCharCode(65+i)}</span>${f.esp}</div>`).join("")}
+                </div>
+            </div></div>`;
+            return h + pie(7);
+        }
+
+        /* HOJA 8 — 🕯️ SALA DEL TRONO */
+        function hoja8() {
+            const sel = tomar(FRASES_REINO, 5);
+            let h = encabezado(8, "Sala del Trono 🕯️", "Escribe tu propio decreto usando el adverbio interrogativo indicado.");
+            h += `<div class="hoja-seccion"><h3>🕯️ ¡Reina en tu trono!</h3>`;
+            sel.forEach((f, i) => {
+                h += `<div class="trono-item">
+                    <div class="trono-pista">${i+1}. Usa el adverbio: <strong>${f.e} ${f.poq.split(" ")[0]}</strong> (${f.esp})</div>
+                    <div style="font-size:11px; color:#8b1538; font-weight:700; margin-bottom:4px;">✏️ Escribe tu propia pregunta en Poqomam:</div>
+                    <div class="trono-linea"></div>
+                    <div style="font-size:11px; color:#8b1538; font-weight:700; margin-bottom:4px; margin-top:4px;">✏️ Escribe su significado en español:</div>
+                    <div class="trono-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(8);
+        }
+
+        /* HOJA 9 — 📯 EDICTO REAL */
+        function hoja9() {
+            const errores = [
+                { mal:"Anyo' wile ri ja", bien:"Ahyo' wile ri ja", e:"📍" },
+                { mal:"Jaruj ri kinwa", bien:"Jarob' ri kinwa", e:"🌽" },
+                { mal:"Ahyo' xbe", bien:"Anyo' xbe", e:"👤" },
+                { mal:"Jarob' xooq'", bien:"Jaruj xooq'", e:"🌧️" },
+                { mal:"Kayo' nke (ir)", bien:"Kayo' nke (ir) winaq", e:"🏃" }
+            ];
+            let h = encabezado(9, "Edicto Real 📯", "El escriba real cometió errores. Corrige cada edicto del rey.");
+            h += `<div class="hoja-seccion"><h3>📯 ¡Corrige los edictos!</h3>`;
+            errores.forEach((e, i) => {
+                h += `<div class="edicto-item">
+                    <div class="edicto-frase">📯 ${i+1}. ${e.e} El escriba escribió: <strong style="color:#DC2626;">${e.mal}</strong> ❌</div>
+                    <div class="edicto-pista">✏️ Corrección correcta:</div>
+                    <div class="edicto-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(9);
+        }
+
+        /* HOJA 10 — 🏆 MARATÓN DEL REINO */
+        function hoja10() {
+            const sel = tomar(FRASES_REINO, 4);
+            let h = encabezado(10, "¡Maratón del Reino! 🏆", "Completa las 4 pruebas del maratón. ¡Tú puedes, caballero!");
+            h += `<div class="hoja-seccion">`;
+            h += `<div class="maraton-reino">
+                <span class="titulo-mar">⚜ Prueba 1 · Traduce al Poqomam</span>
+                <div class="pregunta-mar">Traduce: "<strong>${sel[0].esp}</strong>"</div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-reino">
+                <span class="titulo-mar">⚔️ Prueba 2 · Traduce al español</span>
+                <div class="pregunta-mar">Traduce: "<strong>${sel[1].poq}</strong>"</div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-reino">
+                <span class="titulo-mar">🛡️ Prueba 3 · Completa la tabla</span>
+                <div class="pregunta-mar">Clasifica cada palabra:</div>
+                <table>
+                    <tr><td class="titulo-td">anyo'</td><td></td></tr>
+                    <tr><td class="titulo-td">winaq</td><td></td></tr>
+                    <tr><td class="titulo-td">ku</td><td></td></tr>
+                </table>
+            </div>`;
+            h += `<div class="maraton-reino">
+                <span class="titulo-mar">👑 Prueba 4 · Crea tu decreto real</span>
+                <div class="pregunta-mar">Escribe una pregunta completa usando un adverbio interrogativo:</div>
+                <div class="linea-mar"></div>
+                <div class="linea-mar" style="margin-top:6px;"></div>
+                <div style="font-size:11px; color:#8b1538; font-weight:700; margin-top:6px;">✏️ Adverbio usado: _______________________________</div>
+            </div>`;
+            h += `</div>`;
+            return h + pie(10);
+        }
+
+        const gen = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+        const titulos = {
+            1: "Pergamino Real",
+            2: "Escudo Heráldico",
+            3: "Orden de Caballería",
+            4: "Corona del Rey",
+            5: "Torre del Castillo",
+            6: "Cueva del Dragón",
+            7: "Llave de la Mazmorra",
+            8: "Sala del Trono",
+            9: "Edicto Real",
+            10: "¡Maratón del Reino!"
+        };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `<h3>📜 Rollo ${i} · ${titulos[i]} ⚜</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll"><div class="hoja-carta" id="hojaCarta${i}">${gen[i]()}</div></div>`;
+                cont.appendChild(wrapper);
+            }
+            document.getElementById("modalPDFs").style.display = "flex";
+        }
+
+        /* ============================================================ */
+        /* 📄 DESCARGA PDF — HOJA COMPLETA EN 1 SOLA PÁGINA CARTA       */
+        /* ============================================================ */
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_Poqomam_Reino.pdf";
+
+            const opciones = {
+                margin: 0,
+                filename: nombre,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#f4e8c1',
+                    scrollX: 0,
+                    scrollY: 0,
+                    width: el.scrollWidth,
+                    height: el.scrollHeight
+                },
+                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' },
+                pagebreak: { mode: [] }
+            };
+
+            html2pdf().set(opciones).from(el).save();
+        }
+
+        /* ============================================================ */
+        /* 🖨️ IMPRIMIR — HOJA COMPLETA EN 1 SOLA PÁGINA CARTA           */
+        /* ============================================================ */
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+
+            const ventana = window.open('', '', 'width=900,height=1200');
+            const estilos = Array.from(document.styleSheets).map(s => {
+                try { return Array.from(s.cssRules).map(r => r.cssText).join(''); }
+                catch(e){ return ''; }
+            }).join('');
+
+            ventana.document.write(`
+                <html>
+                <head>
+                    <title>Hoja ${n}</title>
+                    <style>
+                        @page { size: letter portrait; margin: 0; }
+                        html, body { margin: 0; padding: 0; background: #f4e8c1; }
+                        .hoja-carta {
+                            width: 21.59cm !important;
+                            height: 27.94cm !important;
+                            max-height: 27.94cm !important;
+                            overflow: hidden !important;
+                            margin: 0 auto !important;
+                            box-shadow: none !important;
+                        }
+                        ${estilos}
+                    </style>
+                </head>
+                <body>${el.outerHTML}</body>
+                </html>
+            `);
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); ventana.close(); }, 600);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-royal') || e.target.closest('.shield-card') || e.target.closest('.header-mascot') || e.target.closest('select') || e.target.closest('.close-btn') || e.target.closest('input') || e.target.closest('.btn-pdf') || e.target.closest('.btn-print') || e.target.closest('.modal-pdf-container')) return;
+            confetti({ particleCount: 12, spread: 45, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }, colors: royalColors });
+        });
+    </script>
+</body>
+</html>

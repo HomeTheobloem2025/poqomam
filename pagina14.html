@@ -1,0 +1,1257 @@
+﻿﻿﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Jardín Botánico Poqomam - Clasificación de Adverbios ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Sacramento&family=Baloo+2:wght@700;800&family=Fredoka:wght@500;700&family=Pacifico&family=Kalam:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root { --sky-top: #a7f3d0; --sky-mid: #fef3c7; --sky-bottom: #fbcfe8; --grass: #86efac; --grass-dark: #4ade80; --grass-deep: #16a34a; --flower-red: #ef4444; --flower-pink: #ec4899; --flower-yellow: #fbbf24; --flower-purple: #a855f7; --flower-orange: #fb923c; --flower-cyan: #06b6d4; --flower-teal: #14b8a6; --flower-rose: #f43f5e; --leaf: #22c55e; --petal-cream: #fef9e7; --brown-pot: #92400e; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { overflow-x: hidden; }
+        body { font-family: 'Baloo 2', 'Fredoka', sans-serif; background: linear-gradient(180deg, #a7f3d0 0%, #bbf7d0 20%, #fef3c7 45%, #fbcfe8 70%, #86efac 100%); min-height: 100vh; color: #1e293b; display: flex; flex-direction: column; align-items: center; padding: 30px 20px; position: relative; overflow-x: hidden; }
+        body::before { content: "☀️"; position: fixed; top: 40px; right: 30px; font-size: 5rem; animation: sunSpin 20s infinite linear; filter: drop-shadow(0 0 30px #fbbf24); z-index: 1; }
+        @keyframes sunSpin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.15); } 100% { transform: rotate(360deg) scale(1); } }
+        .garden-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .floating-flower { position: absolute; font-size: 3rem; animation: flowerBob 4s infinite ease-in-out; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.2)); z-index: 1; opacity: 0.85; }
+        @keyframes flowerBob { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-20px) rotate(8deg); } }
+        .butterfly { position: absolute; font-size: 2rem; animation: butterflyFly linear infinite; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.2)); z-index: 2; }
+        @keyframes butterflyFly { 0% { transform: translate(0, 0) rotate(-10deg) scale(1); } 50% { transform: translate(55vw, 40px) rotate(-15deg) scale(0.9); } 100% { transform: translate(105vw, 20px) rotate(0deg) scale(1); } }
+        .garden-particle { position: fixed; pointer-events: none; font-size: 1.5rem; z-index: 9999; animation: particleFloat 1.3s forwards ease-out; }
+        @keyframes particleFloat { 0% { opacity: 1; transform: scale(1) rotate(0deg); } 100% { opacity: 0; transform: scale(0.2) translateY(-80px) rotate(360deg); } }
+        .container { width: 100%; max-width: 1000px; z-index: 5; position: relative; display: flex; flex-direction: column; gap: 35px; align-items: center; padding-top: 20px; }
+        .garden-header { position: relative; background: linear-gradient(135deg, #fef9e7 0%, #fce7f3 50%, #ddd6fe 100%); border: 6px solid var(--flower-pink); border-radius: 60px 60px 30px 30px; padding: 35px 45px 40px; width: 100%; box-shadow: 0 18px 0 rgba(236, 72, 153, 0.3), 0 0 0 6px #fff, 0 0 60px rgba(251, 191, 36, 0.5); display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: center; margin-top: 30px; }
+        .header-content h1 { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: 1px; background: linear-gradient(90deg, #ec4899, #f97316, #fbbf24, #22c55e, #06b6d4, #a855f7); background-size: 300% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(2px 3px 0 rgba(255,255,255,0.8)); }
+        .header-content p { font-family: 'Sacramento', cursive; font-size: 1.5rem; color: #15803d; margin-top: 8px; font-weight: 700; }
+        .header-mascot { font-size: 5rem; cursor: pointer; filter: drop-shadow(0 8px 12px rgba(0,0,0,0.25)); animation: mascotBounce 3s infinite ease-in-out; transition: transform 0.3s; }
+        .header-mascot:hover { transform: scale(1.25) rotate(-12deg); }
+        @keyframes mascotBounce { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-15px) rotate(5deg); } }
+        .pots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; width: 100%; padding: 15px; }
+        .pot-card { position: relative; padding: 70px 25px 40px; text-align: center; cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: #fff; background: linear-gradient(180deg, #fbbf24 0%, #f97316 100%); border: 5px solid #fff; border-radius: 15px 15px 40px 40px; box-shadow: 0 15px 0 #92400e, 0 25px 40px rgba(0,0,0,0.3); }
+        .pot-card::after { content: "🌱"; position: absolute; top: -50px; left: 50%; transform: translateX(-50%); font-size: 3.5rem; }
+        .pot-1 { background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%); }
+        .pot-1::after { content: "🌹"; }
+        .pot-2 { background: linear-gradient(180deg, #ec4899 0%, #be185d 100%); }
+        .pot-2::after { content: "🌷"; }
+        .pot-3 { background: linear-gradient(180deg, #06b6d4 0%, #0e7490 100%); }
+        .pot-3::after { content: "🌻"; }
+        .pot-4 { background: linear-gradient(180deg, #a855f7 0%, #6b21a8 100%); }
+        .pot-4::after { content: "🌺"; }
+        .pot-5 { background: linear-gradient(180deg, #f97316 0%, #b45309 100%); }
+        .pot-5::after { content: "🌼"; }
+        .pot-card:hover { transform: translateY(-15px) scale(1.05) rotate(-2deg); box-shadow: 0 25px 0 #92400e, 0 35px 60px rgba(0,0,0,0.4), 0 0 60px var(--flower-yellow); }
+        .pot-icon { font-size: 4rem; margin-bottom: 15px; display: inline-block; filter: drop-shadow(0 5px 6px rgba(0,0,0,0.3)); position: relative; z-index: 2; }
+        .pot-card h3 { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 1.5rem; letter-spacing: 1px; color: #fff; margin-bottom: 8px; text-shadow: 2px 2px 0 rgba(0,0,0,0.4); position: relative; z-index: 2; }
+        .pot-card p { font-size: 0.95rem; color: #fff; background: rgba(255, 255, 255, 0.3); padding: 5px 14px; border-radius: 15px; display: inline-block; border: 2px dashed rgba(255,255,255,0.7); font-weight: 700; position: relative; z-index: 2; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(21, 128, 61, 0.85); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-content { position: relative; background: linear-gradient(180deg, #fef9e7 0%, #fce7f3 100%); border: 8px solid var(--flower-pink); border-radius: 50px 50px 35px 35px; padding: 60px 45px 45px; width: 95%; max-width: 95%; max-height: 92vh; overflow-y: auto; color: #1e293b; box-shadow: 0 30px 0px rgba(236, 72, 153, 0.3), 0 0 0 6px #fff; text-align: left; }
+        .close-btn { position: absolute; top: 15px; right: 15px; background: linear-gradient(180deg, #ef4444, #b91c1c); border: 3px solid #fff; color: #fff; font-size: 1.4rem; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 0 #7f1d1d; z-index: 5; font-weight: 800; }
+        .modal-title { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(1.5rem, 3.5vw, 2.3rem); color: #fff; text-align: center; margin-bottom: 30px; letter-spacing: 2px; padding: 18px 35px; background: linear-gradient(135deg, #ec4899, #a855f7); border: 4px solid #fff; border-radius: 40px; display: inline-block; position: relative; left: 50%; transform: translateX(-50%); box-shadow: 0 8px 0 rgba(236, 72, 153, 0.5); }
+        .info-panel { background: #fff; border: 3px dashed #22c55e; border-left: 8px solid var(--flower-pink); border-radius: 20px; padding: 22px 28px; font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px; color: #1e293b; font-weight: 600; box-shadow: 0 6px 0 rgba(34, 197, 94, 0.3); }
+        .btn-garden { width: 100%; background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); color: #fff; border: 4px solid #fff; border-radius: 25px; padding: 18px; font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 1.5rem; letter-spacing: 2px; cursor: pointer; margin-top: 20px; box-shadow: 0 8px 0 #14532d; transition: all 0.2s; }
+        .btn-garden:hover { transform: translateY(-4px); box-shadow: 0 12px 0 #14532d; }
+        .btn-garden.pink { background: linear-gradient(180deg, #ec4899 0%, #be185d 100%); box-shadow: 0 8px 0 #831843; }
+        .custom-input { width: 100%; padding: 15px 22px; border-radius: 25px; border: 4px dashed var(--flower-pink); background: #fff; color: #1e293b; font-size: 1.15rem; font-weight: 700; font-family: 'Baloo 2', sans-serif; margin-top: 10px; outline: none; text-align: center; box-shadow: 0 5px 0 rgba(236, 72, 153, 0.3); }
+        .question-box { background: linear-gradient(135deg, #fff, #fef9e7); padding: 20px 22px 20px 70px; border-radius: 20px; margin-bottom: 15px; border: 3px solid #22c55e; box-shadow: 0 5px 0 rgba(34, 197, 94, 0.3); position: relative; }
+        .question-box::before { content: "🐝"; position: absolute; top: 50%; left: 15px; transform: translateY(-50%); width: 45px; height: 45px; background: linear-gradient(135deg, #fbbf24, #f97316); color: #fff; border: 3px solid #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .question-box p { font-size: 1.1rem; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+
+        /* ============================================================ */
+        /* 🍳 HOJAS DE EJERCICIOS PDF - ESTILO COCINA / RECETA          */
+        /* ============================================================ */
+        .modal-pdf-container { max-width: 95% !important; background: #FFF8E1 !important; border-color: #F59E0B !important; }
+        .hojas-lista { display: flex; flex-direction: column; gap: 24px; }
+        .hoja-wrapper {
+            background: linear-gradient(180deg, #FEF3C7, #FDE68A);
+            border: 5px solid #D97706;
+            border-radius: 15px;
+            padding: 18px;
+            box-shadow: 0 0 0 4px #92400E, 0 0 0 8px #FEF3C7, 0 15px 30px rgba(120, 53, 15, 0.5);
+            position: relative;
+        }
+        .hoja-wrapper::before { content: "🍳 🥄 🍽️ 👨‍🍳 🍲"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #FFF8E1; padding: 0 12px; color: #D97706; font-size: 14px; letter-spacing: 6px; }
+        .hoja-wrapper h3 {
+            font-family: 'Pacifico', cursive;
+            font-size: 20px;
+            color: #92400E;
+            margin-bottom: 14px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #FDE68A;
+        }
+        .hoja-acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+        .btn-pdf, .btn-print {
+            padding: 10px 20px; border: 3px solid #92400E;
+            border-radius: 10px; font-weight: 900; font-size: 13px;
+            cursor: pointer; transition: .2s ease;
+            font-family: 'Baloo 2', sans-serif;
+            letter-spacing: 2px;
+        }
+        .btn-pdf { background: linear-gradient(180deg, #DC2626, #991B1B); color: #FEF3C7; }
+        .btn-print { background: linear-gradient(180deg, #16A34A, #15803D); color: #fff; }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(217, 119, 6, 0.5); }
+        .hoja-scroll { overflow-x: auto; background: #FEF3C7; border-radius: 10px; padding: 14px; border: 3px solid #92400E; }
+
+        .hoja-carta {
+            width: 21.59cm;
+            height: 27.94cm;
+            max-height: 27.94cm;
+            overflow: hidden;
+            background: #FFF8E1;
+            background-image:
+                linear-gradient(rgba(245, 158, 11, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(245, 158, 11, 0.15) 1px, transparent 1px),
+                radial-gradient(circle at 10% 10%, rgba(251, 191, 36, 0.1), transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(220, 38, 38, 0.08), transparent 40%);
+            background-size: 25px 25px, 25px 25px, 100% 100%, 100% 100%;
+            color: #78350F;
+            padding: 0.7cm 0.8cm;
+            margin: 0 auto;
+            font-family: 'Kalam', 'Baloo 2', cursive;
+            box-sizing: border-box;
+            border: 6px solid #D97706;
+            outline: 3px solid #92400E;
+            outline-offset: -6px;
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+        .hoja-carta::before {
+            content: "🍳 🥄 🍽️ 👨‍🍳 🍲";
+            position: absolute;
+            top: 6px; left: 50%;
+            transform: translateX(-50%);
+            color: #D97706;
+            font-size: 14px;
+            letter-spacing: 10px;
+        }
+
+        .hoja-carta .hoja-header {
+            background: linear-gradient(135deg, #DC2626, #991B1B);
+            border: 3px solid #FEF3C7;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            margin-top: 10px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            box-shadow: 0 5px 0 #7F1D1D;
+        }
+        .hoja-carta .hoja-header::before {
+            content: "👨‍🍳 RECETA DEL CHEF 👨‍🍳";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FBBF24;
+            color: #78350F;
+            font-family: 'Pacifico', cursive;
+            font-size: 11px;
+            letter-spacing: 2px;
+            padding: 3px 12px;
+            border-radius: 4px;
+            border: 2px solid #fff;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .hoja-carta .hoja-header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 20px;
+            color: #FEF3C7;
+            margin: 4px 0 2px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 #7F1D1D;
+        }
+        .hoja-carta .hoja-header .subtitulo {
+            font-family: 'Kalam', cursive;
+            font-size: 12px;
+            color: #FDE68A;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+        .hoja-carta .hoja-datos {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            font-size: 11px; color: #FDE68A; font-weight: 700;
+            margin-top: 6px; gap: 6px;
+            font-family: 'Kalam', cursive;
+            border-top: 1px dashed #FDE68A;
+            padding-top: 6px;
+        }
+        .hoja-carta .hoja-datos .linea {
+            display: inline-block;
+            border-bottom: 1px solid #FDE68A;
+            min-width: 80px;
+            margin-left: 4px;
+            height: 12px;
+        }
+        .hoja-carta .hoja-instruccion {
+            background: linear-gradient(180deg, #FEF3C7, #FDE68A);
+            border-left: 6px solid #DC2626;
+            border-right: 6px solid #DC2626;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12px;
+            color: #78350F;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+            font-family: 'Kalam', cursive;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .hoja-carta .hoja-instruccion::before { content: "🍽️ "; color: #DC2626; }
+        .hoja-carta .hoja-instruccion::after { content: " 🍽️"; color: #DC2626; }
+
+        .hoja-carta .hoja-seccion { margin-bottom: 10px; flex: 1 1 auto; }
+        .hoja-carta .hoja-seccion h3 {
+            font-family: 'Pacifico', cursive;
+            font-size: 13px;
+            color: #fff;
+            background: linear-gradient(135deg, #DC2626, #991B1B);
+            border: 2px solid #FBBF24;
+            padding: 5px 14px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            box-shadow: 0 3px 0 #7F1D1D;
+        }
+
+        .hoja-carta .hoja-pregunta {
+            font-size: 13px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #F59E0B;
+            border-left: 6px solid #DC2626;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-family: 'Kalam', cursive;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .hoja-carta .hoja-pregunta .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #FBBF24, #D97706);
+            color: #78350F;
+            width: 28px; height: 28px;
+            text-align: center; border-radius: 50%;
+            font-weight: 900; font-size: 13px; flex-shrink: 0;
+            font-family: 'Pacifico', cursive;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 0 #7F1D1D;
+        }
+        .hoja-carta .hoja-pregunta .emoji-p { font-size: 20px; flex-shrink: 0; }
+        .hoja-carta .hoja-pregunta strong { color: #DC2626; font-size: 13px; font-weight: 800; }
+        .hoja-carta .hoja-pregunta .poq {
+            font-family: 'Kalam', cursive;
+            color: #991B1B;
+            font-size: 14px;
+            font-weight: 700;
+            background: rgba(251, 191, 36, 0.25);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 2px dashed #D97706;
+        }
+        .hoja-carta .hoja-linea {
+            border-bottom: 2px dotted #D97706;
+            height: 22px;
+            margin: 4px 0 4px 32px;
+        }
+
+        /* Receta (ingrediente) */
+        .receta-item {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #F59E0B;
+            border-left: 8px solid #DC2626;
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .receta-item .receta-icon { font-size: 28px; flex-shrink: 0; }
+        .receta-item .receta-info { flex: 1; }
+        .receta-item .receta-palabra {
+            font-family: 'Kalam', cursive;
+            font-size: 15px;
+            color: #DC2626;
+            font-weight: 800;
+            background: rgba(251, 191, 36, 0.3);
+            padding: 2px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+        .receta-item .receta-tipo {
+            font-family: 'Kalam', cursive;
+            font-size: 12px;
+            color: #78350F;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .receta-item .receta-linea {
+            border-bottom: 2px dotted #D97706;
+            height: 20px;
+        }
+
+        /* Cuchara (ordenar) */
+        .cuchara-box {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #F59E0B;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .cuchara-box .cuchara-titulo {
+            font-family: 'Pacifico', cursive;
+            font-size: 12px;
+            color: #fff;
+            background: linear-gradient(135deg, #DC2626, #991B1B);
+            padding: 3px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+        .cuchara-box .cuchara-esp {
+            font-family: 'Kalam', cursive;
+            font-size: 12px;
+            color: #78350F;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .cuchara-box .cuchara-piezas {
+            background: #fff;
+            border: 2px dashed #F59E0B;
+            border-radius: 8px;
+            padding: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 6px;
+        }
+        .cuchara-box .cuchara-piezas span {
+            background: linear-gradient(180deg, #FBBF24, #D97706);
+            color: #78350F;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            font-family: 'Kalam', cursive;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #92400E;
+        }
+        .cuchara-box .cuchara-linea {
+            border-bottom: 2px dotted #D97706;
+            height: 22px;
+        }
+
+        /* Sartén (clasificar) */
+        .sarten-item {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #F59E0B;
+            border-radius: 50% 50% 20% 20% / 30% 30% 10% 10%;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .sarten-item .sarten-titulo {
+            font-family: 'Pacifico', cursive;
+            font-size: 11px;
+            color: #fff;
+            background: linear-gradient(135deg, #DC2626, #991B1B);
+            padding: 3px 10px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        .sarten-item .sarten-caja {
+            background: #fff;
+            border: 2px dashed #D97706;
+            border-radius: 8px;
+            min-height: 50px;
+            padding: 6px;
+        }
+        .sarten-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .sarten-banco {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px dashed #DC2626;
+            border-radius: 10px;
+            padding: 8px;
+            margin-bottom: 10px;
+            text-align: center;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .sarten-banco strong {
+            font-family: 'Pacifico', cursive;
+            font-size: 12px;
+            color: #DC2626;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .sarten-banco span {
+            display: inline-block;
+            background: linear-gradient(180deg, #FBBF24, #D97706);
+            color: #78350F;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            margin: 2px;
+            font-family: 'Kalam', cursive;
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #92400E;
+        }
+
+        /* Sazona la frase */
+        .sazona-item {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #F59E0B;
+            border-left: 8px solid #DC2626;
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .sazona-item .sazona-frase {
+            font-family: 'Kalam', cursive;
+            font-size: 14px;
+            color: #78350F;
+            margin-bottom: 6px;
+            display: block;
+            font-weight: 700;
+        }
+        .sazona-item .sazona-pista {
+            font-family: 'Kalam', cursive;
+            font-size: 11px;
+            color: #DC2626;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .sazona-item .sazona-linea {
+            border-bottom: 2px dotted #D97706;
+            height: 22px;
+        }
+
+        /* Ensalada */
+        .ensalada-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+        }
+        .ensalada-col { display: flex; flex-direction: column; gap: 6px; }
+        .ensalada-item {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #F59E0B;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-family: 'Kalam', cursive;
+            font-size: 12px;
+            font-weight: 800;
+            color: #DC2626;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .ensalada-item .num-e {
+            background: linear-gradient(135deg, #FBBF24, #D97706);
+            color: #78350F;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            flex-shrink: 0;
+            font-family: 'Pacifico', cursive;
+            border: 2px solid #fff;
+        }
+        .ensalada-item.destino {
+            background: linear-gradient(180deg, #DC2626, #991B1B);
+            color: #FEF3C7;
+        }
+        .ensalada-item.destino .num-e { background: linear-gradient(135deg, #FBBF24, #fff); color: #DC2626; }
+
+        /* Pastel de capas */
+        .pastel-box {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #F59E0B;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .pastel-box .pastel-capa {
+            background: linear-gradient(180deg, #FEF3C7, #FDE68A);
+            border: 2px solid #D97706;
+            border-radius: 8px;
+            padding: 6px 10px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Kalam', cursive;
+            font-size: 12px;
+            color: #78350F;
+            font-weight: 700;
+        }
+        .pastel-box .pastel-capa .capa-icon { font-size: 20px; }
+        .pastel-box .pastel-linea {
+            border-bottom: 2px dotted #D97706;
+            height: 20px;
+            flex: 1;
+        }
+
+        /* Lista del mercado */
+        .mercado-lista {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #F59E0B;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .mercado-lista .mercado-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 8px;
+            border-bottom: 1.5px dashed #D97706;
+            font-family: 'Kalam', cursive;
+            font-size: 13px;
+            color: #78350F;
+            font-weight: 700;
+        }
+        .mercado-lista .mercado-item:last-child { border-bottom: none; }
+        .mercado-lista .check-box {
+            width: 18px; height: 18px;
+            border: 2px solid #DC2626;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        .mercado-lista .tipo-tag {
+            background: linear-gradient(135deg, #FBBF24, #D97706);
+            color: #78350F;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            border: 1px solid #fff;
+            margin-left: auto;
+        }
+        .mercado-lista .linea-m {
+            border-bottom: 2px dotted #D97706;
+            flex: 1;
+            height: 16px;
+        }
+
+        /* Pizza */
+        .pizza-box {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #F59E0B;
+            border-radius: 50% 50% 20px 20px / 30% 30% 10% 10%;
+            padding: 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .pizza-box .pizza-titulo {
+            font-family: 'Pacifico', cursive;
+            font-size: 12px;
+            color: #fff;
+            background: linear-gradient(135deg, #DC2626, #991B1B);
+            padding: 4px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        .pizza-box .pizza-frase {
+            font-family: 'Kalam', cursive;
+            font-size: 13px;
+            color: #78350F;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .pizza-box .pizza-linea {
+            border-bottom: 2px dotted #D97706;
+            height: 22px;
+        }
+
+        /* Olla express */
+        .olla-box {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 3px solid #F59E0B;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .olla-box .olla-titulo {
+            font-family: 'Pacifico', cursive;
+            font-size: 13px;
+            color: #DC2626;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .olla-box .olla-pista {
+            font-family: 'Kalam', cursive;
+            font-size: 12px;
+            color: #78350F;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .olla-box .olla-linea {
+            border-bottom: 2px dotted #D97706;
+            height: 22px;
+        }
+
+        /* Maratón */
+        .maraton-cocina {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #F59E0B;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .maraton-cocina .titulo-mar {
+            font-family: 'Pacifico', cursive;
+            font-size: 13px;
+            color: #DC2626;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 6px;
+            border-bottom: 2px dashed #D97706;
+            padding-bottom: 4px;
+        }
+        .maraton-cocina .pregunta-mar {
+            font-family: 'Kalam', cursive;
+            font-size: 12px;
+            color: #78350F;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .maraton-cocina .linea-mar {
+            border-bottom: 2px dotted #D97706;
+            height: 22px;
+            margin-bottom: 4px;
+        }
+        .maraton-cocina .opciones-mar {
+            background: #fff;
+            border: 2px dashed #DC2626;
+            border-radius: 8px;
+            padding: 6px;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .maraton-cocina .opciones-mar span {
+            display: inline-block;
+            background: linear-gradient(180deg, #FBBF24, #D97706);
+            color: #78350F;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            margin: 2px;
+            font-family: 'Kalam', cursive;
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #92400E;
+        }
+        .maraton-cocina table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 4px;
+        }
+        .maraton-cocina table td {
+            background: #fff;
+            border: 2px solid #F59E0B;
+            padding: 5px 8px;
+            font-family: 'Kalam', cursive;
+            font-size: 12px;
+            color: #78350F;
+            border-radius: 6px;
+        }
+        .maraton-cocina table td.titulo-td {
+            background: linear-gradient(135deg, #DC2626, #991B1B);
+            color: #FEF3C7;
+            font-family: 'Pacifico', cursive;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .hoja-carta .hoja-pie {
+            margin-top: 8px;
+            border-top: 2px double #D97706;
+            padding-top: 5px;
+            font-size: 10px;
+            color: #DC2626;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'Pacifico', cursive;
+            letter-spacing: 2px;
+        }
+        .hoja-carta .hoja-pie::before { content: "👨‍🍳 "; color: #D97706; }
+        .hoja-carta .hoja-pie::after { content: " 🍽️"; color: #D97706; }
+
+        @media (max-width: 550px) { .garden-header { flex-direction: column; padding: 25px 20px; } .header-mascot { font-size: 3.5rem; } .header-content h1 { font-size: 1.4rem; } .pots-grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
+        @media (max-width: 400px) { .pots-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 45px; right: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 12px 22px; text-decoration: none; border-radius: 12px; font-family: Arial, sans-serif; font-weight: bold; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); border: 3px solid white; display: flex; align-items: center; gap: 6px;">
+        ⬅️ MENÚ PRINCIPAL 🏠✨
+    </a>
+
+    <div class="garden-bg">
+        <div class="floating-flower" style="top: 15%; left: 3%;">🌻</div>
+        <div class="floating-flower" style="top: 30%; right: 5%; animation-delay: 1s;">🌷</div>
+        <div class="floating-flower" style="top: 55%; left: 4%; animation-delay: 2s;">🌺</div>
+        <div class="floating-flower" style="top: 75%; right: 6%; animation-delay: 0.5s;">🌸</div>
+        <div class="floating-flower" style="top: 88%; left: 8%; animation-delay: 1.5s;">🌼</div>
+        <div class="butterfly" style="top: 20%; left: -50px; animation-duration: 20s;">🦋</div>
+        <div class="butterfly" style="top: 50%; left: -50px; animation-duration: 25s; animation-delay: 8s;">🦋</div>
+    </div>
+
+    <div class="container">
+        <header class="garden-header">
+            <div class="header-content">
+                <h1>🌸 CLASIFICACIÓN DE ADVERBIOS 🌻</h1>
+                <p>— ✨ Jardín Botánico Poqomam 🌱 —</p>
+            </div>
+            <div class="header-mascot" onclick="lanzarConfeti()">🦋</div>
+        </header>
+
+        <div class="pots-grid">
+            <div class="pot-card pot-1" onclick="abrirModal('mConcepto')">
+                <div class="pot-icon">📖</div>
+                <h3>💡 Concepto ✨</h3>
+                <p>🔍 ¿Qué son los adverbios? 🤔</p>
+            </div>
+            <div class="pot-card pot-2" onclick="abrirModal('mTipos')">
+                <div class="pot-icon">🌺</div>
+                <h3>⭐ Los 8 Tipos 🎨</h3>
+                <p>📜 Clasificación completa 🌈</p>
+            </div>
+            <div class="pot-card pot-3" onclick="abrirModal('mEjemplos')">
+                <div class="pot-icon">🌻</div>
+                <h3>👀 Ejemplos y Frases 🔍</h3>
+                <p>🌿 Ver en detalle 💡</p>
+            </div>
+            <div class="pot-card pot-4" onclick="abrirModal('mNombre')">
+                <div class="pot-icon">🏆</div>
+                <h3>🎯 Evaluación 🐝</h3>
+                <p>⭐ 10 preguntas 📝</p>
+            </div>
+            <div class="pot-card pot-5" onclick="abrirModalPDFs()">
+                <div class="pot-icon">🍳</div>
+                <h3>🍳 Hojas del Chef</h3>
+                <p>🖨️ 10 hojas PDF ✨</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mConcepto" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mConcepto')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">📖 ¿Qué son los Adverbios? 🤔✨</div></div>
+            <div class="info-panel" style="text-align: center;"><p style="font-size: 3rem;">📖🌸🌻</p></div>
+            <button class="btn-garden pink" onclick="cerrarModal('mConcepto')">¡Entendido! 🌷🎉</button>
+        </div>
+    </div>
+
+    <div id="mTipos" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mTipos')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🌺 Los 8 Tipos de Adverbios 🎨✨</div></div>
+            <div class="info-panel" style="text-align: center;"><p style="font-size: 3rem;">⭐🌸🌟</p></div>
+            <button class="btn-garden pink" onclick="cerrarModal('mTipos')">¡Excelente! 🌺🎉</button>
+        </div>
+    </div>
+
+    <div id="mEjemplos" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mEjemplos')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🌻 Ejemplos por Tipo 🔍✨</div></div>
+            <div class="info-panel" style="text-align: center;"><p style="font-size: 3rem;">🌻📖🌟</p></div>
+            <button class="btn-garden pink" onclick="cerrarModal('mEjemplos')">¡Genial! 🌷⭐</button>
+        </div>
+    </div>
+
+    <div id="mNombre" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mNombre')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🌸 Registro del Jardinero 🧑‍🌾✨</div></div>
+            <label style="font-weight: 800; color: #15803d; font-size: 1.05rem; font-family: 'Dancing Script', cursive;">✏️ Nombre del Estudiante: 🌟</label>
+            <input type="text" id="txtNombre" class="custom-input" placeholder="✍️ Tu nombre completo...">
+            <button class="btn-garden" onclick="iniciarQuiz()">¡Comenzar Aventura! 🌻🚀</button>
+            <button class="btn-garden pink" style="margin-top: 10px;" onclick="cerrarModal('mNombre')">❌ Cancelar</button>
+        </div>
+    </div>
+
+    <div id="mQuiz" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mQuiz')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🐝 ¡A Polinizar Conocimiento! 🌻✨</div></div>
+            <div class="question-box"><p>1️⃣ ¿A qué tipo corresponden "aquí → lajo'"?</p><select id="p1" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">De Lugar</option><option value="no">De Tiempo</option></select></div>
+            <div class="question-box"><p>2️⃣ ¿A qué tipo pertenece "hoy → turee'"?</p><select id="p2" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">De Tiempo</option><option value="no">De Modo</option></select></div>
+            <div class="question-box"><p>3️⃣ ¿Qué tipo es "rápido → taq'i law"?</p><select id="p3" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">De Modo</option><option value="no">De Cantidad</option></select></div>
+            <div class="question-box"><p>4️⃣ ¿Qué tipo es "lunático → lakah"?</p><select id="p4" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">De Duda</option><option value="no">De Negación</option></select></div>
+            <div class="question-box"><p>5️⃣ ¿Qué tipo es "no → ko"?</p><select id="p5" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">De Negación</option><option value="no">De Afirmación</option></select></div>
+            <div class="question-box"><p>6️⃣ ¿Qué tipo es "alegre → sa'el sa'el"?</p><select id="p6" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">De Afirmación</option><option value="no">De Duda</option></select></div>
+            <div class="question-box"><p>7️⃣ ¿Qué tipo es "quién → anyo'"?</p><select id="p7" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Interrogativo</option><option value="no">De Lugar</option></select></div>
+            <div class="question-box"><p>8️⃣ ¿Qué tipo es "cerca → ko najt"?</p><select id="p8" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">De Cantidad</option><option value="no">De Tiempo</option></select></div>
+            <div class="question-box"><p>9️⃣ ¿Qué tipo es "ayer → ew"?</p><select id="p9" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">De Tiempo</option><option value="no">De Modo</option></select></div>
+            <div class="question-box"><p>🔟 ¿Qué son los adverbios?</p><select id="p10" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Palabras invariables</option><option value="no">Palabras que cambian</option></select></div>
+            <button class="btn-garden" onclick="guardar()">🌟 Enviar Respuestas ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL HOJAS DEL CHEF PDF -->
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-content modal-pdf-container">
+            <button class="close-btn" onclick="cerrarModal('modalPDFs')">&times;</button>
+            <div class="modal-title" style="color: #DC2626;">🍳 Hojas del Chef Poqomam 👨‍🍳</div>
+            <p style="font-size: 1.15rem; color: #78350F; font-weight: 700; margin-bottom: 20px; text-align: center; font-family: 'Kalam', cursive;">
+                📚 10 hojas con actividades <strong>NUEVAS</strong> con estilo de <strong>cocina y receta de chef</strong>.<br>
+                ✏️ Cada hoja se descarga e imprime en <strong>UNA SOLA página carta</strong>.
+            </p>
+            <div class="hojas-lista" id="hojasLista"></div>
+            <button class="btn-garden pink" style="margin-top:20px;" onclick="cerrarModal('modalPDFs')">✖️ Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        const gardenEmojis = ['🌸', '🌷', '🌺', '🌻', '🌼', '🌹', '🍃', '🦋', '🐝', '✨'];
+        let lastTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTime < 90) return;
+            lastTime = now;
+            const p = document.createElement('div');
+            p.className = 'garden-particle';
+            p.textContent = gardenEmojis[Math.floor(Math.random() * gardenEmojis.length)];
+            p.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+            p.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+            p.style.fontSize = (Math.random() * 12 + 14) + 'px';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1300);
+        });
+        function abrirModal(id) { document.getElementById(id).style.display = 'flex'; if (id !== 'modalPDFs') { confetti({ particleCount: 60, spread: 90, origin: { y: 0.3 }, colors: ['#ec4899', '#fbbf24', '#22c55e', '#a855f7', '#06b6d4'] }); } }
+        function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
+        function lanzarConfeti() { confetti({ particleCount: 130, spread: 110, origin: { y: 0.6 }, colors: ['#ec4899', '#fbbf24', '#22c55e', '#a855f7', '#06b6d4'] }); }
+        function iniciarQuiz() {
+            const input = document.getElementById('txtNombre').value.trim();
+            if (!input) { alert('🌸 Por favor escribe tu nombre. 😊'); return; }
+            document.getElementById('lblEstudiante').innerText = input;
+            cerrarModal('mNombre');
+            abrirModal('mQuiz');
+            lanzarConfeti();
+        }
+        async function guardar() {
+            const alumno = document.getElementById('txtNombre').value.trim();
+            if (!alumno) { alert('🌸 Escribe tu nombre.'); return; }
+            let aciertos = 0, resueltas = 0;
+            for (let i = 1; i <= 10; i++) {
+                const el = document.getElementById(`p${i}`);
+                if (el) {
+                    const sel = el.value;
+                    if (sel !== "") resueltas++;
+                    if (sel === "ok") aciertos++;
+                }
+            }
+            const punteo = Math.round((aciertos / 10) * 100);
+            try {
+                const res = await fetch('/api/adverbiosclasificacion', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombreEstudiante: alumno, punteoTotal: punteo, preguntasResueltas: resueltas }) });
+                if (res.ok) {
+                    lanzarConfeti();
+                    setTimeout(() => {
+                        alert(`🌸 ¡¡EXCELENTE ${alumno.toUpperCase()}!! 🌻🐝\n\n⭐ Punteo: ${punteo}/100\n✅ Acertaste ${aciertos} de 10. 🎯`);
+                        cerrarModal('mQuiz');
+                        window.location.reload();
+                    }, 800);
+                } else { alert('⚠️ Error al guardar.'); }
+            } catch (e) { console.error(e); alert('📡 Problema de conexión.'); }
+        }
+
+        /* ============================================================ */
+        /* 🍳 HOJAS DE EJERCICIOS PDF - ESTILO COCINA / RECETA          */
+        /* ============================================================ */
+
+        const ADVERBIOS = [
+            { poq:"lajo'", es:"aquí", tipo:"lugar", e:"📍" },
+            { poq:"taxaj", es:"arriba", tipo:"lugar", e:"⬆️" },
+            { poq:"najt", es:"lejos", tipo:"lugar", e:"🛣️" },
+            { poq:"turee'", es:"hoy", tipo:"tiempo", e:"📅" },
+            { poq:"ew", es:"ayer", tipo:"tiempo", e:"🌙" },
+            { poq:"akal", es:"mañana", tipo:"tiempo", e:"⏳" },
+            { poq:"taq'i law", es:"rápido", tipo:"modo", e:"🎭" },
+            { poq:"wile ranzel", es:"fuerte", tipo:"modo", e:"💪" },
+            { poq:"ko najt", es:"cerca", tipo:"cantidad", e:"🤏" },
+            { poq:"lakah", es:"tal vez", tipo:"duda", e:"🤔" },
+            { poq:"ko", es:"no", tipo:"negacion", e:"❌" },
+            { poq:"sa'el sa'el", es:"sí alegre", tipo:"afirmacion", e:"✅" },
+            { poq:"anyo'", es:"quién", tipo:"interrogativo", e:"❓" },
+            { poq:"ahyo'", es:"dónde", tipo:"interrogativo", e:"📍" },
+            { poq:"jarob'", es:"cuánto", tipo:"interrogativo", e:"🔢" }
+        ];
+
+        const NOMBRES_TIPOS = {
+            lugar: "📍 Lugar",
+            tiempo: "⏰ Tiempo",
+            modo: "🎨 Modo",
+            cantidad: "🔢 Cantidad",
+            duda: "🤔 Duda",
+            negacion: "❌ Negación",
+            afirmacion: "✅ Afirmación",
+            interrogativo: "❓ Interrogativo"
+        };
+
+        function revolver(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+        function tomar(arr, n) { return revolver(arr).slice(0, n); }
+
+        function encabezado(numero, titulo, instruccion) {
+            return `
+            <div class="hoja-header">
+                <h1>👨‍🍳 RECETA DEL CHEF 🍳</h1>
+                <div class="subtitulo">Platillo ${numero} · ${titulo}</div>
+                <div class="hoja-datos">
+                    <span>🧑‍🍳 Chef: <span class="linea"></span></span>
+                    <span>📅 Fecha: <span class="linea"></span></span>
+                    <span>⭐ Punteo: <span class="linea"></span></span>
+                </div>
+            </div>
+            <div class="hoja-instruccion">${instruccion}</div>`;
+        }
+        function pie(n) { return `<div class="hoja-pie">Cocina Poqomam · Platillo ${n} de 10 · 👨‍🍳 ¡Buen provecho! 🍽️</div>`; }
+
+        /* HOJA 1 — 👨‍🍳 RECETA DEL CHEF */
+        function hoja1() {
+            const sel = tomar(ADVERBIOS, 6);
+            let h = encabezado(1, "Receta del Chef 👨‍🍳", "Escribe el tipo de adverbio como si fuera el ingrediente principal de la receta.");
+            h += `<div class="hoja-seccion"><h3>👨‍🍳 Ingredientes del platillo</h3>`;
+            sel.forEach((a, i) => {
+                h += `<div class="receta-item">
+                    <span class="receta-icon">🥄</span>
+                    <div class="receta-info">
+                        <span class="receta-palabra">${i+1}. ${a.e} ${a.poq} (${a.es})</span>
+                        <div class="receta-tipo">✏️ Tipo de ingrediente gramatical:</div>
+                        <div class="receta-linea"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(1);
+        }
+
+        /* HOJA 2 — 🥄 CUCHARA MEZCLADORA (ORDENAR) */
+        function hoja2() {
+            const frases = [
+                { desorden:"naje - aqal - wi - ch'ee", orden:"aqal naje wi ch'ee", esp:"Mañana irás conmigo" },
+                { desorden:"jab' - ru'an - eew", orden:"eew ru'an jab'", esp:"Ayer llovió" },
+                { desorden:"xbe - najt", orden:"najt xbe", esp:"Lejos se fue" },
+                { desorden:"laq'am - n - ru'na - kamex", orden:"ru'na n laq'am kamex", esp:"Compraré la playera" },
+                { desorden:"che - makel", orden:"makel che", esp:"Ya es tarde" }
+            ];
+            let h = encabezado(2, "Cuchara Mezcladora 🥄", "Mezcla los ingredientes en el orden correcto para formar la frase.");
+            h += `<div class="hoja-seccion"><h3>🥄 ¡Mezcla los ingredientes!</h3>`;
+            frases.forEach((f, i) => {
+                h += `<div class="cuchara-box">
+                    <span class="cuchara-titulo">🥄 PLATILLO ${i+1}</span>
+                    <div class="cuchara-esp">🇪🇸 Significado: <strong>${f.esp}</strong></div>
+                    <div class="cuchara-piezas">${f.desorden.split(" - ").map(p => `<span>${p}</span>`).join("")}</div>
+                    <div style="font-size:11px; color:#78350F; margin-bottom:4px; font-weight:700;">✏️ Ordena la frase:</div>
+                    <div class="cuchara-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(2);
+        }
+
+        /* HOJA 3 — 🍳 SARTÉN GRAMATICAL (CLASIFICAR) */
+        function hoja3() {
+            const tipos = ["lugar", "tiempo", "modo", "cantidad", "duda", "negacion"];
+            const piezas = revolver([
+                {p:"lajo'", t:"lugar"}, {p:"turee'", t:"tiempo"}, {p:"taq'i law", t:"modo"},
+                {p:"ko najt", t:"cantidad"}, {p:"lakah", t:"duda"}, {p:"ko", t:"negacion"},
+                {p:"akal", t:"tiempo"}, {p:"najt", t:"lugar"}
+            ]);
+            let h = encabezado(3, "Sartén Gramatical 🍳", "Saltea las palabras y colócalas en el sartén del tipo correcto.");
+            h += `<div class="hoja-seccion"><h3>🍳 ¡Saltea las palabras!</h3>
+            <div class="sarten-banco">
+                <strong>🍽️ INGREDIENTES:</strong><br>
+                ${piezas.map(p => `<span>${p.p}</span>`).join("")}
+            </div>
+            <div class="sarten-grid">`;
+            tipos.forEach(t => {
+                h += `<div class="sarten-item">
+                    <span class="sarten-titulo">${NOMBRES_TIPOS[t]}</span>
+                    <div class="sarten-caja"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(3);
+        }
+
+        /* HOJA 4 — 🧂 SAZONA LA FRASE */
+        function hoja4() {
+            const frases = [
+                { esp:"Aquí está el libro", hueco:"_______ ri wuj", tipo:"lugar", e:"📚" },
+                { esp:"Hoy voy a estudiar", hueco:"_______ nink'ul", tipo:"tiempo", e:"📖" },
+                { esp:"Él se fue rápido", hueco:"_______ xbe", tipo:"modo", e:"🏃" },
+                { esp:"Tal vez se fue", hueco:"_______ xbe", tipo:"duda", e:"🤔" },
+                { esp:"No voy", hueco:"_______ ninb'e", tipo:"negacion", e:"❌" },
+                { esp:"Sí se fue alegre", hueco:"_______ xb'e", tipo:"afirmacion", e:"✅" }
+            ];
+            let h = encabezado(4, "Sazona la Frase 🧂", "Agrega el adverbio que falta para sazonar la frase correctamente.");
+            h += `<div class="hoja-seccion"><h3>🧂 ¡Sazona la frase!</h3>`;
+            frases.forEach((f, i) => {
+                h += `<div class="sazona-item">
+                    <span class="sazona-frase">${i+1}. ${f.e} <strong>${f.hueco}</strong> (${f.esp})</span>
+                    <div class="sazona-pista">✏️ Agrega un adverbio de tipo: ${NOMBRES_TIPOS[f.tipo]}</div>
+                    <div class="sazona-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(4);
+        }
+
+        /* HOJA 5 — 🥗 ENSALADA DE CATEGORÍAS (UNIR) */
+        function hoja5() {
+            const sel = tomar(ADVERBIOS, 6);
+            const der = revolver([...sel]);
+            let h = encabezado(5, "Ensalada de Categorías 🥗", "Une cada adverbio con su tipo, como si armaras una ensalada de ingredientes.");
+            h += `<div class="hoja-seccion"><h3>🥗 ¡Une los ingredientes!</h3>
+            <div class="ensalada-grid">
+                <div class="ensalada-col">
+                    ${sel.map((a, i) => `<div class="ensalada-item"><span class="num-e">${i+1}</span>${a.e} ${a.poq}</div>`).join("")}
+                </div>
+                <div class="ensalada-col">
+                    ${der.map((a, i) => `<div class="ensalada-item destino"><span class="num-e">${String.fromCharCode(65+i)}</span>${NOMBRES_TIPOS[a.tipo]}</div>`).join("")}
+                </div>
+            </div></div>`;
+            return h + pie(5);
+        }
+
+        /* HOJA 6 — 🍰 PASTEL DE CAPAS */
+        function hoja6() {
+            const sel = tomar(ADVERBIOS, 6);
+            let h = encabezado(6, "Pastel de Capas 🍰", "Completa cada capa del pastel escribiendo el adverbio correcto.");
+            h += `<div class="hoja-seccion"><h3>🍰 ¡Arma el pastel!</h3>`;
+            sel.forEach((a, i) => {
+                h += `<div class="pastel-box">
+                    <div class="pastel-capa">
+                        <span class="capa-icon">🍰</span>
+                        <strong>${NOMBRES_TIPOS[a.tipo]}</strong>
+                        <div class="pastel-linea"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(6);
+        }
+
+        /* HOJA 7 — 📋 LISTA DEL MERCADO */
+        function hoja7() {
+            const sel = tomar(ADVERBIOS, 8);
+            let h = encabezado(7, "Lista del Mercado 📋", "Completa la lista del mercado escribiendo el tipo de cada adverbio.");
+            h += `<div class="hoja-seccion"><h3>📋 Lista de compras gramatical</h3>
+            <div class="mercado-lista">`;
+            sel.forEach((a, i) => {
+                h += `<div class="mercado-item">
+                    <div class="check-box"></div>
+                    <strong>${i+1}. ${a.e} ${a.poq}</strong>
+                    <div class="linea-m"></div>
+                    <span class="tipo-tag">${NOMBRES_TIPOS[a.tipo]}</span>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(7);
+        }
+
+        /* HOJA 8 — 🍕 PIZZA DE ADVERBIOS */
+        function hoja8() {
+            const frases = [
+                { esp:"Aquí está el libro 📚", pista:"lugar" },
+                { esp:"Hoy voy a mi casa 🏠", pista:"tiempo" },
+                { esp:"Se fue rápido 🏃", pista:"modo" },
+                { esp:"Tal vez se fue 🤔", pista:"duda" }
+            ];
+            let h = encabezado(8, "Pizza de Adverbios 🍕", "Coloca cada ingrediente en su rebanada de pizza escribiendo el adverbio correcto.");
+            h += `<div class="hoja-seccion"><h3>🍕 ¡Arma las rebanadas!</h3>`;
+            frases.forEach((f, i) => {
+                h += `<div class="pizza-box">
+                    <span class="pizza-titulo">🍕 REBANADA ${i+1}</span>
+                    <div class="pizza-frase">🇪🇸 ${f.esp}</div>
+                    <div style="font-size:11px; color:#DC2626; font-weight:800; margin-bottom:4px;">✏️ Escribe un adverbio de tipo ${NOMBRES_TIPOS[f.pista]}:</div>
+                    <div class="pizza-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(8);
+        }
+
+        /* HOJA 9 — 🥘 OLLA EXPRESS */
+        function hoja9() {
+            const sel = tomar(ADVERBIOS, 6);
+            let h = encabezado(9, "Olla Express 🥘", "Escribe una oración completa en Poqomam usando el adverbio indicado.");
+            h += `<div class="hoja-seccion"><h3>🥘 ¡Cocina tu oración!</h3>`;
+            sel.forEach((a, i) => {
+                h += `<div class="olla-box">
+                    <span class="olla-titulo">🥘 ORACIÓN ${i+1} · ${a.e} ${a.poq} (${a.es})</span>
+                    <div class="olla-pista">✏️ Escribe tu oración en Poqomam:</div>
+                    <div class="olla-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(9);
+        }
+
+        /* HOJA 10 — 🏆 MARATÓN DEL CHEF */
+        function hoja10() {
+            const sel = tomar(ADVERBIOS, 4);
+            let h = encabezado(10, "¡Maratón del Chef! 🏆", "Completa las 4 pruebas del maratón. ¡Tú puedes, gran chef!");
+            h += `<div class="hoja-seccion">`;
+            h += `<div class="maraton-cocina">
+                <span class="titulo-mar">🍳 Prueba 1 · Analiza el ingrediente</span>
+                <div class="pregunta-mar">Escribe el tipo de: <strong>${sel[0].e} ${sel[0].poq} (${sel[0].es})</strong></div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-cocina">
+                <span class="titulo-mar">🥄 Prueba 2 · Traduce al Poqomam</span>
+                <div class="pregunta-mar">Traduce: "<strong>${sel[1].es}</strong>" al Poqomam</div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-cocina">
+                <span class="titulo-mar">🍽️ Prueba 3 · Completa la tabla</span>
+                <div class="pregunta-mar">Escribe 1 ejemplo de cada tipo:</div>
+                <table>
+                    <tr><td class="titulo-td">📍 Lugar</td><td></td></tr>
+                    <tr><td class="titulo-td">⏰ Tiempo</td><td></td></tr>
+                    <tr><td class="titulo-td">🎨 Modo</td><td></td></tr>
+                </table>
+            </div>`;
+            h += `<div class="maraton-cocina">
+                <span class="titulo-mar">👨‍🍳 Prueba 4 · Inventa una oración</span>
+                <div class="pregunta-mar">Escribe una oración con 2 adverbios diferentes:</div>
+                <div class="linea-mar"></div>
+                <div style="font-size:11px; color:#DC2626; font-weight:700; margin-top:6px;">✏️ Adverbios que usaste: _______________________________</div>
+            </div>`;
+            h += `</div>`;
+            return h + pie(10);
+        }
+
+        const gen = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+        const titulos = {
+            1: "Receta del Chef",
+            2: "Cuchara Mezcladora",
+            3: "Sartén Gramatical",
+            4: "Sazona la Frase",
+            5: "Ensalada de Categorías",
+            6: "Pastel de Capas",
+            7: "Lista del Mercado",
+            8: "Pizza de Adverbios",
+            9: "Olla Express",
+            10: "¡Maratón del Chef!"
+        };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `<h3>🍳 Platillo ${i} · ${titulos[i]} 🍽️</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll"><div class="hoja-carta" id="hojaCarta${i}">${gen[i]()}</div></div>`;
+                cont.appendChild(wrapper);
+            }
+            document.getElementById("modalPDFs").style.display = "flex";
+        }
+
+        /* ============================================================ */
+        /* 📄 DESCARGA PDF — HOJA COMPLETA EN 1 SOLA PÁGINA CARTA       */
+        /* ============================================================ */
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_Poqomam_Chef.pdf";
+
+            const opciones = {
+                margin: 0,
+                filename: nombre,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#FFF8E1',
+                    scrollX: 0,
+                    scrollY: 0,
+                    width: el.scrollWidth,
+                    height: el.scrollHeight
+                },
+                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' },
+                pagebreak: { mode: [] }
+            };
+
+            html2pdf().set(opciones).from(el).save();
+        }
+
+        /* ============================================================ */
+        /* 🖨️ IMPRIMIR — HOJA COMPLETA EN 1 SOLA PÁGINA CARTA           */
+        /* ============================================================ */
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+
+            const ventana = window.open('', '', 'width=900,height=1200');
+            const estilos = Array.from(document.styleSheets).map(s => {
+                try { return Array.from(s.cssRules).map(r => r.cssText).join(''); }
+                catch(e){ return ''; }
+            }).join('');
+
+            ventana.document.write(`
+                <html>
+                <head>
+                    <title>Hoja ${n}</title>
+                    <style>
+                        @page { size: letter portrait; margin: 0; }
+                        html, body { margin: 0; padding: 0; background: #FFF8E1; }
+                        .hoja-carta {
+                            width: 21.59cm !important;
+                            height: 27.94cm !important;
+                            max-height: 27.94cm !important;
+                            overflow: hidden !important;
+                            margin: 0 auto !important;
+                            box-shadow: none !important;
+                        }
+                        ${estilos}
+                    </style>
+                </head>
+                <body>${el.outerHTML}</body>
+                </html>
+            `);
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); ventana.close(); }, 600);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-garden') || e.target.closest('.pot-card') || e.target.closest('.header-mascot') || e.target.closest('select') || e.target.closest('.close-btn') || e.target.closest('input') || e.target.closest('.btn-pdf') || e.target.closest('.btn-print') || e.target.closest('.modal-pdf-container')) return;
+            confetti({ particleCount: 12, spread: 45, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }, colors: ['#ec4899', '#fbbf24', '#22c55e'] });
+        });
+    </script>
+</body>
+</html>

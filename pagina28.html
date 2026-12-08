@@ -1,0 +1,1303 @@
+﻿﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Fases de la Redacción - Poqomam 📝</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;600;700&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { overflow-x: hidden; }
+
+        body {
+            font-family: 'Quicksand', 'Baloo 2', sans-serif;
+            background: linear-gradient(180deg, #D4F1E8 0%, #FFF9E6 30%, #FFE4B5 60%, #FFD9E8 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 90px 20px 60px;
+            position: relative;
+            overflow-x: hidden;
+            color: #1B5E20;
+        }
+
+        .bamboo-bg { position: fixed; font-size: 2.5rem; pointer-events: none; z-index: 0; opacity: 0.35; animation: bambooSway 8s infinite ease-in-out; }
+        @keyframes bambooSway { 0%, 100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(8deg) translateY(-15px); } }
+
+        .emoji-flotante { position: fixed; font-size: 2.8rem; animation: emojiFlota 6s infinite ease-in-out; pointer-events: none; z-index: 1; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.12)); }
+        @keyframes emojiFlota { 0%, 100% { transform: translateY(0) rotate(-10deg); } 50% { transform: translateY(-30px) rotate(10deg); } }
+
+        .mouse-particle { position: fixed; pointer-events: none; font-size: 1.5rem; z-index: 9999; animation: particulaVuela 1.4s forwards ease-out; }
+        @keyframes particulaVuela { 0% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); } 100% { opacity: 0; transform: scale(0.3) translateY(-120px) rotate(400deg); } }
+
+        .container { max-width: 1300px; margin: 0 auto; position: relative; z-index: 5; }
+
+        .header-garden {
+            position: relative;
+            background: linear-gradient(135deg, #2E7D32 0%, #66BB6A 30%, #FFB74D 70%, #FF8A65 100%);
+            border: 6px solid #fff;
+            border-radius: 50px;
+            padding: 50px 40px 35px;
+            text-align: center;
+            margin-bottom: 45px;
+            box-shadow: 0 0 40px rgba(46, 125, 50, 0.5), 0 0 80px rgba(255, 183, 77, 0.3), 0 15px 0 rgba(0, 0, 0, 0.15), inset 0 0 50px rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+        .header-garden::before { content: "🌿"; position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 3.5rem; background: #fff; padding: 0 20px; border-radius: 50%; animation: leafJump 2s infinite ease-in-out; box-shadow: 0 0 30px rgba(255, 255, 255, 0.6); }
+        .header-garden::after { content: "🌸 🍃 🌸 🍃 🌸"; position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); font-size: 1.3rem; letter-spacing: 12px; animation: dulceRow 3s infinite ease-in-out; }
+        @keyframes leafJump { 0%, 100% { transform: translateX(-50%) rotate(-5deg) translateY(0); } 50% { transform: translateX(-50%) rotate(5deg) translateY(-8px); } }
+        @keyframes dulceRow { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+
+        .header-title { font-family: 'Fredoka One', cursive; font-size: clamp(1.8rem, 4.5vw, 2.8rem); color: #fff; letter-spacing: 2px; text-shadow: 3px 3px 0 #1B5E20, 6px 6px 15px rgba(0, 0, 0, 0.25), 0 0 30px rgba(255, 255, 255, 0.5); margin-bottom: 12px; position: relative; z-index: 2; }
+        .header-subtitle { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1.2rem; color: #fff; letter-spacing: 1.5px; background: rgba(0, 0, 0, 0.25); display: inline-block; padding: 10px 30px; border-radius: 30px; border: 3px dashed #FFF9E6; position: relative; z-index: 2; text-shadow: 1px 1px 0 rgba(0,0,0,0.2); line-height: 1.4; max-width: 90%; }
+
+        .header-icons { display: flex; justify-content: center; gap: 20px; margin-top: 20px; font-size: 1.9rem; position: relative; z-index: 2; }
+        .header-icons span { animation: iconBounce 2.5s infinite ease-in-out; filter: drop-shadow(0 0 10px rgba(255,255,255,0.6)); }
+        .header-icons span:nth-child(1) { animation-delay: 0s; }
+        .header-icons span:nth-child(2) { animation-delay: 0.3s; }
+        .header-icons span:nth-child(3) { animation-delay: 0.6s; }
+        .header-icons span:nth-child(4) { animation-delay: 0.9s; }
+        .header-icons span:nth-child(5) { animation-delay: 1.2s; }
+        @keyframes iconBounce { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-12px) rotate(8deg); } }
+
+        .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto; }
+
+        .scroll-card { position: relative; border-radius: 45px 45px 30px 30px; padding: 50px 22px 40px; cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align: center; min-height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 15px; border: 6px solid #fff; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); }
+        .scroll-card::before { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent 0px, transparent 25px, rgba(255,255,255,0.15) 25px, rgba(255,255,255,0.15) 27px); pointer-events: none; }
+        .scroll-card::after { content: "🌿"; position: absolute; top: -18px; right: 25px; font-size: 2.5rem; transform: rotate(15deg); animation: leafSpin 3s infinite ease-in-out; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.2)); }
+        @keyframes leafSpin { 0%, 100% { transform: rotate(15deg) translateY(0); } 50% { transform: rotate(-15deg) translateY(-8px); } }
+        .scroll-card:hover { transform: translateY(-15px) rotate(-2deg) scale(1.03); }
+
+        .scroll-card.card-1 { background: linear-gradient(180deg, #66BB6A 0%, #2E7D32 100%); box-shadow: 0 0 40px rgba(102, 187, 106, 0.6), inset 0 0 40px rgba(255, 255, 255, 0.1); }
+        .scroll-card.card-1:hover { box-shadow: 0 0 60px rgba(102, 187, 106, 0.9), inset 0 0 40px rgba(255, 255, 255, 0.2); }
+        .scroll-card.card-2 { background: linear-gradient(180deg, #FF8A65 0%, #BF360C 100%); box-shadow: 0 0 40px rgba(255, 138, 101, 0.6), inset 0 0 40px rgba(255, 255, 255, 0.1); }
+        .scroll-card.card-2:hover { box-shadow: 0 0 60px rgba(255, 138, 101, 0.9), inset 0 0 40px rgba(255, 255, 255, 0.2); }
+        .scroll-card.card-3 { background: linear-gradient(180deg, #FFD54F 0%, #F57F17 100%); box-shadow: 0 0 40px rgba(255, 213, 79, 0.6), inset 0 0 40px rgba(255, 255, 255, 0.1); }
+        .scroll-card.card-3:hover { box-shadow: 0 0 60px rgba(255, 213, 79, 0.9), inset 0 0 40px rgba(255, 255, 255, 0.2); }
+        .scroll-card.card-4 { background: linear-gradient(180deg, #4FC3F7 0%, #0277BD 100%); box-shadow: 0 0 40px rgba(79, 195, 247, 0.6), inset 0 0 40px rgba(255, 255, 255, 0.1); }
+        .scroll-card.card-4:hover { box-shadow: 0 0 60px rgba(79, 195, 247, 0.9), inset 0 0 40px rgba(255, 255, 255, 0.2); }
+
+        .card-icon { font-size: 5rem; margin-top: 10px; filter: drop-shadow(0 0 20px rgba(255,255,255,0.5)); animation: iconFloat 3s infinite ease-in-out; position: relative; z-index: 2; }
+        @keyframes iconFloat { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-18px) rotate(5deg); } }
+
+        .card-title { font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: #fff; text-transform: uppercase; letter-spacing: 1px; line-height: 1.25; text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25), 0 0 20px rgba(255, 255, 255, 0.6); position: relative; z-index: 2; margin: 8px 0; }
+
+        .card-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.95); border: 3px dashed rgba(0, 0, 0, 0.15); border-radius: 25px; padding: 8px 16px; font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 0.85rem; color: #1B5E20; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2), 0 0 20px rgba(255, 255, 255, 0.4); position: relative; z-index: 2; transition: all 0.3s; }
+        .scroll-card:hover .card-badge { transform: scale(1.1) rotate(-3deg); }
+
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(27, 94, 32, 0.75); backdrop-filter: blur(10px); justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-overlay.active { display: flex; }
+
+        .modal-box { background: linear-gradient(180deg, #F1F8E9 0%, #DCEDC8 100%); border-radius: 45px; width: 95%; max-width: 95%; max-height: 94vh; overflow-y: auto; position: relative; animation: modalPop 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275); padding: 70px 55px 55px; border: 6px solid #fff; color: #1B5E20; box-shadow: 0 0 60px rgba(102, 187, 106, 0.6), inset 0 0 60px rgba(255, 255, 255, 0.4); }
+        @keyframes modalPop { 0% { transform: scale(0.5) rotate(-5deg); opacity: 0; } 60% { transform: scale(1.03) rotate(2deg); } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+        .modal-box::before { content: "🌿"; position: absolute; top: -32px; left: 50%; transform: translateX(-50%); font-size: 3rem; animation: leafJump 2s infinite ease-in-out; filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8)); }
+
+        .modal-notas { border-color: #66BB6A; background: linear-gradient(180deg, #F1F8E9 0%, #DCEDC8 100%); box-shadow: 0 0 60px rgba(102, 187, 106, 0.6), inset 0 0 60px rgba(102, 187, 106, 0.05); }
+        .modal-notas::before { content: "📝"; }
+        .modal-notas .modal-title { color: #1B5E20; border-bottom: 5px dotted #66BB6A; }
+        .modal-notas .close-btn { border-color: #66BB6A; color: #1B5E20; box-shadow: 0 5px 0 #1B5E20; }
+        .modal-notas .close-btn:hover { background: #66BB6A; color: #fff; }
+
+        .modal-ejemplo { border-color: #FF8A65; background: linear-gradient(180deg, #FBE9E7 0%, #FFCCBC 100%); box-shadow: 0 0 60px rgba(255, 138, 101, 0.6), inset 0 0 60px rgba(255, 138, 101, 0.05); }
+        .modal-ejemplo::before { content: "🌿"; }
+        .modal-ejemplo .modal-title { color: #BF360C; border-bottom: 5px dotted #FF8A65; }
+        .modal-ejemplo .close-btn { border-color: #FF8A65; color: #BF360C; box-shadow: 0 5px 0 #8B1A00; }
+        .modal-ejemplo .close-btn:hover { background: #FF8A65; color: #fff; }
+
+        .modal-quiz { border-color: #FFB300; background: linear-gradient(180deg, #FFFDE7 0%, #FFF9C4 100%); box-shadow: 0 0 60px rgba(255, 179, 0, 0.6), inset 0 0 60px rgba(255, 179, 0, 0.05); }
+        .modal-quiz::before { content: "🎯"; }
+        .modal-quiz .modal-title { color: #E65100; border-bottom: 5px dotted #FFB300; }
+        .modal-quiz .close-btn { border-color: #FFB300; color: #E65100; box-shadow: 0 5px 0 #BF360C; }
+        .modal-quiz .close-btn:hover { background: #FFB300; color: #fff; }
+
+        .modal-hojas { border-color: #4FC3F7; background: linear-gradient(180deg, #E1F5FE 0%, #B3E5FC 100%); box-shadow: 0 0 60px rgba(79, 195, 247, 0.6), inset 0 0 60px rgba(79, 195, 247, 0.05); }
+        .modal-hojas::before { content: "📄"; }
+        .modal-hojas .modal-title { color: #01579B; border-bottom: 5px dotted #4FC3F7; }
+        .modal-hojas .close-btn { border-color: #4FC3F7; color: #01579B; box-shadow: 0 5px 0 #0277BD; }
+        .modal-hojas .close-btn:hover { background: #4FC3F7; color: #fff; }
+
+        .close-btn { position: absolute; top: 22px; right: 22px; font-size: 36px; font-family: 'Fredoka One', cursive; cursor: pointer; transition: all 0.3s; background: #fff; width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 4px solid; line-height: 1; z-index: 10; }
+        .close-btn:hover { transform: rotate(180deg) scale(1.15); }
+
+        .modal-title { font-family: 'Fredoka One', cursive; font-size: clamp(1.9rem, 4vw, 2.6rem); margin-top: 15px; text-align: center; margin-bottom: 35px; padding-bottom: 22px; letter-spacing: 1px; }
+
+        .info-card { background: rgba(255, 255, 255, 0.95); border: 4px solid #66BB6A; border-left: 12px solid #66BB6A; border-radius: 25px; padding: 25px 30px; margin-bottom: 25px; display: flex; align-items: flex-start; gap: 20px; box-shadow: 0 6px 0 rgba(102, 187, 106, 0.4); transition: all 0.3s; }
+        .info-card:hover { transform: translateX(8px); box-shadow: 0 8px 0 rgba(102, 187, 106, 0.6); }
+        .info-card .icon { font-size: 3rem; flex-shrink: 0; animation: iconFloat 3s infinite ease-in-out; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.15)); }
+        .info-card strong { font-family: 'Fredoka One', cursive; font-size: 1.25rem; color: #1B5E20; display: block; margin-bottom: 8px; }
+        .info-card p { font-weight: 700; font-size: 1.1rem; line-height: 1.7; color: #2E7D32; }
+        .info-card ul { padding-left: 25px; margin-top: 10px; }
+        .info-card li { font-weight: 700; font-size: 1.1rem; line-height: 1.8; color: #2E7D32; }
+
+        .etapas-container { display: flex; flex-direction: column; gap: 15px; margin: 20px 0; }
+        .etapa-item { display: flex; align-items: center; gap: 18px; background: rgba(255, 255, 255, 0.95); border: 3px solid #FF8A65; border-radius: 20px; padding: 18px 22px; box-shadow: 0 5px 0 rgba(255, 138, 101, 0.4); transition: all 0.3s; }
+        .etapa-item:hover { transform: translateX(8px); box-shadow: 0 7px 0 rgba(255, 138, 101, 0.6); }
+        .etapa-item .num { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #FF8A65, #BF360C); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Fredoka One', cursive; font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 4px 0 #8B1A00, inset 0 -2px 4px rgba(0,0,0,0.2); border: 3px solid #fff; }
+        .etapa-item .etapa-text { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: #BF360C; }
+
+        .highlight-text { background: linear-gradient(135deg, #FFF9C4, #FFE082); border: 4px dashed #FFB300; border-radius: 20px; padding: 22px 28px; margin: 20px 0; font-weight: 700; font-size: 1.1rem; line-height: 1.7; color: #6A3400; box-shadow: 0 5px 0 rgba(255, 179, 0, 0.4); }
+        .highlight-text strong { color: #E65100; }
+
+        .section-title { font-family: 'Fredoka One', cursive; font-size: 1.4rem; color: #1B5E20; text-align: center; margin: 30px 0 20px; padding-bottom: 10px; border-bottom: 4px dashed #66BB6A; }
+
+        .articulo-final { background: rgba(255, 255, 255, 0.95); border: 4px solid #FFB300; border-radius: 25px; padding: 30px 35px; margin: 20px 0; box-shadow: 0 6px 0 rgba(255, 179, 0, 0.4); }
+        .articulo-final h3 { font-family: 'Fredoka One', cursive; font-size: 1.6rem; color: #BF360C; text-align: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 3px dotted #FF8A65; }
+        .articulo-final h4 { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: #E65100; margin: 20px 0 10px; }
+        .articulo-final p { font-weight: 700; font-size: 1.05rem; line-height: 1.75; color: #2E7D32; text-align: justify; margin-bottom: 15px; }
+
+        .input-nombre { width: 100%; padding: 22px; margin-bottom: 30px; border: 4px solid #FFB300; border-radius: 25px; font-size: 1.3rem; font-family: 'Quicksand', sans-serif; font-weight: 800; outline: none; text-align: center; background: #fff; box-shadow: 0 6px 0 #E65100, 0 0 25px rgba(255, 179, 0, 0.3); transition: all 0.3s; color: #1B5E20; }
+        .input-nombre:focus { border-color: #66BB6A; box-shadow: 0 6px 0 #1B5E20, 0 0 35px rgba(102, 187, 106, 0.5); transform: scale(1.02); }
+        .input-nombre::placeholder { color: #A5D6A7; font-style: italic; }
+
+        .quiz-question { background: #fff; border-radius: 25px; padding: 24px 28px; margin-bottom: 20px; text-align: left; border: 4px solid rgba(255, 179, 0, 0.4); box-shadow: 0 5px 0 rgba(0, 0, 0, 0.1); transition: all 0.25s; position: relative; }
+        .quiz-question:hover { transform: translateY(-4px); box-shadow: 0 9px 0 rgba(0, 0, 0, 0.15), 0 0 30px rgba(255, 179, 0, 0.3); border-color: #FFB300; }
+        .quiz-question::before { content: "🌱"; position: absolute; top: -18px; left: 20px; font-size: 1.8rem; background: #FFFDE7; padding: 0 8px; border-radius: 50%; }
+        .quiz-question p { font-family: 'Fredoka One', cursive; color: #E65100; font-size: 1.25rem; margin-bottom: 16px; line-height: 1.4; }
+
+        .options label { display: flex; align-items: center; gap: 14px; background: #FFFDE7; padding: 15px 20px; border-radius: 18px; margin: 10px 0; cursor: pointer; font-weight: 700; font-size: 1.1rem; transition: all 0.25s; border: 3px solid transparent; color: #1B5E20; }
+        .options label:hover { background: linear-gradient(135deg, #FFE082, #FFB300); color: #fff; transform: translateX(10px) rotate(-1deg); border-color: #FFD54F; box-shadow: 0 5px 0 #E65100; }
+
+        .options input[type="radio"] { appearance: none; -webkit-appearance: none; width: 26px; height: 26px; border: 4px solid #FFB300; border-radius: 50%; cursor: pointer; position: relative; transition: all 0.2s; flex-shrink: 0; background: #fff; }
+        .options input[type="radio"]:checked { border-color: #66BB6A; background: #66BB6A; box-shadow: 0 0 15px #66BB6A; transform: scale(1.2); }
+        .options input[type="radio"]:checked::after { content: "✓"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 0.95rem; font-weight: bold; }
+        .options label:has(input[type="radio"]:checked) { background: linear-gradient(135deg, #A5D6A7, #66BB6A); border-color: #66BB6A; box-shadow: 0 5px 0 #1B5E20; transform: translateX(10px); color: #fff; }
+
+        .btn-enviar { font-family: 'Fredoka One', cursive; background: linear-gradient(135deg, #66BB6A, #2E7D32); color: white; border: 5px solid #fff; padding: 22px 45px; font-size: 1.35rem; border-radius: 30px; cursor: pointer; display: block; margin: 35px auto 0 auto; box-shadow: 0 9px 0 #1B5E20, 0 0 30px rgba(102, 187, 106, 0.6); text-shadow: 2px 2px 0 rgba(0,0,0,0.2); transition: all 0.2s; letter-spacing: 1px; }
+        .btn-enviar:hover { transform: translateY(-5px) rotate(-1deg); box-shadow: 0 14px 0 #1B5E20, 0 0 45px rgba(102, 187, 106, 0.9); }
+        .btn-enviar:active { transform: translateY(5px); box-shadow: 0 4px 0 #1B5E20; }
+
+        .modal-resultado { background: linear-gradient(180deg, #F1F8E9 0%, #DCEDC8 100%); border: 6px solid #66BB6A; box-shadow: 0 0 60px rgba(102, 187, 106, 0.6), inset 0 0 60px rgba(102, 187, 106, 0.1); text-align: center; width: 95%; max-width: 95%; padding: 70px 55px 55px; }
+        .modal-resultado::before { content: "🎉"; position: absolute; top: -32px; left: 50%; transform: translateX(-50%); font-size: 3.5rem; animation: leafJump 1.5s infinite ease-in-out; filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.8)); }
+        .modal-resultado.ganador { border-color: #66BB6A; box-shadow: 0 0 70px rgba(102, 187, 106, 0.9), inset 0 0 60px rgba(102, 187, 106, 0.15); }
+        .modal-resultado.ganador::before { content: "🏆"; }
+        .modal-resultado.perdedor { border-color: #FFB300; box-shadow: 0 0 70px rgba(255, 179, 0, 0.8), inset 0 0 60px rgba(255, 179, 0, 0.15); }
+        .modal-resultado.perdedor::before { content: "💪"; }
+
+        .resultado-emoji { font-size: 7rem; display: block; margin-bottom: 18px; animation: leafJump 1.5s infinite ease-in-out; filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.8)); }
+        .resultado-titulo-modal { font-family: 'Fredoka One', cursive; font-size: clamp(2rem, 4.5vw, 2.8rem); color: #1B5E20; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 2px; line-height: 1.2; text-shadow: 3px 3px 0 rgba(255, 255, 255, 0.9), 0 0 30px rgba(102, 187, 106, 0.6); }
+        .resultado-subtitulo-modal { font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1.3rem; color: #2E7D32; margin-bottom: 35px; font-style: italic; }
+
+        .resultado-punteo-caja { display: inline-block; background: linear-gradient(135deg, #A5D6A7, #66BB6A); border: 5px solid #fff; border-radius: 30px; padding: 30px 70px; margin: 18px 0 30px; box-shadow: 0 8px 0 #1B5E20, 0 0 40px rgba(102, 187, 106, 0.7); animation: punteoBounce 2s infinite ease-in-out; }
+        @keyframes punteoBounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .resultado-punteo-caja .numero { font-family: 'Fredoka One', cursive; font-size: 5rem; color: #fff; line-height: 1; text-shadow: 3px 3px 0 #1B5E20; display: block; }
+        .resultado-punteo-caja .texto { font-family: 'Fredoka One', cursive; font-size: 1.15rem; color: #fff; letter-spacing: 2px; text-transform: uppercase; text-shadow: 1px 1px 0 rgba(0,0,0,0.25); margin-top: 5px; display: block; }
+
+        .resultado-stats-modal { display: flex; justify-content: center; gap: 25px; margin-bottom: 35px; flex-wrap: wrap; }
+        .stat-caja-modal { background: #fff; border: 4px solid #66BB6A; border-radius: 25px; padding: 22px 38px; min-width: 160px; box-shadow: 0 5px 0 #1B5E20, 0 0 25px rgba(102, 187, 106, 0.5); }
+        .stat-caja-modal.errores { border-color: #FFB300; box-shadow: 0 5px 0 #E65100, 0 0 25px rgba(255, 179, 0, 0.5); }
+        .stat-caja-modal .stat-num { font-family: 'Fredoka One', cursive; font-size: 2.6rem; color: #1B5E20; line-height: 1; }
+        .stat-caja-modal.errores .stat-num { color: #E65100; }
+        .stat-caja-modal .stat-label { font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 0.95rem; color: #2E7D32; text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; }
+
+        .btn-cerrar-resultado { font-family: 'Fredoka One', cursive; background: linear-gradient(135deg, #66BB6A, #2E7D32); color: white; border: 5px solid #fff; padding: 20px 45px; font-size: 1.3rem; border-radius: 30px; cursor: pointer; box-shadow: 0 8px 0 #1B5E20, 0 0 30px rgba(102, 187, 106, 0.6); transition: all 0.2s; letter-spacing: 1px; text-transform: uppercase; margin-top: 10px; }
+        .btn-cerrar-resultado:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 12px 0 #1B5E20, 0 0 45px rgba(102, 187, 106, 0.9); }
+        .btn-cerrar-resultado:active { transform: translateY(4px); box-shadow: 0 4px 0 #1B5E20; }
+
+        .modal-box::-webkit-scrollbar { width: 14px; }
+        .modal-box::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); border-radius: 10px; }
+        .modal-box::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #66BB6A, #2E7D32); border-radius: 10px; border: 3px solid #fff; }
+
+        /* ============================================================ */
+        /* HOJAS DE EJERCICIOS (dentro del modal)                        */
+        /* ============================================================ */
+        .hojas-lista { display: flex; flex-direction: column; gap: 24px; }
+
+        .hoja-wrapper {
+            background: linear-gradient(135deg, #E1F5FE, #B3E5FC);
+            border: 3px solid #4FC3F7;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 10px 25px rgba(79, 195, 247, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hoja-wrapper h3 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 20px;
+            color: #01579B;
+            margin-bottom: 12px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .hoja-acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+
+        .btn-pdf, .btn-print {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            color: #fff;
+            transition: .2s ease;
+            font-family: 'Baloo 2', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-pdf { background: linear-gradient(135deg, #4FC3F7, #0277BD); box-shadow: 0 4px 0 #01579B; }
+        .btn-print { background: linear-gradient(135deg, #FFD54F, #F57C00); box-shadow: 0 4px 0 #E65100; }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); box-shadow: 0 7px 0 #01579B; }
+        .btn-print:hover { box-shadow: 0 7px 0 #E65100; }
+
+        .hoja-scroll { overflow-x: auto; background: #FFF8E1; border-radius: 12px; padding: 14px; }
+
+        /* ESTILO DE LAS HOJAS (tamaño carta) */
+        .hoja-carta {
+            width: 21.59cm;
+            min-height: 27.94cm;
+            background: #FFFFFF;
+            color: #1e293b;
+            padding: 1.2cm 1.5cm;
+            margin: 0 auto;
+            font-family: 'Quicksand', Arial, sans-serif;
+            box-sizing: border-box;
+            border: 3px solid #E0E0E0;
+            border-radius: 8px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+
+        .hoja-carta .hoja-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #2E7D32;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+
+        .hoja-carta .hoja-header .titulo-h {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: #1B5E20;
+            letter-spacing: 1px;
+        }
+
+        .hoja-carta .hoja-header .info-h {
+            font-size: 0.85rem;
+            color: #777777;
+            text-align: right;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+        .hoja-carta .hoja-header .info-h strong { color: #1B5E20; }
+
+        .hoja-carta .hoja-nombre-linea {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #1B5E20;
+            flex-wrap: wrap;
+        }
+        .hoja-carta .hoja-nombre-linea .linea-h {
+            flex: 1;
+            border-bottom: 2px solid #AAAAAA;
+            height: 1.4em;
+            min-width: 100px;
+        }
+
+        .hoja-carta .hoja-instruccion {
+            background: #E8F5E9;
+            border-left: 6px solid #2E7D32;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #1B5E20;
+            line-height: 1.55;
+        }
+
+        .hoja-carta .hoja-ejercicio {
+            margin-bottom: 16px;
+            padding: 14px 16px;
+            border: 2px solid #A5D6A7;
+            border-radius: 10px;
+            background: #FAFAFA;
+        }
+
+        .hoja-carta .hoja-ejercicio .num {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.05rem;
+            color: #2E7D32;
+            margin-bottom: 8px;
+        }
+
+        .hoja-carta .hoja-ejercicio .opciones {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-left: 12px;
+            margin-top: 8px;
+        }
+
+        .hoja-carta .hoja-ejercicio .opciones .opcion {
+            font-size: 0.98rem;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 0;
+            font-weight: 600;
+        }
+
+        .hoja-carta .hoja-ejercicio .opciones .opcion .circulo {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #2E7D32;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
+        .hoja-carta .linea-escribir {
+            border-bottom: 2px dashed #AAAAAA;
+            height: 1.6em;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .hoja-carta .linea-escribir-doble {
+            border-bottom: 2px dashed #AAAAAA;
+            height: 1.6em;
+            margin-top: 6px;
+            width: 100%;
+        }
+
+        .hoja-carta .hoja-pie {
+            margin-top: auto;
+            border-top: 3px solid #A5D6A7;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: #888888;
+            font-weight: 700;
+        }
+        .hoja-carta .hoja-pie .pagina-num {
+            font-family: 'Fredoka One', cursive;
+            color: #1B5E20;
+        }
+
+        /* Cajas especiales */
+        .caja-palabras {
+            background: #FFF8E1;
+            border: 2px dashed #F57C00;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 800;
+            color: #E65100;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .caja-opciones-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .caja-opciones-grid .caja-opt {
+            background: #FFFFFF;
+            border: 2px solid #A5D6A7;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #2E7D32;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .caja-opciones-grid .caja-opt .circulo {
+            width: 16px; height: 16px;
+            border: 2px solid #2E7D32;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Colores por hoja */
+        .hoja-carta.hoja-1 .hoja-header { border-bottom-color: #2E7D32; }
+        .hoja-carta.hoja-1 .hoja-header .titulo-h { color: #1B5E20; }
+        .hoja-carta.hoja-1 .hoja-instruccion { background: #E8F5E9; border-left-color: #2E7D32; color: #1B5E20; }
+        .hoja-carta.hoja-1 .hoja-ejercicio { border-color: #A5D6A7; }
+        .hoja-carta.hoja-1 .hoja-ejercicio .num { color: #2E7D32; }
+        .hoja-carta.hoja-1 .hoja-ejercicio .opciones .opcion .circulo { border-color: #2E7D32; }
+
+        .hoja-carta.hoja-2 .hoja-header { border-bottom-color: #E65100; }
+        .hoja-carta.hoja-2 .hoja-header .titulo-h { color: #E65100; }
+        .hoja-carta.hoja-2 .hoja-instruccion { background: #FFF3E0; border-left-color: #E65100; color: #BF360C; }
+        .hoja-carta.hoja-2 .hoja-ejercicio { border-color: #FFCC80; }
+        .hoja-carta.hoja-2 .hoja-ejercicio .num { color: #E65100; }
+        .hoja-carta.hoja-2 .hoja-ejercicio .opciones .opcion .circulo { border-color: #E65100; }
+
+        .hoja-carta.hoja-3 .hoja-header { border-bottom-color: #1565C0; }
+        .hoja-carta.hoja-3 .hoja-header .titulo-h { color: #1565C0; }
+        .hoja-carta.hoja-3 .hoja-instruccion { background: #E3F2FD; border-left-color: #1565C0; color: #0D47A1; }
+        .hoja-carta.hoja-3 .hoja-ejercicio { border-color: #90CAF9; }
+        .hoja-carta.hoja-3 .hoja-ejercicio .num { color: #1565C0; }
+        .hoja-carta.hoja-3 .hoja-ejercicio .opciones .opcion .circulo { border-color: #1565C0; }
+
+        .hoja-carta.hoja-4 .hoja-header { border-bottom-color: #C62828; }
+        .hoja-carta.hoja-4 .hoja-header .titulo-h { color: #C62828; }
+        .hoja-carta.hoja-4 .hoja-instruccion { background: #FFEBEE; border-left-color: #C62828; color: #B71C1C; }
+        .hoja-carta.hoja-4 .hoja-ejercicio { border-color: #EF9A9A; }
+        .hoja-carta.hoja-4 .hoja-ejercicio .num { color: #C62828; }
+        .hoja-carta.hoja-4 .hoja-ejercicio .opciones .opcion .circulo { border-color: #C62828; }
+
+        .hoja-carta.hoja-5 .hoja-header { border-bottom-color: #6A1B9A; }
+        .hoja-carta.hoja-5 .hoja-header .titulo-h { color: #6A1B9A; }
+        .hoja-carta.hoja-5 .hoja-instruccion { background: #F3E5F5; border-left-color: #6A1B9A; color: #4A148C; }
+        .hoja-carta.hoja-5 .hoja-ejercicio { border-color: #CE93D8; }
+        .hoja-carta.hoja-5 .hoja-ejercicio .num { color: #6A1B9A; }
+        .hoja-carta.hoja-5 .hoja-ejercicio .opciones .opcion .circulo { border-color: #6A1B9A; }
+
+        .hoja-carta.hoja-6 .hoja-header { border-bottom-color: #F57C00; }
+        .hoja-carta.hoja-6 .hoja-header .titulo-h { color: #F57C00; }
+        .hoja-carta.hoja-6 .hoja-instruccion { background: #FFF8E1; border-left-color: #F57C00; color: #E65100; }
+        .hoja-carta.hoja-6 .hoja-ejercicio { border-color: #FFD54F; }
+        .hoja-carta.hoja-6 .hoja-ejercicio .num { color: #F57C00; }
+        .hoja-carta.hoja-6 .hoja-ejercicio .opciones .opcion .circulo { border-color: #F57C00; }
+
+        .hoja-carta.hoja-7 .hoja-header { border-bottom-color: #00695C; }
+        .hoja-carta.hoja-7 .hoja-header .titulo-h { color: #00695C; }
+        .hoja-carta.hoja-7 .hoja-instruccion { background: #E0F2F1; border-left-color: #00695C; color: #004D40; }
+        .hoja-carta.hoja-7 .hoja-ejercicio { border-color: #80CBC4; }
+        .hoja-carta.hoja-7 .hoja-ejercicio .num { color: #00695C; }
+        .hoja-carta.hoja-7 .hoja-ejercicio .opciones .opcion .circulo { border-color: #00695C; }
+
+        .hoja-carta.hoja-8 .hoja-header { border-bottom-color: #AD1457; }
+        .hoja-carta.hoja-8 .hoja-header .titulo-h { color: #AD1457; }
+        .hoja-carta.hoja-8 .hoja-instruccion { background: #FCE4EC; border-left-color: #AD1457; color: #880E4F; }
+        .hoja-carta.hoja-8 .hoja-ejercicio { border-color: #F48FB1; }
+        .hoja-carta.hoja-8 .hoja-ejercicio .num { color: #AD1457; }
+        .hoja-carta.hoja-8 .hoja-ejercicio .opciones .opcion .circulo { border-color: #AD1457; }
+
+        .hoja-carta.hoja-9 .hoja-header { border-bottom-color: #283593; }
+        .hoja-carta.hoja-9 .hoja-header .titulo-h { color: #283593; }
+        .hoja-carta.hoja-9 .hoja-instruccion { background: #E8EAF6; border-left-color: #283593; color: #1A237E; }
+        .hoja-carta.hoja-9 .hoja-ejercicio { border-color: #9FA8DA; }
+        .hoja-carta.hoja-9 .hoja-ejercicio .num { color: #283593; }
+        .hoja-carta.hoja-9 .hoja-ejercicio .opciones .opcion .circulo { border-color: #283593; }
+
+        .hoja-carta.hoja-10 .hoja-header { border-bottom-color: #4E342E; }
+        .hoja-carta.hoja-10 .hoja-header .titulo-h { color: #4E342E; }
+        .hoja-carta.hoja-10 .hoja-instruccion { background: #EFEBE9; border-left-color: #4E342E; color: #3E2723; }
+        .hoja-carta.hoja-10 .hoja-ejercicio { border-color: #BCAAA4; }
+        .hoja-carta.hoja-10 .hoja-ejercicio .num { color: #4E342E; }
+        .hoja-carta.hoja-10 .hoja-ejercicio .opciones .opcion .circulo { border-color: #4E342E; }
+
+        @media (max-width: 1000px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        @media (max-width: 700px) {
+            body { padding: 80px 12px 40px; }
+            .header-garden { padding: 40px 20px 28px; border-radius: 35px; }
+            .header-title { font-size: 1.4rem; }
+            .header-subtitle { font-size: 1rem; letter-spacing: 1px; }
+            .header-icons { font-size: 1.5rem; gap: 12px; }
+            .cards-grid { grid-template-columns: 1fr; gap: 18px; }
+            .scroll-card { min-height: 280px; border-radius: 35px; }
+            .card-icon { font-size: 4rem; }
+            .modal-box { padding: 55px 20px 35px; border-radius: 30px; }
+            .modal-title { font-size: 1.4rem; }
+            .close-btn { width: 52px; height: 52px; font-size: 28px; }
+            .info-card { padding: 18px 20px; gap: 14px; }
+            .info-card .icon { font-size: 2.2rem; }
+            .info-card strong { font-size: 1.1rem; }
+            .info-card p, .info-card li { font-size: 0.98rem; }
+            .etapa-item { padding: 14px 16px; gap: 12px; }
+            .etapa-item .num { width: 42px; height: 42px; font-size: 1.25rem; }
+            .etapa-item .etapa-text { font-size: 1.05rem; }
+            .articulo-final { padding: 20px 20px; }
+            .articulo-final h3 { font-size: 1.3rem; }
+            .articulo-final h4 { font-size: 1.05rem; }
+            .articulo-final p { font-size: 0.95rem; }
+            .highlight-text { font-size: 1rem; padding: 18px 20px; }
+            .quiz-question p { font-size: 1.05rem; }
+            .options label { font-size: 0.98rem; padding: 13px 16px; }
+            .btn-enviar { font-size: 1.05rem; padding: 17px 30px; }
+            .resultado-emoji { font-size: 4.5rem; }
+            .resultado-titulo-modal { font-size: 1.6rem; }
+            .resultado-subtitulo-modal { font-size: 1.05rem; }
+            .resultado-punteo-caja { padding: 22px 50px; }
+            .resultado-punteo-caja .numero { font-size: 3.5rem; }
+            .stat-caja-modal { padding: 18px 25px; min-width: 130px; }
+            .stat-caja-modal .stat-num { font-size: 2rem; }
+            .hoja-carta { width: 100%; min-height: auto; padding: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 15px; left: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 14px 24px; text-decoration: none; border-radius: 12px; font-family: Arial, sans-serif; font-weight: bold; font-size: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 25px rgba(255,87,34,0.7); border: 3px solid white; display: flex; align-items: center; gap: 8px;">
+        ⬅ 🏠 VOLVER AL MENÚ
+    </a>
+
+    <div class="bamboo-bg" style="top: 5%; left: 3%;">🌿</div>
+    <div class="bamboo-bg" style="top: 20%; right: 5%; animation-delay: 2s;">🍃</div>
+    <div class="bamboo-bg" style="bottom: 15%; left: 8%; animation-delay: 4s;">🌱</div>
+    <div class="bamboo-bg" style="top: 60%; right: 6%; animation-delay: 1s;">🌾</div>
+    <div class="bamboo-bg" style="bottom: 25%; right: 15%; animation-delay: 3s;">🍂</div>
+    <div class="bamboo-bg" style="top: 40%; left: 5%; animation-delay: 5s;">🌿</div>
+
+    <div class="emoji-flotante" style="top: 8%; left: 12%; animation-delay: 0s;">📝</div>
+    <div class="emoji-flotante" style="top: 35%; right: 4%; animation-delay: 1.5s;">🌿</div>
+    <div class="emoji-flotante" style="bottom: 20%; left: 5%; animation-delay: 3s;">🖋️</div>
+    <div class="emoji-flotante" style="top: 65%; right: 8%; animation-delay: 2s;">📖</div>
+    <div class="emoji-flotante" style="top: 20%; left: 3%; animation-delay: 4s;">🌱</div>
+    <div class="emoji-flotante" style="bottom: 10%; right: 3%; animation-delay: 5s;">✨</div>
+
+    <div class="container">
+        <div class="header-garden">
+            <h1 class="header-title">🌿 Fases de la Redacción 📝</h1>
+            <p class="header-subtitle">📖 Repaso de contenidos y aplicación práctica ✨</p>
+            <div class="header-icons">
+                <span>📝</span>
+                <span>🌿</span>
+                <span>🖋️</span>
+                <span>📖</span>
+                <span>🌱</span>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="scroll-card card-1" onclick="abrirModal('modalNotas')">
+                <div class="card-icon">📝</div>
+                <div class="card-title">Notas de<br>la Lección</div>
+                <div class="card-badge">📖 Resumen ✨</div>
+            </div>
+
+            <div class="scroll-card card-2" onclick="abrirModal('modalEjemplo')">
+                <div class="card-icon">🌿</div>
+                <div class="card-title">Ejemplo<br>Práctico</div>
+                <div class="card-badge">🎨 Aplicación ✨</div>
+            </div>
+
+            <div class="scroll-card card-3" onclick="abrirModal('modalQuiz')">
+                <div class="card-icon">🎯</div>
+                <div class="card-title">Test<br>Corto</div>
+                <div class="card-badge">📝 10 preguntas ✨</div>
+            </div>
+
+            <div class="scroll-card card-4" onclick="abrirModalPDFs()">
+                <div class="card-icon">📄</div>
+                <div class="card-title">Hojas de<br>Ejercicios</div>
+                <div class="card-badge">🖨️ 10 hojas PDF ✨</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL 1: NOTAS ===== -->
+    <div id="modalNotas" class="modal-overlay">
+        <div class="modal-box modal-notas">
+            <button class="close-btn" onclick="cerrarModal('modalNotas')">&times;</button>
+            <h2 class="modal-title">📝 Resumen de la Lección 📖</h2>
+
+            <div class="info-card">
+                <div class="icon">📝</div>
+                <div>
+                    <strong>En la lección anterior aprendimos:</strong>
+                    <p>Sobre la redacción y sus fases o etapas para redactar contenido según el caso o tipo.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="icon">🇬🇹</div>
+                <div>
+                    <strong>Idioma oficial:</strong>
+                    <p>Hasta ahora también seguimos reforzando nuestro lenguaje oficial → el español.</p>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-color: #FFB300; border-left-color: #FFB300; box-shadow: 0 6px 0 rgba(255, 179, 0, 0.4);">
+                <div class="icon">🌿</div>
+                <div>
+                    <strong style="color: #E65100;">Ejemplo práctico:</strong>
+                    <p>A continuación, veremos un ejemplo práctico sobre la aplicación de las fases de la redacción y sus elementos para expresar ideas, pensamientos o información de manera escrita, siguiendo un orden lógico y coherente.</p>
+                    <p style="margin-top: 10px; color: #BF360C;"><strong>Ru'na nkalam take' fases de la redacción, ja'ar take' ru elementos reh na'an expresar ideas, pensamientos o información pam tz'ij luuj, pam q'oral ja'ar pam español.</strong></p>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-color: #E91E63; border-left-color: #E91E63; box-shadow: 0 6px 0 rgba(233, 30, 99, 0.4);">
+                <div class="icon">🔔</div>
+                <div>
+                    <strong style="color: #AD1457;">Contexto Cultural:</strong>
+                    <p>Nuestro enfoque será siempre bajo el contexto de los pueblos indígenas, sus costumbres y su adaptación a las costumbres contemporáneas.</p>
+                </div>
+            </div>
+
+            <h3 class="section-title">📚 REPASO: ¿Qué es la Redacción? ✍️</h3>
+
+            <div class="highlight-text">
+                Sabemos que la <strong>redacción</strong> es el proceso de expresar ideas, pensamientos o información de manera escrita, siguiendo un orden lógico y coherente; y para lograr un texto claro y efectivo, se pueden identificar varias etapas o elementos clave en el proceso de redacción que son:
+            </div>
+
+            <div class="etapas-container">
+                <div class="etapa-item"><div class="num">a</div><div class="etapa-text">Planeación</div></div>
+                <div class="etapa-item"><div class="num">b</div><div class="etapa-text">Organización</div></div>
+                <div class="etapa-item"><div class="num">c</div><div class="etapa-text">Redacción del borrador</div></div>
+                <div class="etapa-item"><div class="num">d</div><div class="etapa-text">Revisión y corrección</div></div>
+                <div class="etapa-item"><div class="num">e</div><div class="etapa-text">Corrección</div></div>
+                <div class="etapa-item"><div class="num">f</div><div class="etapa-text">Publicación</div></div>
+            </div>
+
+            <div class="info-card" style="border-color: #9C27B0; border-left-color: #9C27B0; box-shadow: 0 6px 0 rgba(156, 39, 176, 0.4);">
+                <div class="icon">💻</div>
+                <div>
+                    <strong style="color: #6A1B9A;">Interactivo:</strong>
+                    <p>Elaborar la lectura con Branching Scenario.</p>
+                </div>
+            </div>
+
+            <div class="highlight-text" style="background: linear-gradient(135deg, #E1F5FE, #B3E5FC); border-color: #0288D1; color: #01579B; box-shadow: 0 5px 0 rgba(2, 136, 209, 0.4);">
+                <strong style="color: #01579B;">💡 Es muy importante que puedas entender los elementos para interpretar, y así serás un experto en redacción.</strong>
+            </div>
+
+            <h3 class="section-title">🇬🇹 Contexto del idioma Poqomam 🗣️</h3>
+
+            <div class="info-card" style="border-color: #FF8A65; border-left-color: #FF8A65; box-shadow: 0 6px 0 rgba(255, 138, 101, 0.4);">
+                <div class="icon">📖</div>
+                <div>
+                    <strong style="color: #BF360C;">En el idioma maya poqomam:</strong>
+                    <p>No se hace diferencia entre lo formal e informal, para ello se integran palabras modernas y deben ser en español para que la conversación sea profesional y expositiva.</p>
+                    <p style="margin-top: 10px; color: #BF360C;"><strong>Pam q'oral poqomam tah diferencia entre informal y formal. Take' winaq nki jot palabras pam español reh naj kiro kóta.</strong></p>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-color: #FFB300; border-left-color: #FFB300;">
+                <div class="icon">🎯</div>
+                <div>
+                    <strong style="color: #E65100;">Importante:</strong>
+                    <p>En poqomam no existen palabras formales y estructuradas, estas se escriben y pronuncian en español.</p>
+                    <p style="margin-top: 10px; color: #BF360C;"><strong>Pam q'oral tah q'orek formales, take' nki q'or pam español.</strong></p>
+                </div>
+            </div>
+
+            <div class="highlight-text">
+                Para convertirse en una <strong>persona experta en la redacción</strong>, es necesario que apliques los elementos antes descritos y mucha práctica. 🌟
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL 2: EJEMPLO PRÁCTICO ===== -->
+    <div id="modalEjemplo" class="modal-overlay">
+        <div class="modal-box modal-ejemplo">
+            <button class="close-btn" onclick="cerrarModal('modalEjemplo')">&times;</button>
+            <h2 class="modal-title">🌿 Ejemplo Práctico: Respeto Cultural 🌍</h2>
+
+            <div class="info-card" style="border-color: #FF8A65; border-left-color: #FF8A65; background: linear-gradient(135deg, #FBE9E7, #FFCCBC); box-shadow: 0 6px 0 rgba(255, 138, 101, 0.4);">
+                <div class="icon">🌍</div>
+                <div><strong style="color: #BF360C;">Iniciemos... A. Planeación (Preescritura)</strong></div>
+            </div>
+
+            <div class="info-card" style="border-color: #E91E63; border-left-color: #E91E63;">
+                <div class="icon">🎯</div>
+                <div><strong style="color: #AD1457;">Objetivo:</strong><p>El propósito del artículo es informar y reflexionar sobre la importancia del respeto cultural en una sociedad globalizada.</p></div>
+            </div>
+
+            <div class="info-card" style="border-color: #9C27B0; border-left-color: #9C27B0;">
+                <div class="icon">👥</div>
+                <div><strong style="color: #6A1B9A;">Público:</strong><p>El artículo está dirigido a jóvenes y adultos interesados en temas de interculturalidad y convivencia.</p></div>
+            </div>
+
+            <div class="info-card" style="border-color: #0288D1; border-left-color: #0288D1;">
+                <div class="icon">📋</div>
+                <div>
+                    <strong style="color: #01579B;">Esquema:</strong>
+                    <ul>
+                        <li><strong>Introducción:</strong> Explicación breve sobre el concepto de respeto cultural.</li>
+                        <li><strong>Desarrollo:</strong> Importancia del respeto cultural. Ejemplos de cómo se manifiesta.</li>
+                        <li><strong>Conclusión:</strong> Reflexión sobre cómo aplicar el respeto cultural.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-color: #66BB6A; border-left-color: #66BB6A;">
+                <div class="icon">📝</div>
+                <div><strong style="color: #1B5E20;">B. Redacción del borrador</strong></div>
+            </div>
+
+            <div class="articulo-final">
+                <h3>🌍 TÍTULO DEL ARTÍCULO: Respeto Cultural 🌍</h3>
+
+                <h4>📖 Introducción</h4>
+                <p>El respeto cultural es un valor fundamental en un mundo donde las sociedades están cada vez más interconectadas. Vivimos en una era de globalización, donde interactuamos con personas de diferentes orígenes, costumbres y creencias.</p>
+
+                <h4>🌟 Desarrollo</h4>
+                <p>La importancia del respeto cultural radica en su capacidad para prevenir conflictos y promover la armonía. En un contexto escolar, por ejemplo, el respeto por las tradiciones contribuye a crear un ambiente inclusivo.</p>
+
+                <h4>✨ Conclusión</h4>
+                <p>El respeto cultural no solo es una norma social, sino un camino hacia la convivencia armoniosa. ¿Cómo puedes aplicar el respeto cultural en tu vida diaria?</p>
+            </div>
+
+            <div class="info-card" style="border-color: #FFB300; border-left-color: #FFB300; background: linear-gradient(135deg, #FFFDE7, #FFF9C4); box-shadow: 0 6px 0 rgba(255, 179, 0, 0.4);">
+                <div class="icon">✏️</div>
+                <div>
+                    <strong style="color: #E65100;">C. Revisión</strong>
+                    <ul>
+                        <li><strong>Contenido:</strong> Podría profundizar en ejemplos específicos.</li>
+                        <li><strong>Estructura:</strong> Mejorar transiciones entre párrafos.</li>
+                        <li><strong>Estilo:</strong> Añadir preguntas retóricas para dinamizar.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-color: #E91E63; border-left-color: #E91E63;">
+                <div class="icon">📐</div>
+                <div>
+                    <strong style="color: #AD1457;">D. Corrección ortográfica y tipográfica</strong>
+                    <ul>
+                        <li><strong>Revisión ortográfica:</strong> Sin errores, verificar puntuación.</li>
+                        <li><strong>Corrección de estilo:</strong> Asegurar acentos correctos.</li>
+                        <li><strong>Formato:</strong> Márgenes y títulos apropiados.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card" style="border-color: #66BB6A; border-left-color: #66BB6A; background: linear-gradient(135deg, #F1F8E9, #DCEDC8);">
+                <div class="icon">🏆</div>
+                <div><strong style="color: #1B5E20;">E. Resultado final:</strong><p>El texto final es un producto profesional aplicando todas las fases de la redacción.</p></div>
+            </div>
+
+            <div class="highlight-text" style="background: linear-gradient(135deg, #FFEBEE, #FFCDD2); border-color: #E53935; color: #B71C1C; box-shadow: 0 5px 0 rgba(229, 57, 53, 0.4);">
+                <strong style="color: #B71C1C;">✋ Hemos creado un ejemplo de redacción aplicando sus etapas para mostrar un producto final profesional.</strong>
+            </div>
+
+            <div class="highlight-text">
+                💬 Comparte y discute con tus compañeros sobre lo realizado para que puedas ser un experto en redacción. 🌟
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL 3: QUIZ ===== -->
+    <div id="modalQuiz" class="modal-overlay">
+        <div class="modal-box modal-quiz">
+            <button class="close-btn" onclick="cerrarModal('modalQuiz')">&times;</button>
+            <h2 class="modal-title">🎯 Test Corto - 10 Preguntas ✏️</h2>
+            <p style="text-align:center; font-size:1.25rem; font-weight:700; color:#E65100; margin-bottom:30px;">✏️ Escribe tu nombre y responde las 10 preguntas 🌟</p>
+
+            <input type="text" id="nombreEstudiante" class="input-nombre" placeholder="✏️ Escribe tu Nombre Aquí..." required>
+
+            <form id="quizForm">
+                <div class="quiz-question">
+                    <p>1️⃣ 🇬🇹 ¿Cuál es el idioma oficial que seguimos reforzando según la lección?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p1" value="incorrecta"> ✅ Inglés</label>
+                        <label><input type="radio" name="p1" value="correcta"> ✅ Español</label>
+                        <label><input type="radio" name="p1" value="incorrecta"> ✅ Francés</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>2️⃣ 📚 ¿Qué es la redacción según la lección?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p2" value="correcta"> ✅ Proceso de expresar ideas de manera escrita con orden lógico y coherente</label>
+                        <label><input type="radio" name="p2" value="incorrecta"> ✅ Proceso de dibujar paisajes</label>
+                        <label><input type="radio" name="p2" value="incorrecta"> ✅ Proceso de memorizar palabras</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>3️⃣ 🌟 ¿Cuáles son las etapas o elementos clave de la redacción?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p3" value="correcta"> ✅ Planeación, Organización, Redacción, Revisión, Corrección y Publicación</label>
+                        <label><input type="radio" name="p3" value="incorrecta"> ✅ Introducción, Nudo y Desenlace</label>
+                        <label><input type="radio" name="p3" value="incorrecta"> ✅ Lectura, Copia y Revisión</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>4️⃣ 🔔 ¿Bajo qué contexto cultural se enfoca el aprendizaje?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p4" value="correcta"> ✅ Pueblos indígenas y costumbres contemporáneas</label>
+                        <label><input type="radio" name="p4" value="incorrecta"> ✅ Historia universal e industrial</label>
+                        <label><input type="radio" name="p4" value="incorrecta"> ✅ Culturas europeas antiguas</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>5️⃣ 🗣️ ¿En el idioma poqomam, se hace diferencia entre lo formal e informal?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p5" value="incorrecta"> ✅ Sí, hay muchas palabras formales</label>
+                        <label><input type="radio" name="p5" value="correcta"> ✅ No, no se hace diferencia y se integran palabras del español</label>
+                        <label><input type="radio" name="p5" value="incorrecta"> ✅ Solo los adultos usan lo formal</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>6️⃣ 📖 ¿Cómo se escriben las palabras formales en poqomam?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p6" value="correcta"> ✅ Se escriben y pronuncian en español</label>
+                        <label><input type="radio" name="p6" value="incorrecta"> ✅ Se escriben en inglés</label>
+                        <label><input type="radio" name="p6" value="incorrecta"> ✅ No se pueden escribir</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>7️⃣ 🌍 ¿Cuál fue el título del artículo de ejemplo práctico?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p7" value="correcta"> ✅ Respeto Cultural</label>
+                        <label><input type="radio" name="p7" value="incorrecta"> ✅ La Redacción</label>
+                        <label><input type="radio" name="p7" value="incorrecta"> ✅ El Poqomam</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>8️⃣ 🎯 ¿Cuál es el objetivo del artículo de ejemplo?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p8" value="correcta"> ✅ Informar y reflexionar sobre la importancia del respeto cultural</label>
+                        <label><input type="radio" name="p8" value="incorrecta"> ✅ Vender productos</label>
+                        <label><input type="radio" name="p8" value="incorrecta"> ✅ Contar un cuento de hadas</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>9️⃣ 👥 ¿A qué público está dirigido el artículo de ejemplo?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p9" value="correcta"> ✅ Jóvenes y adultos interesados en interculturalidad</label>
+                        <label><input type="radio" name="p9" value="incorrecta"> ✅ Solo a niños pequeños</label>
+                        <label><input type="radio" name="p9" value="incorrecta"> ✅ Solo a científicos</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>🔟 🏆 ¿Para convertirte en un experto en redacción, qué es necesario?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p10" value="correcta"> ✅ Aplicar los elementos descritos y mucha práctica</label>
+                        <label><input type="radio" name="p10" value="incorrecta"> ✅ Solo leer libros</label>
+                        <label><input type="radio" name="p10" value="incorrecta"> ✅ Memorizar palabras</label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-enviar" onclick="evaluarQuiz()">🚀 ¡Terminar el Test! ⭐</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== MODAL 4: RESULTADO ===== -->
+    <div id="modalResultado" class="modal-overlay">
+        <div class="modal-box modal-resultado" id="modalResultadoBox">
+            <button class="close-btn" onclick="cerrarModal('modalResultado')">&times;</button>
+            <span class="resultado-emoji" id="resultadoEmoji">🎉</span>
+            <h2 class="resultado-titulo-modal" id="resultadoTitulo">¡Excelente!</h2>
+            <p class="resultado-subtitulo-modal" id="resultadoSubtitulo">¡Sigue así!</p>
+
+            <div class="resultado-punteo-caja">
+                <span class="numero" id="resultadoPunteo">0</span>
+                <span class="texto">de 10 puntos</span>
+            </div>
+
+            <div class="resultado-stats-modal">
+                <div class="stat-caja-modal">
+                    <div class="stat-num" id="statAciertos">0</div>
+                    <div class="stat-label">⭐ Aciertos</div>
+                </div>
+                <div class="stat-caja-modal errores">
+                    <div class="stat-num" id="statErrores">0</div>
+                    <div class="stat-label">💔 Errores</div>
+                </div>
+            </div>
+
+            <button class="btn-cerrar-resultado" onclick="cerrarTodo()">🌟 ¡Gracias por jugar! 🌟</button>
+        </div>
+    </div>
+
+    <!-- ===== MODAL 5: HOJAS DE EJERCICIOS ===== -->
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-box modal-hojas">
+            <button class="close-btn" onclick="cerrarModal('modalPDFs')">&times;</button>
+            <h2 class="modal-title">📄 Hojas de Ejercicios - 10 Hojas 🖨️</h2>
+
+            <div class="info-card" style="border-color: #4FC3F7; border-left-color: #4FC3F7; background: linear-gradient(135deg, #E1F5FE, #B3E5FC); box-shadow: 0 6px 0 rgba(79, 195, 247, 0.4);">
+                <div class="icon">🎯</div>
+                <div>
+                    <strong style="color: #01579B;">¡10 hojas con ejercicios nuevos!</strong>
+                    <p>Cada hoja tiene su propio botón para <strong>descargar en PDF</strong> o <strong>imprimir</strong>. Tamaño carta vertical, una hoja por página.</p>
+                </div>
+            </div>
+
+            <div class="hojas-lista" id="hojasLista"></div>
+
+            <button class="btn-cerrar-resultado" style="margin-top:20px;" onclick="cerrarModal('modalPDFs')">✖️ Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        const particulas = ['📝', '🌿', '🍃', '📖', '🖋️', '🌱', '✨', '💫'];
+        let ultimoTiempo = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            const ahora = Date.now();
+            if (ahora - ultimoTiempo < 180) return;
+            ultimoTiempo = ahora;
+            const p = document.createElement('div');
+            p.className = 'mouse-particle';
+            p.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+            p.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+            p.style.fontSize = (Math.random() * 10 + 18) + 'px';
+            p.textContent = particulas[Math.floor(Math.random() * particulas.length)];
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1400);
+        });
+
+        function abrirModal(id) {
+            document.getElementById(id).classList.add('active');
+            confetti({
+                particleCount: 80, spread: 100,
+                origin: { y: 0.3 },
+                colors: ['#66BB6A', '#FFB300', '#FF8A65', '#FFD54F', '#2E7D32'],
+                shapes: ['circle', 'star']
+            });
+        }
+
+        function cerrarModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('active');
+            });
+        });
+
+        // ===== HOJAS DE EJERCICIOS =====
+        function hojaHeader(numero, titulo, instruccion) {
+            return `
+            <div class="hoja-header">
+                <div class="titulo-h">✏️ Hoja ${numero}: ${titulo}</div>
+                <div class="info-h"><strong>Fases de la Redacción</strong><br>Página 28 · Ejercicios</div>
+            </div>
+            <div class="hoja-nombre-linea">
+                <span>👤 Nombre:</span><div class="linea-h"></div>
+                <span>📅 Fecha:</span><div class="linea-h" style="max-width:150px;"></div>
+            </div>
+            <div class="hoja-instruccion">📌 Instrucciones: ${instruccion}</div>`;
+        }
+
+        function hojaPie(n) {
+            return `<div class="hoja-pie"><span class="pagina-num">Hoja ${n} de 10</span> · Fases de la Redacción · Poqomam</div>`;
+        }
+
+        /* HOJA 1 - Comprensión Lectora */
+        function hoja1() {
+            let h = hojaHeader(1, "Comprensión Lectora", "Lee cada pregunta y marca con una X la respuesta correcta.");
+            const preguntas = [
+                { q: "¿Qué es la redacción?", ops: ["Un dibujo artístico", "Proceso de expresar ideas de forma escrita y coherente", "Una canción"] },
+                { q: "¿Cuál es el idioma oficial que se refuerza?", ops: ["El inglés", "El español", "El francés"] },
+                { q: "¿Cuáles son las fases de la redacción?", ops: ["Planeación, Organización, Redacción, Revisión, Corrección, Publicación", "Introducción, Nudo y Desenlace", "Inicio, Medio y Fin"] },
+                { q: "¿Bajo qué contexto cultural se enfoca el aprendizaje?", ops: ["Pueblos indígenas", "Culturas europeas", "Culturas asiáticas"] },
+                { q: "¿Qué título tenía el artículo del ejemplo?", ops: ["La Redacción", "Respeto Cultural", "El Poqomam"] }
+            ];
+            preguntas.forEach((p, i) => {
+                h += `<div class="hoja-ejercicio"><div class="num">${i+1}. ${p.q}</div><div class="opciones">`;
+                p.ops.forEach(o => { h += `<div class="opcion"><span class="circulo"></span> ${o}</div>`; });
+                h += `</div></div>`;
+            });
+            return h + hojaPie(1);
+        }
+
+        /* HOJA 2 - Las Fases de la Redacción */
+        function hoja2() {
+            let h = hojaHeader(2, "Las Fases de la Redacción", "Completa cada casilla escribiendo la fase correspondiente según su descripción.");
+            h += `<div class="caja-palabras">📦 <strong>Fases para elegir:</strong> Planeación · Organización · Redacción del borrador · Revisión · Corrección · Publicación</div>`;
+            const items = [
+                { desc: "Se define el objetivo, público y esquema del texto:", num: "a" },
+                { desc: "Se ordenan las ideas y se estructura el contenido:", num: "b" },
+                { desc: "Se escribe el primer texto completo:", num: "c" },
+                { desc: "Se revisa el contenido, la estructura y el estilo:", num: "d" },
+                { desc: "Se corrigen errores ortográficos y tipográficos:", num: "e" },
+                { desc: "Se comparte el texto final con el público:", num: "f" }
+            ];
+            items.forEach((it, i) => {
+                h += `<div class="hoja-ejercicio"><div class="num">${i+1}. ${it.desc}</div><div class="linea-escribir"></div></div>`;
+            });
+            return h + hojaPie(2);
+        }
+
+        /* HOJA 3 - Ordena las Fases */
+        function hoja3() {
+            let h = hojaHeader(3, "Ordena las Fases", "Escribe el número del 1 al 6 según el orden correcto de las fases de la redacción.");
+            const fases = [
+                "Revisión y corrección",
+                "Planeación",
+                "Publicación",
+                "Redacción del borrador",
+                "Corrección",
+                "Organización"
+            ];
+            fases.forEach((f, i) => {
+                h += `<div class="hoja-ejercicio"><div class="num">____ ${f}</div></div>`;
+            });
+            return h + hojaPie(3);
+        }
+
+        /* HOJA 4 - Verdadero o Falso */
+        function hoja4() {
+            let h = hojaHeader(4, "Verdadero o Falso", "Escribe 'V' si es verdadero o 'F' si es falso en el círculo.");
+            const items = [
+                "La redacción es el proceso de expresar ideas de forma escrita.",
+                "El idioma poqomam hace diferencia entre lo formal e informal.",
+                "El español es el idioma oficial que se refuerza.",
+                "El respeto cultural fue el tema del artículo de ejemplo.",
+                "La redacción no tiene fases ni etapas.",
+                "La corrección ortográfica es una fase de la redacción."
+            ];
+            items.forEach((t, i) => {
+                h += `<div class="hoja-ejercicio"><div class="num">${i+1}. ${t}</div><div class="opciones"><div class="opcion"><span class="circulo"></span> V</div><div class="opcion"><span class="circulo"></span> F</div></div></div>`;
+            });
+            return h + hojaPie(4);
+        }
+
+        /* HOJA 5 - El Artículo */
+        function hoja5() {
+            let h = hojaHeader(5, "El Artículo: Respeto Cultural", "Responde las preguntas sobre el artículo de ejemplo que leíste.");
+            const preguntas = [
+                "¿Cuál es el título del artículo?",
+                "¿Cuál es el objetivo del artículo?",
+                "¿A qué público está dirigido?",
+                "Menciona las 3 partes del esquema del artículo:",
+                "¿Qué valor fundamental se destaca en el artículo?"
+            ];
+            preguntas.forEach((p, i) => {
+                h += `<div class="hoja-ejercicio"><div class="num">${i+1}. ${p}</div><div class="linea-escribir"></div>${i === 3 ? '<div class="linea-escribir-doble"></div><div class="linea-escribir-doble"></div>' : ''}</div>`;
+            });
+            return h + hojaPie(5);
+        }
+
+        /* HOJA 6 - Relacionar Columnas */
+        function hoja6() {
+            let h = hojaHeader(6, "Relacionar Columnas", "Escribe la letra correcta de la columna B en el círculo de la columna A.");
+            const pares = [
+                { a: "Planeación", b: "a) Primer texto completo" },
+                { a: "Organización", b: "b) Definir objetivo y público" },
+                { a: "Redacción del borrador", b: "c) Compartir con el público" },
+                { a: "Revisión y corrección", b: "d) Ordenar ideas y estructurar" },
+                { a: "Publicación", b: "e) Verificar contenido y estructura" }
+            ];
+            pares.forEach((p, i) => {
+                h += `<div class="hoja-ejercicio"><div class="num">${i+1}. ${p.a}</div><div class="opciones"><div class="opcion"><span class="circulo"></span> ${p.b}</div></div></div>`;
+            });
+            return h + hojaPie(6);
+        }
+
+        /* HOJA 7 - Vocabulario Poqomam */
+        function hoja7() {
+            let h = hojaHeader(7, "Vocabulario: Redacción en Poqomam", "Relaciona cada palabra en Poqomam con su significado en español.");
+            const pares = [
+                { a: "Tz'ijb'a", b: "a) Escribir" },
+                { a: "Q'oral", b: "b) Idioma / Lenguaje" },
+                { a: "Juuj", b: "c) Libro" },
+                { a: "K'amam", b: "d) Aprender" },
+                { a: "K'ujanel", b: "e) Maestro / Maestra" },
+                { a: "Winaq", b: "f) Persona" }
+            ];
+            pares.forEach((p, i) => {
+                h += `<div class="hoja-ejercicio"><div class="num">${i+1}. ${p.a}</div><div class="opciones"><div class="opcion"><span class="circulo"></span> ${p.b}</div></div></div>`;
+            });
+            return h + hojaPie(7);
+        }
+
+        /* HOJA 8 - Completar Oraciones */
+        function hoja8() {
+            let h = hojaHeader(8, "Completar Oraciones", "Completa cada oración con la palabra correcta del recuadro.");
+            h += `<div class="caja-palabras">📦 <strong>Palabras:</strong> redacción · español · Planeación · Publicación · corrección · organización · respeto cultural</div>`;
+            const items = [
+                "La ______________ es el proceso de expresar ideas de forma escrita.",
+                "El ______________ es el idioma oficial que se refuerza.",
+                "______________ es la primera fase donde se define el objetivo.",
+                "La ______________ es la fase donde se comparte el texto final.",
+                "La ______________ verifica errores ortográficos y tipográficos.",
+                "La ______________ ordena las ideas y estructura el contenido.",
+                "El ______________ es un valor fundamental en el mundo globalizado."
+            ];
+            items.forEach((t, i) => {
+                h += `<div class="hoja-ejercicio"><div class="num">${i+1}. ${t}</div><div class="linea-escribir"></div></div>`;
+            });
+            return h + hojaPie(8);
+        }
+
+        /* HOJA 9 - Preguntas Abiertas */
+        function hoja9() {
+            let h = hojaHeader(9, "Preguntas Abiertas", "Responde de forma breve cada pregunta.");
+            const preguntas = [
+                "¿Por qué es importante la redacción en la vida diaria?",
+                "Menciona 3 fases de la redacción:",
+                "¿Qué diferencia hay entre el español y el poqomam según la lección?",
+                "¿Cómo puedes aplicar el respeto cultural en tu vida diaria?",
+                "Escribe una frase en Poqomam que hayas aprendido:"
+            ];
+            preguntas.forEach((p, i) => {
+                h += `<div class="hoja-ejercicio"><div class="num">${i+1}. ${p}</div><div class="linea-escribir"></div>${(i === 1 || i === 3) ? '<div class="linea-escribir-doble"></div>' : ''}</div>`;
+            });
+            return h + hojaPie(9);
+        }
+
+        /* HOJA 10 - Repaso Final */
+        function hoja10() {
+            let h = hojaHeader(10, "Repaso Final", "Resuelve este repaso final de la lección.");
+            const preguntas = [
+                "¿Qué es la redacción?",
+                "Menciona las 6 fases de la redacción:",
+                "¿Cuál es el título del artículo de ejemplo?",
+                "¿Cuál es el objetivo del artículo?",
+                "¿A qué público está dirigido el artículo?",
+                "¿En el poqomam cómo se escriben las palabras formales?",
+                "¿Qué idioma oficial se refuerza según la lección?",
+                "Escribe una frase corta en Poqomam sobre la redacción:"
+            ];
+            preguntas.forEach((p, i) => {
+                h += `<div class="hoja-ejercicio"><div class="num">${i+1}. ${p}</div><div class="linea-escribir"></div>${i === 1 ? '<div class="linea-escribir-doble"></div><div class="linea-escribir-doble"></div>' : ''}</div>`;
+            });
+            return h + hojaPie(10);
+        }
+
+        const generadores = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+        const titulos = {
+            1: "Comprensión Lectora",
+            2: "Las Fases de la Redacción",
+            3: "Ordena las Fases",
+            4: "Verdadero o Falso",
+            5: "El Artículo: Respeto Cultural",
+            6: "Relacionar Columnas",
+            7: "Vocabulario: Redacción",
+            8: "Completar Oraciones",
+            9: "Preguntas Abiertas",
+            10: "Repaso Final"
+        };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `
+                    <h3>📄 Hoja ${i} · ${titulos[i]} ✨</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll">
+                        <div class="hoja-carta hoja-${i}" id="hojaCarta${i}">${generadores[i]()}</div>
+                    </div>`;
+                cont.appendChild(wrapper);
+            }
+            abrirModal('modalPDFs');
+        }
+
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_FasesRedaccion_Poqomam.pdf";
+            const opciones = {
+                margin: 0,
+                filename: nombre,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' },
+                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opciones).from(el).save();
+        }
+
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const ventana = window.open('', '', 'width=900,height=1200');
+            ventana.document.write('<html><head><title>Hoja ' + n + '</title>');
+            ventana.document.write('<style>body{margin:0;} ' + Array.from(document.styleSheets).map(s => { try { return Array.from(s.cssRules).map(r => r.cssText).join(''); } catch(e){ return ''; } }).join('') + '</style>');
+            ventana.document.write('</head><body>' + el.outerHTML + '</body></html>');
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); ventana.close(); }, 400);
+        }
+
+        // ===== QUIZ =====
+        async function evaluarQuiz() {
+            const nombre = document.getElementById('nombreEstudiante').value.trim();
+            if (!nombre) { alert('🌿 ¡Hola! ✏️ Escribe tu nombre para saber de quién es el puntaje. 🌟'); return; }
+
+            let aciertos = 0, errores = 0;
+            for (let i = 1; i <= 10; i++) {
+                const opciones = document.getElementsByName('p' + i);
+                let respondida = false;
+                for (const opcion of opciones) {
+                    if (opcion.checked) {
+                        respondida = true;
+                        if (opcion.value === 'correcta') aciertos++;
+                        else errores++;
+                    }
+                }
+                if (!respondida) errores++;
+            }
+
+            cerrarModal('modalQuiz');
+            mostrarModalResultado(aciertos, errores);
+            enviarResultado(nombre, aciertos, errores);
+        }
+
+        function mostrarModalResultado(aciertos, errores) {
+            const modalResultado = document.getElementById('modalResultado');
+            const modalBox = document.getElementById('modalResultadoBox');
+            const emoji = document.getElementById('resultadoEmoji');
+            const titulo = document.getElementById('resultadoTitulo');
+            const subtitulo = document.getElementById('resultadoSubtitulo');
+
+            if (aciertos === 10) {
+                emoji.textContent = '🏆'; titulo.textContent = '¡PERFECTO!';
+                subtitulo.textContent = '¡Eres un experto en redacción! 🌿';
+                modalBox.className = 'modal-box modal-resultado ganador';
+                lanzarConfetiGrande();
+            } else if (aciertos >= 8) {
+                emoji.textContent = '🎉'; titulo.textContent = '¡Excelente Trabajo!';
+                subtitulo.textContent = '¡Casi perfecto, sigue brillando! ✨';
+                modalBox.className = 'modal-box modal-resultado ganador';
+                lanzarConfetiGrande();
+            } else if (aciertos >= 6) {
+                emoji.textContent = '😊'; titulo.textContent = '¡Muy Bien!';
+                subtitulo.textContent = '¡Vas por buen camino, sigue practicando! 🌟';
+                modalBox.className = 'modal-box modal-resultado';
+                confetti({ particleCount: 80, spread: 90, origin: { y: 0.5 }, colors: ['#66BB6A', '#FFB300', '#FF8A65', '#FFD54F'] });
+            } else if (aciertos >= 4) {
+                emoji.textContent = '💪'; titulo.textContent = '¡Buen Intento!';
+                subtitulo.textContent = '¡Con un poco más de práctica lo lograrás! 🌱';
+                modalBox.className = 'modal-box modal-resultado';
+            } else {
+                emoji.textContent = '🌱'; titulo.textContent = '¡Sigue Intentando!';
+                subtitulo.textContent = '¡Cada intento te hace mejor, tú puedes! 💚';
+                modalBox.className = 'modal-box modal-resultado perdedor';
+            }
+
+            document.getElementById('resultadoPunteo').textContent = aciertos;
+            document.getElementById('statAciertos').textContent = aciertos;
+            document.getElementById('statErrores').textContent = errores;
+            modalResultado.classList.add('active');
+        }
+
+        function lanzarConfetiGrande() {
+            confetti({ particleCount: 200, spread: 130, origin: { y: 0.5 }, colors: ['#66BB6A', '#FFB300', '#FF8A65', '#FFD54F', '#2E7D32'] });
+            setTimeout(() => {
+                confetti({ particleCount: 150, angle: 60, spread: 80, origin: { x: 0, y: 0.6 }, colors: ['#66BB6A', '#FFB300', '#FFF9C4'] });
+                confetti({ particleCount: 150, angle: 120, spread: 80, origin: { x: 1, y: 0.6 }, colors: ['#FF8A65', '#FFD54F', '#A5D6A7'] });
+            }, 300);
+        }
+
+        async function enviarResultado(nombre, aciertos, errores) {
+            try {
+                await fetch('/api/Redaccion', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre_estudiante: nombre, punteo_total: aciertos, errores: errores })
+                });
+            } catch (error) { console.log('ℹ️ Sin conexión'); }
+        }
+
+        function cerrarTodo() {
+            cerrarModal('modalResultado');
+            cerrarModal('modalQuiz');
+            document.getElementById('nombreEstudiante').value = '';
+            document.getElementById('quizForm').reset();
+        }
+    </script>
+</body>
+</html>

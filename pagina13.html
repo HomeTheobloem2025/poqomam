@@ -1,0 +1,1304 @@
+﻿﻿﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔬 Laboratorio Científico Poqomam 🧪 - Categorías Gramaticales 📚✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Mono:wght@700&family=Baloo+2:wght@700;800&family=Fredoka:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root { --lab-dark: #0a1929; --lab-mid: #0d2847; --lab-blue: #1e40af; --lab-cyan: #06b6d4; --lab-teal: #14b8a6; --lab-green: #10b981; --lab-yellow: #fbbf24; --lab-orange: #f97316; --lab-red: #ef4444; --lab-pink: #ec4899; --lab-purple: #a855f7; --lab-white: #f0f9ff; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { overflow-x: hidden; }
+        body { font-family: 'Baloo 2', 'Fredoka', sans-serif; background: linear-gradient(180deg, #0a1929 0%, #0d2847 50%, #1e3a5f 100%); background-image: linear-gradient(rgba(6, 182, 212, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(6, 182, 212, 0.08) 1px, transparent 1px), linear-gradient(180deg, #0a1929 0%, #0d2847 50%, #1e3a5f 100%); background-size: 40px 40px, 40px 40px, 100% 100%; min-height: 100vh; color: #fff; display: flex; flex-direction: column; align-items: center; padding: 30px 20px; position: relative; overflow-x: hidden; }
+        body::before { content: "⚛️ C E N T R O   D E   C I E N C I A S   P O Q O M A M ⚛️"; position: fixed; top: 0; left: 0; width: 100%; height: 35px; background: linear-gradient(180deg, var(--lab-cyan), var(--lab-blue)); color: #fff; font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 4px; display: flex; align-items: center; justify-content: center; white-space: nowrap; box-shadow: 0 3px 15px rgba(6, 182, 212, 0.7); z-index: 100; }
+        body::after { content: "H₂O · CO₂ · O₂ · NaCl · C₆H₁₂O₆ · NH₃ · CH₄ · SO₂ · HCl · KOH · H₂SO₄"; position: fixed; bottom: 0; left: 0; width: 100%; height: 25px; background: rgba(10, 25, 41, 0.95); color: var(--lab-cyan); font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 3px; display: flex; align-items: center; justify-content: center; white-space: nowrap; z-index: 100; }
+        .lab-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .atom { position: absolute; font-size: 4rem; animation: atomSpin 8s infinite linear; filter: drop-shadow(0 0 20px var(--lab-cyan)); opacity: 0.5; }
+        @keyframes atomSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .test-tube { position: absolute; font-size: 3rem; animation: tubeFloat 5s infinite ease-in-out; filter: drop-shadow(0 0 15px var(--lab-green)); opacity: 0.7; }
+        @keyframes tubeFloat { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-20px) rotate(8deg); } }
+        .flask { position: absolute; font-size: 3.5rem; animation: flaskBubble 4s infinite ease-in-out; filter: drop-shadow(0 0 15px var(--lab-pink)); opacity: 0.7; }
+        @keyframes flaskBubble { 0%, 100% { transform: scale(1) rotate(-5deg); } 50% { transform: scale(1.1) rotate(5deg); } }
+        .dna { position: absolute; font-size: 2.5rem; animation: dnaSpin 10s infinite linear; filter: drop-shadow(0 0 12px var(--lab-purple)); opacity: 0.6; }
+        @keyframes dnaSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .microbe { position: absolute; font-size: 1.8rem; animation: microbeDrift 8s infinite ease-in-out; filter: drop-shadow(0 0 10px var(--lab-yellow)); opacity: 0.6; }
+        @keyframes microbeDrift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(20px, -15px) scale(1.2); } }
+        .lab-particle { position: fixed; pointer-events: none; font-size: 1.5rem; z-index: 9999; animation: particleFly 1.3s forwards ease-out; }
+        @keyframes particleFly { 0% { opacity: 1; } 100% { opacity: 0; transform: scale(0.2) translateY(-80px) rotate(360deg); } }
+        .container { width: 100%; max-width: 1000px; z-index: 5; position: relative; display: flex; flex-direction: column; gap: 35px; align-items: center; padding-top: 20px; }
+        .lab-header { position: relative; background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%); border: 4px solid var(--lab-cyan); border-radius: 20px; padding: 30px 45px; width: 100%; box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.3), 0 0 40px rgba(6, 182, 212, 0.5); display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: center; backdrop-filter: blur(10px); }
+        .header-content h1 { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(1.4rem, 3.5vw, 2.2rem); letter-spacing: 3px; color: #fff; text-shadow: 0 0 10px var(--lab-cyan), 0 0 20px var(--lab-cyan), 0 0 40px var(--lab-blue); }
+        .header-content p { font-family: 'Space Mono', monospace; font-size: 0.9rem; color: var(--lab-yellow); letter-spacing: 5px; margin-top: 8px; text-transform: uppercase; }
+        .header-mascot { font-size: 5rem; cursor: pointer; filter: drop-shadow(0 0 20px var(--lab-cyan)); animation: mascotBounce 3s infinite ease-in-out; transition: transform 0.3s; }
+        .header-mascot:hover { transform: scale(1.25) rotate(-12deg); }
+        @keyframes mascotBounce { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-15px) rotate(5deg); } }
+        .tubes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; width: 100%; padding: 15px; }
+        .tube-card { position: relative; padding: 55px 25px 40px; text-align: center; cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: #fff; background: linear-gradient(180deg, rgba(6, 182, 212, 0.1), rgba(30, 64, 175, 0.2)); border: 4px solid var(--lab-cyan); border-radius: 60px 60px 15px 15px; box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.3), 0 15px 30px rgba(0, 0, 0, 0.5); }
+        .tube-card::after { content: "🔬"; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-size: 1.8rem; }
+        .tube-1 { border-color: var(--lab-yellow); }
+        .tube-2 { border-color: var(--lab-pink); }
+        .tube-3 { border-color: var(--lab-green); }
+        .tube-4 { border-color: var(--lab-purple); }
+        .tube-5 { border-color: var(--lab-orange); }
+        .tube-card:hover { transform: translateY(-15px) scale(1.05) rotate(-2deg); box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.6), 0 0 60px var(--lab-cyan); }
+        .tube-icon { font-size: 4rem; margin-bottom: 15px; display: inline-block; filter: drop-shadow(0 0 15px var(--lab-cyan)); }
+        .tube-card h3 { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: 1px; color: #fff; margin-bottom: 8px; }
+        .tube-card p { font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--lab-yellow); background: rgba(10, 25, 41, 0.7); padding: 4px 12px; border-radius: 15px; display: inline-block; border: 1px solid var(--lab-cyan); }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(5, 15, 30, 0.95); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-content { position: relative; background: linear-gradient(180deg, rgba(13, 40, 71, 0.95) 0%, rgba(10, 25, 41, 0.98) 100%); border: 4px solid var(--lab-cyan); border-radius: 20px; padding: 55px 40px 40px; width: 95%; max-width: 95%; max-height: 92vh; overflow-y: auto; color: #fff; box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.3), 0 0 60px rgba(6, 182, 212, 0.5); text-align: left; }
+        .close-btn { position: absolute; top: 15px; right: 15px; background: var(--lab-red); border: 3px solid #fff; color: #fff; font-size: 1.4rem; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px var(--lab-red); z-index: 5; font-weight: 800; }
+        .modal-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(1.2rem, 3vw, 1.8rem); color: #fff; text-align: center; margin-bottom: 30px; letter-spacing: 2px; padding: 15px 30px; background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(168, 85, 247, 0.2)); border: 3px solid var(--lab-cyan); border-radius: 12px; display: inline-block; position: relative; left: 50%; transform: translateX(-50%); box-shadow: 0 0 30px rgba(6, 182, 212, 0.5); }
+        .info-panel { background: rgba(6, 182, 212, 0.08); border: 2px solid var(--lab-cyan); border-left: 6px solid var(--lab-yellow); border-radius: 12px; padding: 20px 25px; font-size: 1.05rem; line-height: 1.7; margin-bottom: 20px; color: #f0f9ff; font-weight: 600; }
+        .btn-lab { width: 100%; background: linear-gradient(180deg, var(--lab-green) 0%, #047857 100%); color: #fff; border: 3px solid var(--lab-cyan); border-radius: 12px; padding: 18px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.1rem; letter-spacing: 3px; cursor: pointer; margin-top: 20px; box-shadow: 0 0 20px var(--lab-green), 0 8px 0 #047857; transition: all 0.2s; }
+        .btn-lab:hover { transform: translateY(-4px); box-shadow: 0 0 40px var(--lab-green), 0 12px 0 #047857; }
+        .btn-lab.red { background: linear-gradient(180deg, var(--lab-red) 0%, #991b1b 100%); box-shadow: 0 0 20px var(--lab-red), 0 8px 0 #991b1b; }
+        .custom-input { width: 100%; padding: 15px 20px; border-radius: 10px; border: 3px solid var(--lab-cyan); background: rgba(10, 25, 41, 0.9); color: #fff; font-size: 1.05rem; font-weight: 700; font-family: 'Space Mono', monospace; margin-top: 8px; outline: none; }
+        .question-box { background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(30, 64, 175, 0.15)); padding: 20px 22px 20px 70px; border-radius: 15px; margin-bottom: 15px; border: 3px solid var(--lab-cyan); box-shadow: 0 0 20px rgba(6, 182, 212, 0.3); position: relative; }
+        .question-box::before { content: "🧪"; position: absolute; top: 50%; left: 15px; transform: translateY(-50%); width: 45px; height: 45px; background: linear-gradient(135deg, var(--lab-pink), var(--lab-purple)); color: #fff; border: 3px solid #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .question-box p { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+
+        /* ============================================================ */
+        /* 🔬 HOJAS DE EJERCICIOS PDF - ESTILO LABORATORIO              */
+        /* ============================================================ */
+        .modal-pdf-container { max-width: 95% !important; background: #0a1929 !important; border-color: #06b6d4 !important; }
+        .hojas-lista { display: flex; flex-direction: column; gap: 24px; }
+        .hoja-wrapper {
+            background: linear-gradient(180deg, #0d2847, #0a1929);
+            border: 5px solid #06b6d4;
+            border-radius: 15px;
+            padding: 18px;
+            box-shadow: 0 0 0 4px #1e40af, 0 0 0 8px #0a1929, 0 0 40px rgba(6, 182, 212, 0.5);
+            position: relative;
+        }
+        .hoja-wrapper::before { content: "🧪 ⚗️ 🔬 ⚛️ 🧬"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #0a1929; padding: 0 12px; color: #06b6d4; font-size: 14px; letter-spacing: 6px; }
+        .hoja-wrapper h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            color: #06b6d4;
+            margin-bottom: 14px;
+            text-align: center;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(6, 182, 212, 0.8);
+        }
+        .hoja-acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+        .btn-pdf, .btn-print {
+            padding: 10px 20px; border: 3px solid #06b6d4;
+            border-radius: 10px; font-weight: 900; font-size: 13px;
+            cursor: pointer; transition: .2s ease;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+        }
+        .btn-pdf { background: linear-gradient(180deg, #ef4444, #991b1b); color: #fbbf24; }
+        .btn-print { background: linear-gradient(180deg, #10b981, #047857); color: #fff; }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(6, 182, 212, 0.6); }
+        .hoja-scroll { overflow-x: auto; background: #0a1929; border-radius: 10px; padding: 14px; border: 3px solid #1e40af; }
+
+        .hoja-carta {
+            width: 21.59cm;
+            height: 27.94cm;
+            max-height: 27.94cm;
+            overflow: hidden;
+            background: #f0f9ff;
+            background-image:
+                linear-gradient(rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+                radial-gradient(circle at 10% 10%, rgba(6, 182, 212, 0.1), transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(168, 85, 247, 0.08), transparent 40%);
+            background-size: 25px 25px, 25px 25px, 100% 100%, 100% 100%;
+            color: #0a1929;
+            padding: 0.7cm 0.8cm;
+            margin: 0 auto;
+            font-family: 'Baloo 2', sans-serif;
+            box-sizing: border-box;
+            border: 6px solid #06b6d4;
+            outline: 3px solid #1e40af;
+            outline-offset: -6px;
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+        .hoja-carta::before {
+            content: "🧪 ⚗️ 🔬 ⚛️ 🧬";
+            position: absolute;
+            top: 6px; left: 50%;
+            transform: translateX(-50%);
+            color: #06b6d4;
+            font-size: 14px;
+            letter-spacing: 10px;
+        }
+
+        .hoja-carta .hoja-header {
+            background: linear-gradient(135deg, #0d2847, #1e40af);
+            border: 3px solid #06b6d4;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            margin-top: 10px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            box-shadow: 0 5px 0 #0a1929;
+        }
+        .hoja-carta .hoja-header::before {
+            content: "⚛️ LABORATORIO POQOMAM ⚛️";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fbbf24;
+            color: #0a1929;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 10px;
+            letter-spacing: 2px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            border: 2px solid #fff;
+            box-shadow: 0 3px 0 #b45309;
+        }
+        .hoja-carta .hoja-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 18px;
+            color: #06b6d4;
+            margin: 4px 0 2px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+        }
+        .hoja-carta .hoja-header .subtitulo {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: #fbbf24;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+        .hoja-carta .hoja-datos {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            font-size: 11px; color: #fbbf24; font-weight: 700;
+            margin-top: 6px; gap: 6px;
+            font-family: 'Space Mono', monospace;
+            border-top: 1px dashed #06b6d4;
+            padding-top: 6px;
+        }
+        .hoja-carta .hoja-datos .linea {
+            display: inline-block;
+            border-bottom: 1px solid #06b6d4;
+            min-width: 80px;
+            margin-left: 4px;
+            height: 12px;
+        }
+        .hoja-carta .hoja-instruccion {
+            background: linear-gradient(180deg, #fff, #f0f9ff);
+            border-left: 6px solid #f97316;
+            border-right: 6px solid #f97316;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12px;
+            color: #0a1929;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+            font-family: 'Baloo 2', sans-serif;
+            box-shadow: 0 3px 0 #b45309;
+        }
+        .hoja-carta .hoja-instruccion::before { content: "🧪 "; color: #06b6d4; }
+        .hoja-carta .hoja-instruccion::after { content: " 🧪"; color: #06b6d4; }
+
+        .hoja-carta .hoja-seccion { margin-bottom: 10px; flex: 1 1 auto; }
+        .hoja-carta .hoja-seccion h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 12px;
+            color: #fff;
+            background: linear-gradient(135deg, #0d2847, #1e40af);
+            border: 2px solid #06b6d4;
+            padding: 5px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            box-shadow: 0 3px 0 #0a1929;
+        }
+
+        .hoja-carta .hoja-pregunta {
+            font-size: 13px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            background: linear-gradient(180deg, #fff, #f0f9ff);
+            border: 2px solid #06b6d4;
+            border-left: 6px solid #1e40af;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-family: 'Baloo 2', sans-serif;
+            box-shadow: 0 3px 0 #b45309;
+        }
+        .hoja-carta .hoja-pregunta .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #06b6d4, #1e40af);
+            color: #fff;
+            width: 28px; height: 28px;
+            text-align: center; border-radius: 50%;
+            font-weight: 900; font-size: 13px; flex-shrink: 0;
+            font-family: 'Orbitron', sans-serif;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 0 #0a1929;
+        }
+        .hoja-carta .hoja-pregunta .emoji-p { font-size: 20px; flex-shrink: 0; }
+        .hoja-carta .hoja-pregunta strong { color: #1e40af; font-size: 13px; font-weight: 800; }
+        .hoja-carta .hoja-pregunta .poq {
+            font-family: 'Space Mono', monospace;
+            color: #f97316;
+            font-size: 13px;
+            font-weight: 700;
+            background: rgba(6, 182, 212, 0.15);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 2px dashed #06b6d4;
+        }
+        .hoja-carta .hoja-linea {
+            border-bottom: 2px dotted #06b6d4;
+            height: 22px;
+            margin: 4px 0 4px 32px;
+        }
+
+        /* Experimento (tubos) */
+        .tubo-item {
+            background: linear-gradient(180deg, #fff, #f0f9ff);
+            border: 2px solid #06b6d4;
+            border-radius: 30px 30px 10px 10px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            box-shadow: 0 4px 0 #1e40af;
+        }
+        .tubo-item .tubo-icon { font-size: 28px; flex-shrink: 0; }
+        .tubo-item .tubo-info { flex: 1; }
+        .tubo-item .tubo-palabra {
+            font-family: 'Space Mono', monospace;
+            font-size: 15px;
+            color: #1e40af;
+            font-weight: 800;
+            background: rgba(6, 182, 212, 0.15);
+            padding: 2px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+        .tubo-item .tubo-tipo {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            color: #f97316;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .tubo-item .tubo-linea {
+            border-bottom: 2px dotted #06b6d4;
+            height: 20px;
+        }
+
+        /* Fórmula */
+        .formula-box {
+            background: linear-gradient(180deg, #fff, #f0f9ff);
+            border: 2px solid #06b6d4;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 3px 0 #1e40af;
+        }
+        .formula-box .formula-titulo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 11px;
+            color: #fff;
+            background: linear-gradient(135deg, #06b6d4, #1e40af);
+            padding: 3px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+        .formula-box .formula-esp {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            color: #0a1929;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .formula-box .formula-piezas {
+            background: #fff;
+            border: 2px dashed #1e40af;
+            border-radius: 8px;
+            padding: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 6px;
+        }
+        .formula-box .formula-piezas span {
+            background: linear-gradient(180deg, #fbbf24, #b45309);
+            color: #0a1929;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #5c2e0a;
+        }
+        .formula-box .formula-linea {
+            border-bottom: 2px dotted #06b6d4;
+            height: 22px;
+        }
+
+        /* Microscopio */
+        .micro-item {
+            background: linear-gradient(180deg, #fff, #f0f9ff);
+            border: 2px solid #06b6d4;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 3px 0 #1e40af;
+        }
+        .micro-item .micro-icono {
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            color: #fff;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            border: 3px solid #fff;
+            box-shadow: 0 3px 0 #5c0d24;
+        }
+        .micro-item .micro-info { flex: 1; }
+        .micro-item .micro-palabra {
+            font-family: 'Space Mono', monospace;
+            font-size: 15px;
+            color: #1e40af;
+            font-weight: 800;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .micro-item .micro-linea {
+            border-bottom: 2px dotted #06b6d4;
+            height: 22px;
+        }
+
+        /* Cadena ADN */
+        .adn-item {
+            background: linear-gradient(180deg, #fff, #f0f9ff);
+            border: 2px solid #06b6d4;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 3px 0 #1e40af;
+        }
+        .adn-item .adn-titulo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 12px;
+            color: #a855f7;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .adn-item .adn-cadena {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 6px;
+        }
+        .adn-item .adn-cadena span {
+            background: linear-gradient(180deg, #a855f7, #5c0d24);
+            color: #fff;
+            border: 2px solid #fff;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .adn-item .adn-linea {
+            border-bottom: 2px dotted #06b6d4;
+            height: 22px;
+        }
+
+        /* Cultivo (Petri) */
+        .petri-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .petri-item {
+            background: linear-gradient(180deg, #fff, #f0f9ff);
+            border: 2px solid #06b6d4;
+            border-radius: 50% 50% 20px 20px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 3px 0 #1e40af;
+        }
+        .petri-item .petri-titulo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 11px;
+            color: #fff;
+            background: linear-gradient(135deg, #06b6d4, #1e40af);
+            padding: 4px 10px;
+            border-radius: 8px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .petri-item .petri-caja {
+            background: #fff;
+            border: 2px dashed #06b6d4;
+            border-radius: 8px;
+            min-height: 55px;
+            padding: 6px;
+        }
+        .petri-banco {
+            background: linear-gradient(180deg, #fff, #f0f9ff);
+            border: 2px dashed #f97316;
+            border-radius: 10px;
+            padding: 8px;
+            margin-bottom: 10px;
+            text-align: center;
+            box-shadow: 0 3px 0 #b45309;
+        }
+        .petri-banco strong {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 11px;
+            color: #1e40af;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .petri-banco span {
+            display: inline-block;
+            background: linear-gradient(180deg, #fbbf24, #b45309);
+            color: #0a1929;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            margin: 2px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #5c2e0a;
+        }
+
+        /* Tabla periódica */
+        .tabla-periodica {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 4px;
+        }
+        .tabla-periodica th {
+            background: linear-gradient(135deg, #06b6d4, #1e40af);
+            color: #fff;
+            padding: 6px;
+            font-size: 11px;
+            border-radius: 6px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            border: 2px solid #06b6d4;
+        }
+        .tabla-periodica td {
+            background: #fff;
+            border: 2px solid #06b6d4;
+            padding: 6px;
+            font-size: 11px;
+            color: #0a1929;
+            font-family: 'Space Mono', monospace;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .tabla-periodica td.casilla {
+            color: #b45309;
+            font-size: 14px;
+        }
+
+        /* Informe */
+        .informe-box {
+            background: linear-gradient(180deg, #fff, #f0f9ff);
+            border: 2px solid #06b6d4;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 0 #1e40af;
+        }
+        .informe-box .informe-titulo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 12px;
+            color: #1e40af;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .informe-box .informe-oracion {
+            font-family: 'Space Mono', monospace;
+            font-size: 14px;
+            color: #a855f7;
+            background: rgba(6, 182, 212, 0.15);
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            display: inline-block;
+        }
+        .informe-box .informe-tarea {
+            font-size: 11px;
+            color: #0a1929;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .informe-box .informe-linea {
+            border-bottom: 2px dotted #06b6d4;
+            height: 22px;
+            margin-bottom: 4px;
+        }
+
+        /* Reacción en cadena */
+        .reaccion-item {
+            background: linear-gradient(180deg, #fff, #f0f9ff);
+            border: 2px solid #06b6d4;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 3px 0 #1e40af;
+        }
+        .reaccion-item .reaccion-titulo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 11px;
+            color: #fff;
+            background: linear-gradient(135deg, #f97316, #b45309);
+            padding: 3px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        .reaccion-item .reaccion-cat {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            color: #0a1929;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .reaccion-item .reaccion-linea {
+            border-bottom: 2px dotted #06b6d4;
+            height: 22px;
+        }
+
+        /* Observación */
+        .obs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .obs-item {
+            background: linear-gradient(180deg, #fff, #f0f9ff);
+            border: 2px solid #06b6d4;
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 3px 0 #1e40af;
+        }
+        .obs-item .obs-titulo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 11px;
+            color: #1e40af;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .obs-item .obs-dibujo {
+            background: #fff;
+            border: 2px dashed #06b6d4;
+            border-radius: 8px;
+            height: 80px;
+            margin-bottom: 6px;
+            position: relative;
+        }
+        .obs-item .obs-dibujo::before {
+            content: "🔬";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 28px;
+            opacity: 0.3;
+        }
+        .obs-item .obs-linea {
+            border-bottom: 2px dotted #06b6d4;
+            height: 20px;
+        }
+
+        /* Maratón */
+        .maraton-lab {
+            background: linear-gradient(180deg, #fff, #f0f9ff);
+            border: 2px solid #06b6d4;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 0 #1e40af;
+        }
+        .maraton-lab .titulo-mar {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 12px;
+            color: #1e40af;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 6px;
+            border-bottom: 2px dashed #06b6d4;
+            padding-bottom: 4px;
+        }
+        .maraton-lab .pregunta-mar {
+            font-size: 11px;
+            color: #0a1929;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .maraton-lab .linea-mar {
+            border-bottom: 2px dotted #06b6d4;
+            height: 22px;
+            margin-bottom: 4px;
+        }
+        .maraton-lab .opciones-mar {
+            background: #fff;
+            border: 2px dashed #f97316;
+            border-radius: 8px;
+            padding: 6px;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .maraton-lab .opciones-mar span {
+            display: inline-block;
+            background: linear-gradient(180deg, #fbbf24, #b45309);
+            color: #0a1929;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            margin: 2px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #5c2e0a;
+        }
+        .maraton-lab table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 4px;
+        }
+        .maraton-lab table td {
+            background: #fff;
+            border: 2px solid #06b6d4;
+            padding: 5px 8px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: #0a1929;
+            border-radius: 6px;
+        }
+        .maraton-lab table td.titulo-td {
+            background: linear-gradient(135deg, #06b6d4, #1e40af);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .hoja-carta .hoja-pie {
+            margin-top: 8px;
+            border-top: 2px double #06b6d4;
+            padding-top: 5px;
+            font-size: 10px;
+            color: #1e40af;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+        }
+        .hoja-carta .hoja-pie::before { content: "🧪 "; color: #f97316; }
+        .hoja-carta .hoja-pie::after { content: " 🔬"; color: #f97316; }
+
+        @media (max-width: 550px) { .lab-header { flex-direction: column; padding: 25px 20px; } .header-mascot { font-size: 3.5rem; } .header-content h1 { font-size: 1rem; } .tubes-grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
+        @media (max-width: 400px) { .tubes-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 45px; right: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 12px 22px; text-decoration: none; border-radius: 12px; font-family: Arial, sans-serif; font-weight: bold; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); border: 3px solid white; display: flex; align-items: center; gap: 6px;">
+        ⬅️ 🏠 MENÚ PRINCIPAL 🌟
+    </a>
+
+    <div class="lab-bg">
+        <div class="atom" style="top: 10%; left: 3%;">⚛️</div>
+        <div class="atom" style="top: 70%; right: 4%; animation-delay: 2s;">⚛️</div>
+        <div class="test-tube" style="top: 25%; left: 6%;">🧪</div>
+        <div class="test-tube" style="top: 55%; right: 5%; animation-delay: 1.5s;">🧪</div>
+        <div class="flask" style="top: 40%; left: 4%; animation-delay: 1s;">⚗️</div>
+        <div class="flask" style="top: 80%; right: 8%; animation-delay: 2.5s;">⚗️</div>
+        <div class="dna" style="top: 15%; right: 15%;">🧬</div>
+        <div class="microbe" style="top: 35%; right: 10%;">🦠</div>
+    </div>
+
+    <div class="container">
+        <header class="lab-header">
+            <div class="header-content">
+                <h1>🔬 CATEGORÍAS GRAMATICALES 📚✨</h1>
+                <p>— 🧪 Laboratorio Poqomam 🧬 —</p>
+            </div>
+            <div class="header-mascot" onclick="lanzarConfeti()">🧬</div>
+        </header>
+
+        <div class="tubes-grid">
+            <div class="tube-card tube-1" onclick="abrirModal('mCategorias')">
+                <div class="tube-icon">🧪</div>
+                <h3>📊 Las 8 Categorías 🌟</h3>
+                <p>📋 Tabla completa ✨</p>
+            </div>
+            <div class="tube-card tube-2" onclick="abrirModal('mAdverbios')">
+                <div class="tube-icon">⚗️</div>
+                <h3>📌 Adverbios ⚡</h3>
+                <p>⭐ Categoría destacada 💡</p>
+            </div>
+            <div class="tube-card tube-3" onclick="abrirModal('mTeoria')">
+                <div class="tube-icon">📖</div>
+                <h3>🎓 Teoría 📝</h3>
+                <p>🔍 Repaso del tema 🧠</p>
+            </div>
+            <div class="tube-card tube-4" onclick="abrirModal('mNombre')">
+                <div class="tube-icon">🎯</div>
+                <h3>🏆 Evaluación 🎮</h3>
+                <p>❓ 10 preguntas 🚀</p>
+            </div>
+            <div class="tube-card tube-5" onclick="abrirModalPDFs()">
+                <div class="tube-icon">🔬</div>
+                <h3>🔬 Hojas del Lab</h3>
+                <p>🖨️ 10 hojas PDF ✨</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mCategorias" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mCategorias')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🧪 Las 8 Categorías Gramaticales 📚✨</div></div>
+            <div class="info-panel"><p style="text-align: center; font-size: 3rem;">⚛️📚🔬</p></div>
+            <button class="btn-lab red" onclick="cerrarModal('mCategorias')">👍 ¡Entendido! 🧪✨</button>
+        </div>
+    </div>
+
+    <div id="mAdverbios" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mAdverbios')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">⚗️ El Grupo Gramatical: Adverbios 📌✨</div></div>
+            <div class="info-panel"><p style="text-align: center; font-size: 3rem;">📍⏰🎨</p></div>
+            <button class="btn-lab red" onclick="cerrarModal('mAdverbios')">🌟 ¡Excelente! ⚛️🎉</button>
+        </div>
+    </div>
+
+    <div id="mTeoria" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mTeoria')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">📖 Repaso del Tema 🎓✨</div></div>
+            <div class="info-panel"><p style="text-align: center; font-size: 3rem;">📚🧠🔬</p></div>
+            <button class="btn-lab red" onclick="cerrarModal('mTeoria')">👍 ¡Entendido! 🔬✨</button>
+        </div>
+    </div>
+
+    <div id="mNombre" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mNombre')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🔬 Registro de Científico 👨‍🔬👩‍🔬</div></div>
+            <label style="font-weight: 800; color: var(--lab-yellow); font-size: 1rem; font-family: 'Orbitron', sans-serif;">✏️ Nombre:</label>
+            <input type="text" id="txtNombre" class="custom-input" placeholder="✍️ Tu nombre completo...">
+            <button class="btn-lab" onclick="iniciarQuiz()">🚀 Comenzar Experimento 🧪✨</button>
+            <button class="btn-lab red" style="margin-top: 10px;" onclick="cerrarModal('mNombre')">❌ Cancelar</button>
+        </div>
+    </div>
+
+    <div id="mQuiz" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mQuiz')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🎯 Experimento Científico 🧪✨</div></div>
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 20px; color: var(--lab-cyan); font-family: 'Space Mono', monospace;">👨‍🔬 Científico: <strong id="lblEstudiante" style="color: var(--lab-yellow);"></strong> ✨</p>
+            <div class="question-box"><p>1️⃣ ¿Qué son los sustantivos?</p><select id="p1" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Nombran objetos, personas, animales y lugares.</option><option value="no">Indican acciones.</option></select></div>
+            <div class="question-box"><p>2️⃣ ¿Qué son los adjetivos?</p><select id="p2" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Describen a los sustantivos.</option><option value="no">Sustituyen al nombre.</option></select></div>
+            <div class="question-box"><p>3️⃣ ¿Qué son los verbos?</p><select id="p3" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Indican acciones, procesos o estados.</option><option value="no">Nombran objetos.</option></select></div>
+            <div class="question-box"><p>4️⃣ ¿Qué son los artículos?</p><select id="p4" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Acompañan al sustantivo.</option><option value="no">Son verbos.</option></select></div>
+            <div class="question-box"><p>5️⃣ ¿Qué son los pronombres?</p><select id="p5" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Sustituyen al nombre.</option><option value="no">Describen sustantivos.</option></select></div>
+            <div class="question-box"><p>6️⃣ ¿Qué son los adverbios?</p><select id="p6" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Indican cómo se desarrolla la acción.</option><option value="no">Nombran lugares.</option></select></div>
+            <div class="question-box"><p>7️⃣ ¿Qué son las preposiciones?</p><select id="p7" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Relacionan elementos de una oración.</option><option value="no">Son adjetivos.</option></select></div>
+            <div class="question-box"><p>8️⃣ ¿Qué son las conjunciones?</p><select id="p8" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Unen elementos y oraciones entre sí.</option><option value="no">Son verbos.</option></select></div>
+            <div class="question-box"><p>9️⃣ ¿Cómo se dice "abuela" en Poqomam?</p><select id="p9" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">nanit</option><option value="no">chikap</option></select></div>
+            <div class="question-box"><p>🔟 ¿Cómo se dice "hoy" en Poqomam?</p><select id="p10" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">turee'</option><option value="no">ew</option></select></div>
+            <button class="btn-lab" onclick="guardar()">🌟 Enviar Respuestas ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL HOJAS DEL LAB PDF -->
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-content modal-pdf-container">
+            <button class="close-btn" onclick="cerrarModal('modalPDFs')">&times;</button>
+            <div class="modal-title" style="color: #06b6d4;">🔬 Hojas del Laboratorio Poqomam 🧪</div>
+            <p style="font-size: 1.15rem; color: #fbbf24; font-weight: 700; margin-bottom: 20px; text-align: center; font-family: 'Baloo 2', sans-serif;">
+                📚 10 hojas con actividades <strong>NUEVAS</strong> con estilo de <strong>laboratorio científico</strong>.<br>
+                ✏️ Cada hoja se descarga e imprime en <strong>UNA SOLA página carta</strong>.
+            </p>
+            <div class="hojas-lista" id="hojasLista"></div>
+            <button class="btn-lab red" style="margin-top:20px;" onclick="cerrarModal('modalPDFs')">✖️ Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        const labEmojis = ['🧪', '⚗️', '🔬', '⚛️', '🧬', '🦠', '🚀', '🪐', '💡', '✨'];
+        let lastTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTime < 90) return;
+            lastTime = now;
+            const p = document.createElement('div');
+            p.className = 'lab-particle';
+            p.textContent = labEmojis[Math.floor(Math.random() * labEmojis.length)];
+            p.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+            p.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+            p.style.fontSize = (Math.random() * 12 + 14) + 'px';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1300);
+        });
+        function abrirModal(id) { document.getElementById(id).style.display = 'flex'; if (id !== 'modalPDFs') { confetti({ particleCount: 50, spread: 90, origin: { y: 0.3 }, colors: ['#06b6d4', '#fbbf24', '#a855f7', '#10b981', '#ec4899'] }); } }
+        function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
+        function lanzarConfeti() { confetti({ particleCount: 120, spread: 110, origin: { y: 0.6 }, colors: ['#06b6d4', '#fbbf24', '#a855f7', '#10b981', '#ec4899'] }); }
+        function iniciarQuiz() {
+            const input = document.getElementById('txtNombre').value.trim();
+            if (!input) { alert('⚠️ Escribe tu nombre.'); return; }
+            document.getElementById('lblEstudiante').innerText = input;
+            cerrarModal('mNombre');
+            abrirModal('mQuiz');
+            lanzarConfeti();
+        }
+        async function guardar() {
+            const alumno = document.getElementById('txtNombre').value.trim();
+            if (!alumno) { alert('⚠️ Escribe tu nombre.'); return; }
+            let aciertos = 0, resueltas = 0;
+            for (let i = 1; i <= 10; i++) {
+                const el = document.getElementById(`p${i}`);
+                if (el) {
+                    const sel = el.value;
+                    if (sel !== "") resueltas++;
+                    if (sel === "ok") aciertos++;
+                }
+            }
+            const punteo = Math.round((aciertos / 10) * 100);
+            try {
+                const res = await fetch('/api/categoriasgramaticales', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombreEstudiante: alumno, punteoTotal: punteo, preguntasResueltas: resueltas }) });
+                if (res.ok) {
+                    lanzarConfeti();
+                    setTimeout(() => {
+                        alert(`🏆 ¡¡EXCELENTE ${alumno.toUpperCase()}!! 🔬🧪\n\n⭐ Punteo: ${punteo}/100\n✅ Acertaste ${aciertos} de 10. 🎯`);
+                        cerrarModal('mQuiz');
+                        window.location.reload();
+                    }, 800);
+                } else { alert('⚠️ Error al guardar.'); }
+            } catch (e) { console.error(e); alert('📡 Problema de conexión.'); }
+        }
+
+        /* ============================================================ */
+        /* 🔬 HOJAS DE EJERCICIOS PDF - ESTILO LABORATORIO              */
+        /* ============================================================ */
+
+        const VOCAB = [
+            { p:"abuela", cat:"sustantivo", e:"👵" },
+            { p:"animal", cat:"sustantivo", e:"🌎" },
+            { p:"mono", cat:"sustantivo", e:"🦒" },
+            { p:"libro", cat:"sustantivo", e:"✏️" },
+            { p:"pequeño", cat:"adjetivo", e:"🐭" },
+            { p:"rojo", cat:"adjetivo", e:"🔴" },
+            { p:"bonita", cat:"adjetivo", e:"🌸" },
+            { p:"grande", cat:"adjetivo", e:"🐘" },
+            { p:"dormir", cat:"verbo", e:"😴" },
+            { p:"nadar", cat:"verbo", e:"🏊" },
+            { p:"gritar", cat:"verbo", e:"📢" },
+            { p:"bailar", cat:"verbo", e:"💃" },
+            { p:"el/la", cat:"articulo", e:"👦" },
+            { p:"los/las", cat:"articulo", e:"👦👧" },
+            { p:"un/una", cat:"articulo", e:"1️⃣" },
+            { p:"yo", cat:"pronombre", e:"🙋" },
+            { p:"nosotros", cat:"pronombre", e:"👥" },
+            { p:"tú", cat:"pronombre", e:"👤" },
+            { p:"él/ella", cat:"pronombre", e:"👩" },
+            { p:"aquí", cat:"adverbio", e:"📍" },
+            { p:"hoy", cat:"adverbio", e:"👍" },
+            { p:"ayer", cat:"adverbio", e:"📅" },
+            { p:"lejos", cat:"adverbio", e:"🤔" },
+            { p:"con", cat:"preposicion", e:"🤝" },
+            { p:"en", cat:"preposicion", e:"➡️" },
+            { p:"arriba", cat:"preposicion", e:"⬆️" },
+            { p:"abajo", cat:"preposicion", e:"⬇️" },
+            { p:"entonces", cat:"conjuncion", e:"💬" },
+            { p:"no", cat:"conjuncion", e:"🤔" },
+            { p:"para qué", cat:"conjuncion", e:"💡" },
+            { p:"cuándo", cat:"conjuncion", e:"🔀" }
+        ];
+
+        const NOMBRES = {
+            sustantivo:"🏷️ Sustantivo", adjetivo:"🎨 Adjetivo", verbo:"⚡ Verbo",
+            articulo:"📌 Artículo", pronombre:"🙋 Pronombre", adverbio:"⏱️ Adverbio",
+            preposicion:"🔗 Preposición", conjuncion:"➕ Conjunción"
+        };
+
+        const CATS = ["sustantivo","adjetivo","verbo","articulo","pronombre","adverbio","preposicion","conjuncion"];
+
+        const ORACIONES_LAB = [
+            { poq:"Ri nanit xbe pa ja", esp:"La abuela fue a la casa", e:"👵🏠" },
+            { poq:"Moox ri kotz'ij", esp:"La flor es bonita", e:"🌸" },
+            { poq:"Niwari ri ak'", esp:"El niño duerme", e:"😴" },
+            { poq:"Hen ninb'e pa k'ayib'al", esp:"Yo voy al mercado", e:"🛒" },
+            { poq:"Lajo' ri wuj", esp:"Aquí está el libro", e:"📚" },
+            { poq:"Pam ri ja wile", esp:"Está en la casa", e:"🏠" },
+            { poq:"Ru'na xbe", esp:"Entonces se fue", e:"🚶" },
+            { poq:"Turee' nink'ul lajo'", esp:"Hoy estudio aquí", e:"📚" },
+            { poq:"Najt xbe ri winaq", esp:"Lejos se fue la persona", e:"🛤️" },
+            { poq:"Ri tz'i' nixuki' ri kaxlan", esp:"El perro come pollo", e:"🐕🐔" }
+        ];
+
+        function revolver(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+        function tomar(arr, n) { return revolver(arr).slice(0, n); }
+
+        function encabezado(numero, titulo, instruccion) {
+            return `
+            <div class="hoja-header">
+                <h1>🔬 LABORATORIO POQOMAM 🧪</h1>
+                <div class="subtitulo">Muestra ${numero} · ${titulo}</div>
+                <div class="hoja-datos">
+                    <span>👨‍🔬 Científico: <span class="linea"></span></span>
+                    <span>📅 Fecha: <span class="linea"></span></span>
+                    <span>⭐ Punteo: <span class="linea"></span></span>
+                </div>
+            </div>
+            <div class="hoja-instruccion">${instruccion}</div>`;
+        }
+        function pie(n) { return `<div class="hoja-pie">Laboratorio Poqomam · Muestra ${n} de 10 · 🔬 ¡Buena investigación! 🧪</div>`; }
+
+        /* HOJA 1 — 🧪 EXPERIMENTO GRAMATICAL */
+        function hoja1() {
+            const sel = tomar(VOCAB, 6);
+            let h = encabezado(1, "Experimento Gramatical 🧪", "Escribe la categoría gramatical de cada palabra en el tubo de ensayo correspondiente.");
+            h += `<div class="hoja-seccion"><h3>🧪 Analiza cada muestra</h3>`;
+            sel.forEach((v, i) => {
+                h += `<div class="tubo-item">
+                    <span class="tubo-icon">🧪</span>
+                    <div class="tubo-info">
+                        <span class="tubo-palabra">${i+1}. ${v.e} ${v.p}</span>
+                        <div class="tubo-tipo">✏️ ¿Qué categoría es?</div>
+                        <div class="tubo-linea"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(1);
+        }
+
+        /* HOJA 2 — ⚗️ FÓRMULA GRAMATICAL */
+        function hoja2() {
+            const sel = tomar(VOCAB, 6);
+            let h = encabezado(2, "Fórmula Gramatical ⚗️", "Ordena los elementos para formar la fórmula de la categoría correcta.");
+            sel.forEach((v, i) => {
+                const mezcla = revolver([NOMBRES[v.cat], "Verbo", "Adjetivo", "Sustantivo"]).slice(0, 4);
+                h += `<div class="formula-box">
+                    <span class="formula-titulo">⚗️ FÓRMULA ${i+1}</span>
+                    <div class="formula-esp">🇪🇸 Palabra: <strong>${v.e} ${v.p}</strong></div>
+                    <div class="formula-piezas">${mezcla.map(m => `<span>${m}</span>`).join("")}</div>
+                    <div style="font-size:11px; color:#1e40af; margin-bottom:4px; font-weight:700;">✏️ Escribe la categoría correcta:</div>
+                    <div class="formula-linea"></div>
+                </div>`;
+            });
+            return h + pie(2);
+        }
+
+        /* HOJA 3 — 🔬 MICROSCOPIO DE PALABRAS */
+        function hoja3() {
+            const sel = tomar(VOCAB, 6);
+            let h = encabezado(3, "Microscopio de Palabras 🔬", "Observa cada palabra al microscopio y anota qué categoría es.");
+            h += `<div class="hoja-seccion"><h3>🔬 Observación microscópica</h3>`;
+            sel.forEach((v, i) => {
+                h += `<div class="micro-item">
+                    <div class="micro-icono">🔬</div>
+                    <div class="micro-info">
+                        <span class="micro-palabra">${i+1}. ${v.e} ${v.p}</span>
+                        <div style="font-size:11px; color:#1e40af; font-weight:700; margin-bottom:4px;">✏️ Categoría observada:</div>
+                        <div class="micro-linea"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(3);
+        }
+
+        /* HOJA 4 — 🧬 CADENA DE ADN GRAMATICAL */
+        function hoja4() {
+            const sel = tomar(VOCAB, 5);
+            let h = encabezado(4, "Cadena de ADN 🧬", "Completa cada eslabón de la cadena de ADN con una palabra de la categoría indicada.");
+            h += `<div class="hoja-seccion"><h3>🧬 Completa la cadena</h3>`;
+            sel.forEach((v, i) => {
+                h += `<div class="adn-item">
+                    <span class="adn-titulo">🧬 CADENA ${i+1} · ${NOMBRES[v.cat]}</span>
+                    <div class="adn-cadena">
+                        <span>🧬</span>
+                        <span>🧬</span>
+                        <span>🧬</span>
+                    </div>
+                    <div style="font-size:11px; color:#1e40af; font-weight:700; margin-bottom:4px;">✏️ Escribe una palabra de esta categoría:</div>
+                    <div class="adn-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(4);
+        }
+
+        /* HOJA 5 — 🧫 CULTIVO DE CATEGORÍAS */
+        function hoja5() {
+            const tipos = revolver(["sustantivo","adjetivo","verbo","articulo"]).slice(0, 4);
+            const piezas = tomar(VOCAB, 8);
+            let h = encabezado(5, "Cultivo de Categorías 🧫", "Coloca cada palabra en la caja de Petri de su categoría correspondiente.");
+            h += `<div class="hoja-seccion"><h3>🧫 Cultiva las palabras</h3>
+            <div class="petri-banco">
+                <strong>🧫 MUESTRAS DEL LABORATORIO:</strong>
+                ${piezas.map(p => `<span>${p.e} ${p.p}</span>`).join("")}
+            </div>
+            <div class="petri-grid">`;
+            tipos.forEach(t => {
+                h += `<div class="petri-item">
+                    <span class="petri-titulo">${NOMBRES[t]}</span>
+                    <div class="petri-caja"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(5);
+        }
+
+        /* HOJA 6 — ⚛️ TABLA PERIÓDICA */
+        function hoja6() {
+            let h = encabezado(6, "Tabla Periódica Gramatical ⚛️", "Completa la tabla periódica de las categorías con un ejemplo de cada una.");
+            h += `<div class="hoja-seccion"><h3>⚛️ Tabla Periódica</h3>
+            <table class="tabla-periodica">
+                <thead><tr><th>Categoría</th><th>Elemento (Poqomam)</th><th>Ejemplo</th></tr></thead>
+                <tbody>`;
+            CATS.forEach(c => {
+                h += `<tr>
+                    <td>${NOMBRES[c]}</td>
+                    <td class="casilla">______</td>
+                    <td class="casilla">______</td>
+                </tr>`;
+            });
+            return h + `</tbody></table></div>` + pie(6);
+        }
+
+        /* HOJA 7 — 📊 INFORME DE LABORATORIO */
+        function hoja7() {
+            const sel = tomar(ORACIONES_LAB, 4);
+            let h = encabezado(7, "Informe de Laboratorio 📊", "Analiza cada oración del laboratorio y clasifica cada palabra según su categoría.");
+            sel.forEach((o, i) => {
+                h += `<div class="informe-box">
+                    <span class="informe-titulo">📊 INFORME ${i+1}</span>
+                    <span class="informe-oracion">🧪 ${o.poq}</span>
+                    <div class="informe-tarea">🇪🇸 Significado: <strong>${o.esp}</strong> ${o.e}</div>
+                    <div class="informe-tarea">✏️ Categoría de la primera palabra:</div>
+                    <div class="informe-linea"></div>
+                    <div class="informe-tarea">✏️ Categoría del verbo:</div>
+                    <div class="informe-linea"></div>
+                </div>`;
+            });
+            return h + pie(7);
+        }
+
+        /* HOJA 8 — 🧯 REACCIÓN EN CADENA */
+        function hoja8() {
+            const sel = tomar(CATS, 5);
+            let h = encabezado(8, "Reacción en Cadena 🧯", "Completa cada reacción escribiendo 2 palabras de la categoría indicada.");
+            h += `<div class="hoja-seccion"><h3>🧯 ¡Completa la reacción!</h3>`;
+            sel.forEach((c, i) => {
+                h += `<div class="reaccion-item">
+                    <span class="reaccion-titulo">🧯 REACCIÓN ${i+1}</span>
+                    <div class="reaccion-cat">${NOMBRES[c]}</div>
+                    <div style="font-size:11px; color:#1e40af; font-weight:700; margin-bottom:4px;">✏️ Palabra 1:</div>
+                    <div class="reaccion-linea"></div>
+                    <div style="font-size:11px; color:#1e40af; font-weight:700; margin-bottom:4px; margin-top:4px;">✏️ Palabra 2:</div>
+                    <div class="reaccion-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(8);
+        }
+
+        /* HOJA 9 — 🔭 OBSERVACIÓN MICROSCÓPICA */
+        function hoja9() {
+            const sel = tomar(CATS, 4);
+            let h = encabezado(9, "Observación Microscópica 🔭", "Dibuja y describe cada categoría gramatical como si fuera una muestra del laboratorio.");
+            h += `<div class="hoja-seccion"><h3>🔭 Observa y describe</h3>
+            <div class="obs-grid">`;
+            sel.forEach(c => {
+                h += `<div class="obs-item">
+                    <div class="obs-titulo">${NOMBRES[c]}</div>
+                    <div class="obs-dibujo"></div>
+                    <div style="font-size:11px; color:#1e40af; font-weight:700; margin-bottom:4px;">✏️ Descripción:</div>
+                    <div class="obs-linea"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(9);
+        }
+
+        /* HOJA 10 — 🏆 MARATÓN CIENTÍFICO */
+        function hoja10() {
+            const sel = tomar(VOCAB, 4);
+            let h = encabezado(10, "¡Maratón Científico! 🏆", "Completa las 4 pruebas del maratón. ¡Tú puedes, científico!");
+            h += `<div class="hoja-seccion">`;
+            h += `<div class="maraton-lab">
+                <span class="titulo-mar">🧪 Prueba 1 · Analiza la muestra</span>
+                <div class="pregunta-mar">Escribe la categoría de: <strong>${sel[0].e} ${sel[0].p}</strong></div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-lab">
+                <span class="titulo-mar">⚗️ Prueba 2 · Traduce al Poqomam</span>
+                <div class="pregunta-mar">Traduce: "<strong>${sel[1].p}</strong>" al español</div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-lab">
+                <span class="titulo-mar">🔬 Prueba 3 · Completa la tabla</span>
+                <div class="pregunta-mar">Escribe 1 ejemplo de cada categoría:</div>
+                <table>
+                    <tr><td class="titulo-td">🏷️ Sustantivo</td><td></td></tr>
+                    <tr><td class="titulo-td">🎨 Adjetivo</td><td></td></tr>
+                    <tr><td class="titulo-td">⚡ Verbo</td><td></td></tr>
+                </table>
+            </div>`;
+            h += `<div class="maraton-lab">
+                <span class="titulo-mar">🧬 Prueba 4 · Inventa una oración</span>
+                <div class="pregunta-mar">Escribe una oración con 3 categorías diferentes:</div>
+                <div class="linea-mar"></div>
+                <div style="font-size:11px; color:#1e40af; font-weight:700; margin-top:6px;">✏️ Categorías que usaste: _______________________________</div>
+            </div>`;
+            h += `</div>`;
+            return h + pie(10);
+        }
+
+        const gen = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+        const titulos = {
+            1: "Experimento Gramatical",
+            2: "Fórmula Gramatical",
+            3: "Microscopio de Palabras",
+            4: "Cadena de ADN",
+            5: "Cultivo de Categorías",
+            6: "Tabla Periódica",
+            7: "Informe de Laboratorio",
+            8: "Reacción en Cadena",
+            9: "Observación Microscópica",
+            10: "¡Maratón Científico!"
+        };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `<h3>🧪 Muestra ${i} · ${titulos[i]} 🔬</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll"><div class="hoja-carta" id="hojaCarta${i}">${gen[i]()}</div></div>`;
+                cont.appendChild(wrapper);
+            }
+            document.getElementById("modalPDFs").style.display = "flex";
+        }
+
+        /* ============================================================ */
+        /* 📄 DESCARGA PDF — HOJA COMPLETA EN 1 SOLA PÁGINA CARTA       */
+        /* ============================================================ */
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_Poqomam_Laboratorio.pdf";
+
+            const opciones = {
+                margin: 0,
+                filename: nombre,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#f0f9ff',
+                    scrollX: 0,
+                    scrollY: 0,
+                    width: el.scrollWidth,
+                    height: el.scrollHeight
+                },
+                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' },
+                pagebreak: { mode: [] }
+            };
+
+            html2pdf().set(opciones).from(el).save();
+        }
+
+        /* ============================================================ */
+        /* 🖨️ IMPRIMIR — HOJA COMPLETA EN 1 SOLA PÁGINA CARTA           */
+        /* ============================================================ */
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+
+            const ventana = window.open('', '', 'width=900,height=1200');
+            const estilos = Array.from(document.styleSheets).map(s => {
+                try { return Array.from(s.cssRules).map(r => r.cssText).join(''); }
+                catch(e){ return ''; }
+            }).join('');
+
+            ventana.document.write(`
+                <html>
+                <head>
+                    <title>Hoja ${n}</title>
+                    <style>
+                        @page { size: letter portrait; margin: 0; }
+                        html, body { margin: 0; padding: 0; background: #f0f9ff; }
+                        .hoja-carta {
+                            width: 21.59cm !important;
+                            height: 27.94cm !important;
+                            max-height: 27.94cm !important;
+                            overflow: hidden !important;
+                            margin: 0 auto !important;
+                            box-shadow: none !important;
+                        }
+                        ${estilos}
+                    </style>
+                </head>
+                <body>${el.outerHTML}</body>
+                </html>
+            `);
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); ventana.close(); }, 600);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-lab') || e.target.closest('.tube-card') || e.target.closest('.header-mascot') || e.target.closest('select') || e.target.closest('.close-btn') || e.target.closest('input') || e.target.closest('.btn-pdf') || e.target.closest('.btn-print') || e.target.closest('.modal-pdf-container')) return;
+            confetti({ particleCount: 12, spread: 45, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }, colors: ['#06b6d4', '#fbbf24', '#a855f7'] });
+        });
+    </script>
+</body>
+</html>

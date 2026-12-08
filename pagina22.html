@@ -1,0 +1,2607 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐻 Aprende Poqomam con Osito 🎨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;600;700&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { overflow-x: hidden; }
+
+        body {
+            font-family: 'Quicksand', 'Baloo 2', sans-serif;
+            background: linear-gradient(180deg, #FFE5EC 0%, #FFF3B0 35%, #B8E6FF 70%, #D5F5E3 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 90px 20px 60px;
+            position: relative;
+            overflow-x: hidden;
+            color: #5D4E60;
+        }
+
+        .cloud-bg {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 100px;
+            pointer-events: none;
+            z-index: 0;
+            animation: nubeMueve 20s infinite linear;
+        }
+
+        .cloud-bg::before, .cloud-bg::after {
+            content: "";
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud-bg::before { width: 60%; height: 160%; top: -60%; left: 15%; }
+        .cloud-bg::after { width: 50%; height: 140%; top: -40%; right: 15%; }
+
+        .cloud-1 { width: 120px; height: 40px; top: 10%; left: 5%; }
+        .cloud-2 { width: 150px; height: 50px; top: 25%; right: 8%; animation-delay: 5s; }
+        .cloud-3 { width: 100px; height: 35px; top: 60%; left: 10%; animation-delay: 10s; }
+        .cloud-4 { width: 130px; height: 45px; bottom: 15%; right: 12%; animation-delay: 7s; }
+
+        @keyframes nubeMueve {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+        }
+
+        .emoji-flotante {
+            position: fixed;
+            font-size: 2.5rem;
+            animation: emojiFlota 6s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+
+        @keyframes emojiFlota {
+            0%, 100% { transform: translateY(0) rotate(-10deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .mouse-particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.5rem;
+            z-index: 9999;
+            animation: particulaVuela 1.4s forwards ease-out;
+        }
+
+        @keyframes particulaVuela {
+            0% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+            100% { opacity: 0; transform: scale(0.3) translateY(-120px) rotate(400deg); }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        .header-kids {
+            position: relative;
+            background: linear-gradient(135deg, #FFB3D9 0%, #FFE5A0 40%, #B8E6FF 70%, #C8F5D5 100%);
+            border: 6px dashed #fff;
+            border-radius: 50px;
+            padding: 45px 40px 30px;
+            text-align: center;
+            margin-bottom: 45px;
+            box-shadow: 0 12px 0 #FFB3D9, 0 20px 40px rgba(255, 179, 217, 0.4);
+            overflow: hidden;
+        }
+
+        .header-kids::before {
+            content: "🌈";
+            position: absolute;
+            top: -25px; left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            background: #fff;
+            padding: 0 15px;
+            border-radius: 50%;
+            animation: rainbowSpin 4s infinite ease-in-out;
+        }
+
+        .header-kids::after {
+            content: "🌟 ⭐ 🌟";
+            position: absolute;
+            bottom: 10px; left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            letter-spacing: 15px;
+        }
+
+        @keyframes rainbowSpin {
+            0%, 100% { transform: translateX(-50%) rotate(-10deg); }
+            50% { transform: translateX(-50%) rotate(10deg); }
+        }
+
+        .header-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+            color: #fff;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 #FF7AA8, 6px 6px 0 rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-title-emoji {
+            display: inline-block;
+            animation: bearJump 1.5s infinite ease-in-out;
+        }
+
+        @keyframes bearJump {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-8px) rotate(5deg); }
+        }
+
+        .header-subtitle {
+            font-family: 'Baloo 2', cursive;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: #5D4E60;
+            letter-spacing: 2px;
+            background: rgba(255, 255, 255, 0.85);
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 30px;
+            border: 3px dotted #FF7AA8;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 0 rgba(255, 122, 168, 0.3);
+        }
+
+        .header-icons {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 18px;
+            font-size: 1.8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-icons span { animation: iconBounce 2.5s infinite ease-in-out; }
+        .header-icons span:nth-child(1) { animation-delay: 0s; }
+        .header-icons span:nth-child(2) { animation-delay: 0.3s; }
+        .header-icons span:nth-child(3) { animation-delay: 0.6s; }
+        .header-icons span:nth-child(4) { animation-delay: 0.9s; }
+        .header-icons span:nth-child(5) { animation-delay: 1.2s; }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0) rotate(-8deg); }
+            50% { transform: translateY(-12px) rotate(8deg); }
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+
+        .kid-card {
+            position: relative;
+            background: #fff;
+            border-radius: 40px;
+            padding: 30px 20px 25px;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            min-height: 340px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            border: 5px solid #fff;
+            overflow: hidden;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .kid-card::before {
+            content: "";
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 130px; height: 130px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+        }
+
+        .kid-card::after {
+            content: "";
+            position: absolute;
+            bottom: -40px; left: -40px;
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            pointer-events: none;
+        }
+
+        .kid-card:hover { transform: translateY(-12px) rotate(-2deg) scale(1.03); }
+
+        .kid-card.card-1 {
+            background: linear-gradient(180deg, #FFD6E8 0%, #FFB3D9 100%);
+            box-shadow: 0 12px 25px rgba(255, 122, 168, 0.3);
+        }
+
+        .kid-card.card-1:hover { box-shadow: 0 20px 40px rgba(255, 122, 168, 0.5); }
+
+        .kid-card.card-2 {
+            background: linear-gradient(180deg, #FFF0B8 0%, #FFE088 100%);
+            box-shadow: 0 12px 25px rgba(255, 200, 100, 0.3);
+        }
+
+        .kid-card.card-2:hover { box-shadow: 0 20px 40px rgba(255, 200, 100, 0.5); }
+
+        .kid-card.card-3 {
+            background: linear-gradient(180deg, #C5E8FF 0%, #A0D4FF 100%);
+            box-shadow: 0 12px 25px rgba(100, 180, 255, 0.3);
+        }
+
+        .kid-card.card-3:hover { box-shadow: 0 20px 40px rgba(100, 180, 255, 0.5); }
+
+        .kid-card.card-4 {
+            background: linear-gradient(180deg, #D5F5E3 0%, #B0EAC8 100%);
+            box-shadow: 0 12px 25px rgba(100, 220, 150, 0.3);
+        }
+
+        .kid-card.card-4:hover { box-shadow: 0 20px 40px rgba(100, 220, 150, 0.5); }
+
+        .kid-card.card-5 {
+            background: linear-gradient(180deg, #E0D5FF 0%, #C5B8FF 100%);
+            box-shadow: 0 12px 25px rgba(160, 130, 255, 0.3);
+        }
+
+        .kid-card.card-5:hover { box-shadow: 0 20px 40px rgba(160, 130, 255, 0.5); }
+
+        .kid-card.card-pdf {
+            background: linear-gradient(180deg, #C8F5D5 0%, #9EE5B3 100%);
+            box-shadow: 0 12px 25px rgba(95, 217, 142, 0.4);
+            grid-column: span 3;
+            min-height: 220px;
+        }
+
+        .kid-card.card-pdf:hover { box-shadow: 0 20px 40px rgba(95, 217, 142, 0.6); }
+
+        .card-icon {
+            font-size: 4.5rem;
+            margin-top: 5px;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15));
+            animation: iconFloat 3s infinite ease-in-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .card-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.35rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.25;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 2;
+            margin: 8px 0;
+        }
+
+        .card-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            border: 3px dashed rgba(0, 0, 0, 0.15);
+            border-radius: 25px;
+            padding: 8px 18px;
+            font-family: 'Baloo 2', cursive;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: #5D4E60;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .kid-card:hover .card-badge { transform: scale(1.1) rotate(-3deg); }
+
+        .card-badge-num {
+            position: absolute;
+            bottom: 12px; right: 18px;
+            color: #fff;
+            font-family: 'Baloo 2', cursive;
+            font-weight: 800;
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.15);
+            letter-spacing: 1px;
+            z-index: 3;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(93, 78, 96, 0.55);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 15px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 45px;
+            width: 98%;
+            max-width: 1400px;
+            max-height: 94vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalPop 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 70px 55px 55px;
+            border: 5px solid #fff;
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+            60% { transform: scale(1.03) rotate(2deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .modal-box::before {
+            content: "🌈";
+            position: absolute;
+            top: -32px; left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            animation: rainbowSpin 4s infinite ease-in-out;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.15));
+        }
+
+        .modal-repaso {
+            background: linear-gradient(180deg, #fff 0%, #F0EBFF 100%);
+            border: 5px solid #C5B8FF;
+            box-shadow: 0 15px 0 #9B7DFF, 0 25px 50px rgba(155, 125, 255, 0.4);
+        }
+
+        .modal-repaso::before { content: "📜"; }
+        .modal-repaso .modal-title { color: #6B4FD4; border-bottom: 5px dotted #C5B8FF; }
+        .modal-repaso .close-btn { border-color: #6B4FD4; color: #6B4FD4; box-shadow: 0 5px 0 #4A2FA8; }
+        .modal-repaso .close-btn:hover { background: #6B4FD4; color: #fff; }
+        .modal-repaso th { background: linear-gradient(135deg, #C5B8FF, #9B7DFF); }
+        .modal-repaso td { border-left: 5px solid #C5B8FF; }
+        .modal-repaso tbody tr:hover td { background: #F0EBFF; color: #4A2FA8; }
+
+        .modal-ejemplos {
+            background: linear-gradient(180deg, #fff 0%, #FFEAF2 100%);
+            border: 5px solid #FFB3D9;
+            box-shadow: 0 15px 0 #FF7AA8, 0 25px 50px rgba(255, 122, 168, 0.4);
+        }
+
+        .modal-ejemplos::before { content: "📚"; }
+        .modal-ejemplos .modal-title { color: #FF7AA8; border-bottom: 5px dotted #FFB3D9; }
+        .modal-ejemplos .close-btn { border-color: #FF7AA8; color: #FF7AA8; box-shadow: 0 5px 0 #C44D79; }
+        .modal-ejemplos .close-btn:hover { background: #FF7AA8; color: #fff; }
+        .modal-ejemplos th { background: linear-gradient(135deg, #FFB3D9, #FF7AA8); }
+        .modal-ejemplos td { border-left: 5px solid #FFB3D9; }
+        .modal-ejemplos tbody tr:hover td { background: #FFEAF2; color: #C44D79; }
+
+        .modal-formales {
+            background: linear-gradient(180deg, #fff 0%, #FFF9E0 100%);
+            border: 5px solid #FFE088;
+            box-shadow: 0 15px 0 #FFC850, 0 25px 50px rgba(255, 200, 80, 0.4);
+        }
+
+        .modal-formales::before { content: "📜"; }
+        .modal-formales .modal-title { color: #E8A800; border-bottom: 5px dotted #FFE088; }
+        .modal-formales .close-btn { border-color: #E8A800; color: #E8A800; box-shadow: 0 5px 0 #A67600; }
+        .modal-formales .close-btn:hover { background: #E8A800; color: #fff; }
+        .modal-formales th { background: linear-gradient(135deg, #FFE088, #FFC850); }
+        .modal-formales td { border-left: 5px solid #FFE088; }
+        .modal-formales tbody tr:hover td { background: #FFF9E0; color: #A67600; }
+
+        .modal-extras {
+            background: linear-gradient(180deg, #fff 0%, #E8F4FF 100%);
+            border: 5px solid #A0D4FF;
+            box-shadow: 0 15px 0 #64B4FF, 0 25px 50px rgba(100, 180, 255, 0.4);
+        }
+
+        .modal-extras::before { content: "🎪"; }
+        .modal-extras .modal-title { color: #3A8DD4; border-bottom: 5px dotted #A0D4FF; }
+        .modal-extras .close-btn { border-color: #3A8DD4; color: #3A8DD4; box-shadow: 0 5px 0 #1E5A8A; }
+        .modal-extras .close-btn:hover { background: #3A8DD4; color: #fff; }
+        .modal-extras th { background: linear-gradient(135deg, #A0D4FF, #64B4FF); }
+        .modal-extras td { border-left: 5px solid #A0D4FF; }
+        .modal-extras tbody tr:hover td { background: #E8F4FF; color: #1E5A8A; }
+
+        .modal-evaluacion {
+            background: linear-gradient(180deg, #fff 0%, #E8FBEE 100%);
+            border: 5px solid #B0EAC8;
+            box-shadow: 0 15px 0 #5FD98E, 0 25px 50px rgba(95, 217, 142, 0.4);
+        }
+
+        .modal-evaluacion::before { content: "🏆"; }
+        .modal-evaluacion .modal-title { color: #2EAE5E; border-bottom: 5px dotted #B0EAC8; }
+        .modal-evaluacion .close-btn { border-color: #2EAE5E; color: #2EAE5E; box-shadow: 0 5px 0 #1A6E3A; }
+        .modal-evaluacion .close-btn:hover { background: #2EAE5E; color: #fff; }
+
+        .modal-pdf {
+            background: linear-gradient(180deg, #fff 0%, #E8FBEE 100%);
+            border: 5px solid #B0EAC8;
+            box-shadow: 0 15px 0 #5FD98E, 0 25px 50px rgba(95, 217, 142, 0.5);
+        }
+
+        .modal-pdf::before { content: "🎨"; }
+        .modal-pdf .modal-title { color: #2EAE5E; border-bottom: 5px dotted #B0EAC8; }
+
+        .close-btn {
+            position: absolute;
+            top: 22px; right: 22px;
+            font-size: 36px;
+            font-family: 'Fredoka One', cursive;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fff;
+            width: 62px; height: 62px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid;
+            line-height: 1;
+            z-index: 10;
+        }
+
+        .close-btn:hover { transform: rotate(180deg) scale(1.15); }
+
+        .modal-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            margin-top: 15px;
+            text-align: center;
+            margin-bottom: 35px;
+            padding-bottom: 22px;
+            letter-spacing: 1px;
+        }
+
+        .nota-info {
+            background: linear-gradient(135deg, #FFEAF2, #FFD6E8);
+            border: 4px dashed #FF7AA8;
+            padding: 24px 30px;
+            border-radius: 25px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: #5D4E60;
+            box-shadow: 0 5px 0 #FFB3D9;
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+
+        .nota-info strong { color: #C44D79; }
+
+        .nota-info.amarillo {
+            background: linear-gradient(135deg, #FFF9E0, #FFF0B8);
+            border-color: #E8A800;
+            box-shadow: 0 5px 0 #FFE088;
+        }
+
+        .nota-info.amarillo strong { color: #A67600; }
+
+        .nota-info.azul {
+            background: linear-gradient(135deg, #E8F4FF, #C5E8FF);
+            border-color: #3A8DD4;
+            box-shadow: 0 5px 0 #A0D4FF;
+        }
+
+        .nota-info.azul strong { color: #1E5A8A; }
+
+        .nota-info.morado {
+            background: linear-gradient(135deg, #F0EBFF, #E0D5FF);
+            border-color: #6B4FD4;
+            box-shadow: 0 5px 0 #C5B8FF;
+        }
+
+        .nota-info.morado strong { color: #4A2FA8; }
+
+        .nota-info.verde {
+            background: linear-gradient(135deg, #E8FBEE, #D5F5E3);
+            border-color: #2EAE5E;
+            box-shadow: 0 5px 0 #B0EAC8;
+        }
+
+        .nota-info.verde strong { color: #1A6E3A; }
+
+        .texto-info {
+            background: #fff;
+            padding: 26px 32px;
+            border-radius: 25px;
+            margin-bottom: 22px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #5D4E60;
+            line-height: 1.75;
+            border: 4px solid #FFE088;
+            box-shadow: 0 5px 0 rgba(255, 200, 100, 0.3);
+        }
+
+        .texto-info strong { color: #E8A800; }
+
+        .texto-info .resaltado {
+            background: linear-gradient(135deg, #FFF9E0, #FFE088);
+            padding: 3px 10px;
+            border-radius: 10px;
+            color: #A67600;
+            font-weight: 800;
+        }
+
+        .texto-info .subtitulo-seccion {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3rem;
+            color: #E8A800;
+            margin-bottom: 15px;
+            display: block;
+            text-align: center;
+        }
+
+        .ilustracion-osito {
+            font-size: 5rem;
+            text-align: center;
+            display: block;
+            margin: 12px 0;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+            animation: iconFloat 3s infinite ease-in-out;
+        }
+
+        .grid-frases-osito {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .tarjeta-frase-osito {
+            background: #fff;
+            border: 4px solid #FFB3D9;
+            border-radius: 25px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 8px 0 #FF7AA8, 0 12px 25px rgba(255, 122, 168, 0.2);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .tarjeta-frase-osito:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 14px 0 #FF7AA8, 0 0 40px rgba(255, 122, 168, 0.5);
+            border-color: #5FD98E;
+        }
+
+        .tarjeta-frase-osito .icono-gigante {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 10px;
+            animation: iconFloat 2.5s infinite ease-in-out;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+        }
+
+        .tarjeta-frase-osito .titulo-tipo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1rem;
+            color: #FF7AA8;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 3px dashed #FFB3D9;
+            padding-bottom: 6px;
+        }
+
+        .tarjeta-frase-osito .frase-poqomam {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.15rem;
+            color: #6B4FD4;
+            display: block;
+            margin-bottom: 6px;
+            text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+        }
+
+        .tarjeta-frase-osito .frase-espanol {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            color: #5D4E60;
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px;
+            margin-top: 20px;
+        }
+
+        th {
+            color: white;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem;
+            padding: 20px 18px;
+            border-radius: 20px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+            letter-spacing: 1px;
+            text-align: left;
+        }
+
+        td {
+            background: #fff;
+            padding: 20px 22px;
+            font-weight: 700;
+            color: #5D4E60;
+            border-radius: 15px;
+            font-size: 1.15rem;
+            transition: all 0.25s;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        tbody tr { transition: transform 0.25s; }
+        tbody tr:hover { transform: translateX(8px); }
+
+        .arrow {
+            color: #FF7AA8;
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-align: center;
+            animation: flechaMueve 1.5s infinite;
+        }
+
+        @keyframes flechaMueve {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+
+        .input-nombre {
+            width: 100%;
+            padding: 22px;
+            margin-bottom: 30px;
+            border: 4px solid #FFB3D9;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 800;
+            outline: none;
+            text-align: center;
+            background: #FFF9FB;
+            box-shadow: 0 6px 0 #FF7AA8;
+            transition: all 0.3s;
+            color: #5D4E60;
+        }
+
+        .input-nombre:focus {
+            border-color: #C5E8FF;
+            box-shadow: 0 6px 0 #64B4FF, 0 0 25px rgba(100, 180, 255, 0.4);
+            transform: scale(1.02);
+        }
+
+        .input-nombre::placeholder { color: #B8A8BE; font-style: italic; }
+
+        .quiz-question {
+            background: #FFF9FB;
+            border-radius: 25px;
+            padding: 26px 30px;
+            margin-bottom: 22px;
+            text-align: left;
+            border: 4px solid #FFD6E8;
+            box-shadow: 0 5px 0 #FFB3D9;
+            transition: all 0.25s;
+            position: relative;
+        }
+
+        .quiz-question:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 0 #FFB3D9;
+        }
+
+        .quiz-question p {
+            font-family: 'Fredoka One', cursive;
+            color: #5D4E60;
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #fff;
+            padding: 16px 22px;
+            border-radius: 20px;
+            margin: 12px 0;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.15rem;
+            transition: all 0.25s;
+            border: 3px solid #E8E0EA;
+            color: #5D4E60;
+        }
+
+        .options label:hover {
+            background: linear-gradient(135deg, #FFD6E8, #FFB3D9);
+            color: #fff;
+            transform: translateX(10px) rotate(-1deg);
+            border-color: #FF7AA8;
+            box-shadow: 0 5px 0 #C44D79;
+        }
+
+        .options input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 28px; height: 28px;
+            border: 4px solid #FFB3D9;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            background: #fff;
+        }
+
+        .options input[type="radio"]:checked {
+            border-color: #5FD98E;
+            background: #5FD98E;
+            box-shadow: 0 0 15px #5FD98E;
+            transform: scale(1.2);
+        }
+
+        .options input[type="radio"]:checked::after {
+            content: "✓";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .options label:has(input[type="radio"]:checked) {
+            background: linear-gradient(135deg, #D5F5E3, #B0EAC8);
+            border-color: #5FD98E;
+            box-shadow: 0 5px 0 #2EAE5E;
+            transform: translateX(10px);
+            color: #1A6E3A;
+        }
+
+        .btn-enviar {
+            font-family: 'Fredoka One', cursive;
+            background: linear-gradient(135deg, #5FD98E, #2EAE5E);
+            color: white;
+            border: 5px solid #fff;
+            padding: 22px 45px;
+            font-size: 1.4rem;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+            margin: 35px auto 0 auto;
+            box-shadow: 0 9px 0 #1A6E3A;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+
+        .btn-enviar:hover {
+            transform: translateY(-5px) rotate(-1deg);
+            box-shadow: 0 14px 0 #1A6E3A;
+        }
+
+        .btn-enviar:active {
+            transform: translateY(5px);
+            box-shadow: 0 4px 0 #1A6E3A;
+        }
+
+        .modal-resultado {
+            background: linear-gradient(180deg, #fff 0%, #FFEAF2 100%);
+            border: 5px solid #FFB3D9;
+            box-shadow: 0 15px 0 #FF7AA8, 0 25px 50px rgba(255, 122, 168, 0.4);
+            text-align: center;
+            max-width: 800px;
+            padding: 70px 55px 55px;
+        }
+
+        .modal-resultado::before { content: "🎉"; }
+
+        .modal-resultado.ganador {
+            background: linear-gradient(180deg, #fff 0%, #E8FBEE 100%);
+            border-color: #B0EAC8;
+            box-shadow: 0 15px 0 #5FD98E, 0 25px 50px rgba(95, 217, 142, 0.4);
+        }
+
+        .modal-resultado.ganador::before { content: "🏆"; }
+
+        .modal-resultado.perdedor {
+            background: linear-gradient(180deg, #fff 0%, #FFEAF2 100%);
+            border-color: #FFB3D9;
+            box-shadow: 0 15px 0 #FF7AA8, 0 25px 50px rgba(255, 122, 168, 0.4);
+        }
+
+        .modal-resultado.perdedor::before { content: "💪"; }
+
+        .resultado-emoji {
+            font-size: 7rem;
+            display: block;
+            margin-bottom: 18px;
+            animation: bearJump 1.5s infinite ease-in-out;
+            filter: drop-shadow(0 8px 15px rgba(0,0,0,0.15));
+        }
+
+        .resultado-titulo-modal {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(2rem, 4.5vw, 2.8rem);
+            color: #5D4E60;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .resultado-subtitulo-modal {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #8B7E8F;
+            margin-bottom: 35px;
+            font-style: italic;
+        }
+
+        .resultado-punteo-caja {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFE088, #FFD166);
+            border: 5px solid #fff;
+            border-radius: 30px;
+            padding: 30px 70px;
+            margin: 18px 0 30px;
+            box-shadow: 0 8px 0 #E8A800, 0 12px 30px rgba(0,0,0,0.15);
+            animation: bearJump 2s infinite ease-in-out;
+        }
+
+        .resultado-punteo-caja .numero {
+            font-family: 'Fredoka One', cursive;
+            font-size: 5rem;
+            color: #fff;
+            line-height: 1;
+            text-shadow: 3px 3px 0 #E8A800;
+            display: block;
+        }
+
+        .resultado-punteo-caja .texto {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.15rem;
+            color: #fff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.15);
+            margin-top: 5px;
+            display: block;
+        }
+
+        .resultado-stats-modal {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .stat-caja-modal {
+            background: #fff;
+            border: 4px solid #B0EAC8;
+            border-radius: 25px;
+            padding: 22px 38px;
+            min-width: 160px;
+            box-shadow: 0 5px 0 #5FD98E;
+        }
+
+        .stat-caja-modal.errores {
+            border-color: #FFB3D9;
+            box-shadow: 0 5px 0 #FF7AA8;
+        }
+
+        .stat-caja-modal .stat-num {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.6rem;
+            color: #2EAE5E;
+            line-height: 1;
+        }
+
+        .stat-caja-modal.errores .stat-num { color: #FF7AA8; }
+
+        .stat-caja-modal .stat-label {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #8B7E8F;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+
+        .btn-cerrar-resultado {
+            font-family: 'Fredoka One', cursive;
+            background: linear-gradient(135deg, #FFB3D9, #FF7AA8);
+            color: white;
+            border: 5px solid #fff;
+            padding: 20px 45px;
+            font-size: 1.3rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #C44D79;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .btn-cerrar-resultado:hover {
+            transform: translateY(-4px) rotate(-1deg);
+            box-shadow: 0 12px 0 #C44D79;
+        }
+
+        .btn-cerrar-resultado:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #C44D79;
+        }
+
+        .modal-box::-webkit-scrollbar { width: 14px; }
+        .modal-box::-webkit-scrollbar-track { background: #F5F0F7; border-radius: 10px; }
+        .modal-box::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #FFB3D9, #FF7AA8);
+            border-radius: 10px;
+            border: 3px solid #fff;
+        }
+
+        /* ============================================================ */
+        /* ESTILOS PARA EL MODAL DE HOJAS PDF                            */
+        /* ============================================================ */
+
+        .hojas-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .hoja-wrapper {
+            background: linear-gradient(135deg, #E8FBEE, #D5F5E3);
+            border: 3px solid #5FD98E;
+            border-radius: 25px;
+            padding: 18px;
+            box-shadow: 0 10px 25px rgba(95, 217, 142, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hoja-wrapper::before {
+            content: "";
+            position: absolute;
+            top: -30px; left: -30px;
+            width: 140px; height: 140px;
+            background: radial-gradient(circle, rgba(255, 224, 136, 0.5), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hoja-wrapper::after {
+            content: "";
+            position: absolute;
+            bottom: -30px; right: -30px;
+            width: 140px; height: 140px;
+            background: radial-gradient(circle, rgba(255, 179, 217, 0.5), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hoja-wrapper h3 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.35rem;
+            color: #1A6E3A;
+            margin-bottom: 14px;
+            text-align: center;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hoja-acciones {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-pdf, .btn-print {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 15px;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            color: #fff;
+            transition: .2s ease;
+            font-family: 'Fredoka One', cursive;
+            letter-spacing: 1px;
+        }
+
+        .btn-pdf {
+            background: linear-gradient(135deg, #5FD98E, #2EAE5E);
+            box-shadow: 0 4px 0 #1A6E3A;
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #FFB3D9, #FF7AA8);
+            box-shadow: 0 4px 0 #C44D79;
+        }
+
+        .btn-pdf:hover { transform: translateY(-3px); box-shadow: 0 7px 0 #1A6E3A; }
+        .btn-print:hover { transform: translateY(-3px); box-shadow: 0 7px 0 #C44D79; }
+
+        .hoja-scroll {
+            overflow-x: auto;
+            background: #FFF9FB;
+            border-radius: 15px;
+            padding: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================================ */
+        /* ESTILOS DE LAS HOJAS DE EJERCICIOS (TAMAÑO CARTA VERTICAL)   */
+        /* ============================================================ */
+
+        .pdf-hoja {
+            width: 21.59cm;
+            min-height: 27.94cm;
+            padding: 1.5cm 1.8cm;
+            background: #FFFFFF;
+            font-family: 'Quicksand', 'Baloo 2', Arial, sans-serif;
+            color: #333333;
+            position: relative;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            margin: 0 auto;
+            border-radius: 12px;
+        }
+
+        .pdf-hoja-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #5FD98E;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+
+        .pdf-hoja-header .titulo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: #2EAE5E;
+            letter-spacing: 1px;
+        }
+
+        .pdf-hoja-header .info {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 0.85rem;
+            color: #777777;
+            text-align: right;
+            line-height: 1.4;
+        }
+
+        .pdf-hoja-header .info strong {
+            color: #2EAE5E;
+        }
+
+        .pdf-nombre-linea {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #444444;
+        }
+
+        .pdf-nombre-linea span {
+            white-space: nowrap;
+        }
+
+        .pdf-nombre-linea .linea {
+            flex: 1;
+            border-bottom: 2px solid #AAAAAA;
+            height: 1.4em;
+        }
+
+        .pdf-instrucciones {
+            background: #E8FBEE;
+            border-left: 6px solid #2EAE5E;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1A6E3A;
+            line-height: 1.5;
+        }
+
+        .pdf-ejercicio {
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            border: 2px solid #B0EAC8;
+            border-radius: 10px;
+            background: #FAFAFA;
+        }
+
+        .pdf-ejercicio .num {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1rem;
+            color: #2EAE5E;
+            margin-bottom: 6px;
+        }
+
+        .pdf-ejercicio .opciones {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-left: 12px;
+        }
+
+        .pdf-ejercicio .opciones .opcion {
+            font-size: 0.9rem;
+            color: #555555;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 3px 0;
+            line-height: 1.3;
+        }
+
+        .pdf-ejercicio .opciones .opcion .circulo {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #2EAE5E;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
+        .pdf-ejercicio .linea-escribir {
+            border-bottom: 2px dashed #AAAAAA;
+            height: 1.4em;
+            margin-top: 6px;
+            width: 100%;
+        }
+
+        .pdf-ejercicio .linea-escribir.corta { width: 60%; }
+        .pdf-ejercicio .linea-escribir.larga { width: 100%; }
+
+        .pdf-hoja-footer {
+            margin-top: auto;
+            border-top: 3px solid #B0EAC8;
+            padding-top: 8px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888888;
+            font-weight: 600;
+        }
+
+        .pdf-hoja-footer .pagina-num {
+            font-family: 'Fredoka One', cursive;
+            color: #2EAE5E;
+        }
+
+        /* Variaciones de color por hoja */
+        .pdf-hoja.hoja-1 .pdf-hoja-header .titulo { color: #FF7AA8; }
+        .pdf-hoja.hoja-1 .pdf-hoja-header { border-bottom-color: #FF7AA8; }
+        .pdf-hoja.hoja-1 .pdf-instrucciones { background: #FFEAF2; border-left-color: #FF7AA8; color: #C44D79; }
+        .pdf-hoja.hoja-1 .pdf-ejercicio { border-color: #FFD6E8; }
+        .pdf-hoja.hoja-1 .pdf-ejercicio .num { color: #FF7AA8; }
+        .pdf-hoja.hoja-1 .pdf-ejercicio .opciones .opcion .circulo { border-color: #FF7AA8; }
+
+        .pdf-hoja.hoja-2 .pdf-hoja-header .titulo { color: #E8A800; }
+        .pdf-hoja.hoja-2 .pdf-hoja-header { border-bottom-color: #E8A800; }
+        .pdf-hoja.hoja-2 .pdf-instrucciones { background: #FFF9E0; border-left-color: #E8A800; color: #A67600; }
+        .pdf-hoja.hoja-2 .pdf-ejercicio { border-color: #FFE088; }
+        .pdf-hoja.hoja-2 .pdf-ejercicio .num { color: #E8A800; }
+        .pdf-hoja.hoja-2 .pdf-ejercicio .opciones .opcion .circulo { border-color: #E8A800; }
+
+        .pdf-hoja.hoja-3 .pdf-hoja-header .titulo { color: #3A8DD4; }
+        .pdf-hoja.hoja-3 .pdf-hoja-header { border-bottom-color: #3A8DD4; }
+        .pdf-hoja.hoja-3 .pdf-instrucciones { background: #E8F4FF; border-left-color: #3A8DD4; color: #1E5A8A; }
+        .pdf-hoja.hoja-3 .pdf-ejercicio { border-color: #A0D4FF; }
+        .pdf-hoja.hoja-3 .pdf-ejercicio .num { color: #3A8DD4; }
+        .pdf-hoja.hoja-3 .pdf-ejercicio .opciones .opcion .circulo { border-color: #3A8DD4; }
+
+        .pdf-hoja.hoja-4 .pdf-hoja-header .titulo { color: #6B4FD4; }
+        .pdf-hoja.hoja-4 .pdf-hoja-header { border-bottom-color: #6B4FD4; }
+        .pdf-hoja.hoja-4 .pdf-instrucciones { background: #F0EBFF; border-left-color: #6B4FD4; color: #4A2FA8; }
+        .pdf-hoja.hoja-4 .pdf-ejercicio { border-color: #C5B8FF; }
+        .pdf-hoja.hoja-4 .pdf-ejercicio .num { color: #6B4FD4; }
+        .pdf-hoja.hoja-4 .pdf-ejercicio .opciones .opcion .circulo { border-color: #6B4FD4; }
+
+        .pdf-hoja.hoja-5 .pdf-hoja-header .titulo { color: #C62828; }
+        .pdf-hoja.hoja-5 .pdf-hoja-header { border-bottom-color: #C62828; }
+        .pdf-hoja.hoja-5 .pdf-instrucciones { background: #FFEBEE; border-left-color: #C62828; color: #B71C1C; }
+        .pdf-hoja.hoja-5 .pdf-ejercicio { border-color: #EF9A9A; }
+        .pdf-hoja.hoja-5 .pdf-ejercicio .num { color: #C62828; }
+        .pdf-hoja.hoja-5 .pdf-ejercicio .opciones .opcion .circulo { border-color: #C62828; }
+
+        .pdf-hoja.hoja-6 .pdf-hoja-header .titulo { color: #F57C00; }
+        .pdf-hoja.hoja-6 .pdf-hoja-header { border-bottom-color: #F57C00; }
+        .pdf-hoja.hoja-6 .pdf-instrucciones { background: #FFF8E1; border-left-color: #F57C00; color: #E65100; }
+        .pdf-hoja.hoja-6 .pdf-ejercicio { border-color: #FFD54F; }
+        .pdf-hoja.hoja-6 .pdf-ejercicio .num { color: #F57C00; }
+        .pdf-hoja.hoja-6 .pdf-ejercicio .opciones .opcion .circulo { border-color: #F57C00; }
+
+        .pdf-hoja.hoja-7 .pdf-hoja-header .titulo { color: #00695C; }
+        .pdf-hoja.hoja-7 .pdf-hoja-header { border-bottom-color: #00695C; }
+        .pdf-hoja.hoja-7 .pdf-instrucciones { background: #E0F2F1; border-left-color: #00695C; color: #004D40; }
+        .pdf-hoja.hoja-7 .pdf-ejercicio { border-color: #80CBC4; }
+        .pdf-hoja.hoja-7 .pdf-ejercicio .num { color: #00695C; }
+        .pdf-hoja.hoja-7 .pdf-ejercicio .opciones .opcion .circulo { border-color: #00695C; }
+
+        .pdf-hoja.hoja-8 .pdf-hoja-header .titulo { color: #AD1457; }
+        .pdf-hoja.hoja-8 .pdf-hoja-header { border-bottom-color: #AD1457; }
+        .pdf-hoja.hoja-8 .pdf-instrucciones { background: #FCE4EC; border-left-color: #AD1457; color: #880E4F; }
+        .pdf-hoja.hoja-8 .pdf-ejercicio { border-color: #F48FB1; }
+        .pdf-hoja.hoja-8 .pdf-ejercicio .num { color: #AD1457; }
+        .pdf-hoja.hoja-8 .pdf-ejercicio .opciones .opcion .circulo { border-color: #AD1457; }
+
+        .pdf-hoja.hoja-9 .pdf-hoja-header .titulo { color: #283593; }
+        .pdf-hoja.hoja-9 .pdf-hoja-header { border-bottom-color: #283593; }
+        .pdf-hoja.hoja-9 .pdf-instrucciones { background: #E8EAF6; border-left-color: #283593; color: #1A237E; }
+        .pdf-hoja.hoja-9 .pdf-ejercicio { border-color: #9FA8DA; }
+        .pdf-hoja.hoja-9 .pdf-ejercicio .num { color: #283593; }
+        .pdf-hoja.hoja-9 .pdf-ejercicio .opciones .opcion .circulo { border-color: #283593; }
+
+        .pdf-hoja.hoja-10 .pdf-hoja-header .titulo { color: #4E342E; }
+        .pdf-hoja.hoja-10 .pdf-hoja-header { border-bottom-color: #4E342E; }
+        .pdf-hoja.hoja-10 .pdf-instrucciones { background: #EFEBE9; border-left-color: #4E342E; color: #3E2723; }
+        .pdf-hoja.hoja-10 .pdf-ejercicio { border-color: #BCAAA4; }
+        .pdf-hoja.hoja-10 .pdf-ejercicio .num { color: #4E342E; }
+        .pdf-hoja.hoja-10 .pdf-ejercicio .opciones .opcion .circulo { border-color: #4E342E; }
+
+        @media (max-width: 1100px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+            .kid-card.card-pdf { grid-column: span 2; }
+        }
+
+        @media (max-width: 900px) {
+            .pdf-hoja { width: 100%; min-height: auto; padding: 14px; }
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 90px 12px 40px; }
+            .header-kids { padding: 35px 20px 25px; border-radius: 35px; }
+            .header-title { font-size: 1.5rem; }
+            .header-subtitle { font-size: 0.95rem; letter-spacing: 1px; }
+            .header-icons { font-size: 1.5rem; gap: 12px; }
+            .cards-grid { grid-template-columns: 1fr; gap: 18px; }
+            .kid-card { min-height: 270px; border-radius: 30px; }
+            .kid-card.card-pdf { grid-column: span 1; }
+            .card-icon { font-size: 3.5rem; }
+            .modal-box { padding: 55px 20px 35px; border-radius: 30px; }
+            .modal-title { font-size: 1.5rem; }
+            .close-btn { width: 52px; height: 52px; font-size: 28px; }
+            th { font-size: 0.95rem; padding: 14px 10px; }
+            td { font-size: 0.95rem; padding: 14px 12px; }
+            .quiz-question p { font-size: 1.05rem; }
+            .options label { font-size: 0.98rem; padding: 14px 16px; }
+            .btn-enviar { font-size: 1.05rem; padding: 17px 30px; }
+            .nota-info, .texto-info { font-size: 1rem; padding: 20px 22px; }
+            .resultado-emoji { font-size: 4.5rem; }
+            .resultado-titulo-modal { font-size: 1.6rem; }
+            .resultado-subtitulo-modal { font-size: 1.05rem; }
+            .resultado-punteo-caja { padding: 22px 50px; }
+            .resultado-punteo-caja .numero { font-size: 3.5rem; }
+            .stat-caja-modal { padding: 18px 25px; min-width: 130px; }
+            .stat-caja-modal .stat-num { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 15px; left: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 14px 24px; text-decoration: none; border-radius: 12px; font-family: Arial, sans-serif; font-weight: bold; font-size: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 25px rgba(255,87,34,0.7); border: 3px solid white; display: flex; align-items: center; gap: 8px;">
+        ⬅ 🏠 VOLVER AL MENÚ
+    </a>
+
+    <div class="cloud-bg cloud-1"></div>
+    <div class="cloud-bg cloud-2"></div>
+    <div class="cloud-bg cloud-3"></div>
+    <div class="cloud-bg cloud-4"></div>
+
+    <div class="emoji-flotante" style="top: 8%; left: 3%; animation-delay: 0s;">🎈</div>
+    <div class="emoji-flotante" style="top: 35%; right: 4%; animation-delay: 1.5s;">🌈</div>
+    <div class="emoji-flotante" style="bottom: 20%; left: 5%; animation-delay: 3s;">⭐</div>
+    <div class="emoji-flotante" style="top: 65%; right: 6%; animation-delay: 2s;">🎨</div>
+    <div class="emoji-flotante" style="top: 20%; left: 8%; animation-delay: 4s;">🐻</div>
+    <div class="emoji-flotante" style="bottom: 10%; right: 8%; animation-delay: 5s;">🧸</div>
+
+    <div class="container">
+        <div class="header-kids">
+            <h1 class="header-title">
+                <span class="header-title-emoji">🐻</span>
+                Conversaciones Formales
+                <span class="header-title-emoji">🎨</span>
+            </h1>
+            <p class="header-subtitle">✨ ¡Aprende Poqomam conversando! ✨</p>
+            <div class="header-icons">
+                <span>🐻</span>
+                <span>💬</span>
+                <span>🌈</span>
+                <span>🎈</span>
+                <span>⭐</span>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="kid-card card-5" onclick="abrirModal('modalRepaso')">
+                <div class="card-icon">📜</div>
+                <div class="card-title">💜 Repaso<br>Anterior</div>
+                <div class="card-badge">🌿 Lo que vimos antes ✨</div>
+                <div class="card-badge-num">N° 22</div>
+            </div>
+
+            <div class="kid-card card-1" onclick="abrirModal('modalEjemplos')">
+                <div class="card-icon">📚</div>
+                <div class="card-title">💖 Más<br>Ejemplos</div>
+                <div class="card-badge">📖 20 oraciones ✨</div>
+                <div class="card-badge-num">N° 22</div>
+            </div>
+
+            <div class="kid-card card-2" onclick="abrirModal('modalFormales')">
+                <div class="card-icon">💬</div>
+                <div class="card-title">💛 Conversación<br>Formal</div>
+                <div class="card-badge">📝 Emisor y receptor ✨</div>
+                <div class="card-badge-num">N° 22</div>
+            </div>
+
+            <div class="kid-card card-3" onclick="abrirModal('modalExtras')">
+                <div class="card-icon">🎈</div>
+                <div class="card-title">💙 Oraciones<br>Extras</div>
+                <div class="card-badge">🎉 5 oraciones más</div>
+                <div class="card-badge-num">N° 22</div>
+            </div>
+
+            <div class="kid-card card-4" onclick="abrirModal('modalEvaluacion')">
+                <div class="card-icon">🏆</div>
+                <div class="card-title">💚<br>Evaluación</div>
+                <div class="card-badge">🎯 10 preguntas ✨</div>
+                <div class="card-badge-num">N° 22</div>
+            </div>
+
+            <div class="kid-card card-pdf" onclick="abrirModalPDFs()">
+                <div class="card-icon">🎨</div>
+                <div class="card-title">🎨 Hojas de Ejercicios</div>
+                <div class="card-badge">📄 10 hojas PDF · Vista previa individual · Descarga e impresión por hoja ✨</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL REPASO ANTERIOR -->
+    <div id="modalRepaso" class="modal-overlay">
+        <div class="modal-box modal-repaso">
+            <button class="close-btn" onclick="cerrarModal('modalRepaso')">&times;</button>
+            <h2 class="modal-title">📜 Repaso de lo que se vio anteriormente 🌿</h2>
+
+            <span class="ilustracion-osito">🌻🌸🌺</span>
+
+            <div class="nota-info morado">
+                💡 <strong>Página 21:</strong> En la página anterior visitamos el <strong>Jardín Mágico Poqomam</strong> 🌳 donde estudiamos 20 frases en Poqomam con su traducción al español.
+            </div>
+
+            <div class="nota-info morado" style="text-align: center;">
+                <strong>✨ Frases que aprendimos en el Jardín 🌻</strong>
+            </div>
+
+            <div class="grid-frases-osito">
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">😊👋</span>
+                    <div class="titulo-tipo">😊 SALUDO</div>
+                    <span class="frase-poqomam">qayo' n qe wilkat</span>
+                    <span class="frase-espanol">¿Cómo estás?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🙋‍♂️❓</span>
+                    <div class="titulo-tipo">🙋‍♂️ IDENTIDAD</div>
+                    <span class="frase-poqomam">anyo' hat awe</span>
+                    <span class="frase-espanol">¿Quién eres/es usted?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🏷️✨</span>
+                    <div class="titulo-tipo">🏷️ NOMBRE</div>
+                    <span class="frase-poqomam">qayo' a b'e</span>
+                    <span class="frase-espanol">¿Cómo te llamas?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🛒📍</span>
+                    <div class="titulo-tipo">🛒 LUGAR</div>
+                    <span class="frase-poqomam">ahyo' wile ma' k'ay'al</span>
+                    <span class="frase-espanol">¿Dónde está el mercado?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">👩‍👧⏰</span>
+                    <div class="titulo-tipo">👩‍👧 TIEMPO</div>
+                    <span class="frase-poqomam">jaruj n ru chale a tuut</span>
+                    <span class="frase-espanol">¿Cuándo vendrá tu mamá?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🏠🛑</span>
+                    <div class="titulo-tipo">🏠 "KU" (HASTA)</div>
+                    <span class="frase-poqomam">ku ahyo' wile a paat</span>
+                    <span class="frase-espanol">¿Hasta dónde queda tu casa?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🚶‍♀️🛑</span>
+                    <div class="titulo-tipo">🚶‍♀️ "KU" (HASTA)</div>
+                    <span class="frase-poqomam">ku ahyo' n koje</span>
+                    <span class="frase-espanol">¿Hasta dónde iremos?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🥑💰</span>
+                    <div class="titulo-tipo">🥑 CANTIDAD</div>
+                    <span class="frase-poqomam">jarob' tzaq ma' k'iix</span>
+                    <span class="frase-espanol">¿Cuánto cuesta el güisquil?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🗣️🎓</span>
+                    <div class="titulo-tipo">🗣️ APRENDIZAJE</div>
+                    <span class="frase-poqomam">qayo' n qe xa k'am ti chal ti q'ore pam q'oral</span>
+                    <span class="frase-espanol">¿Cómo aprendiste a hablar en poqomam?</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EJEMPLOS -->
+    <div id="modalEjemplos" class="modal-overlay">
+        <div class="modal-box modal-ejemplos">
+            <button class="close-btn" onclick="cerrarModal('modalEjemplos')">&times;</button>
+            <h2 class="modal-title">💖 Más Ejemplos 📚</h2>
+
+            <span class="ilustracion-osito">🐻📚✨</span>
+
+            <div class="nota-info">
+                💡 <strong>cha mulki ko na cham:</strong> Es muy necesario que conozcas frases básicas para hacer preguntas en una entrevista. 📝
+            </div>
+
+            <div class="grid-frases-osito">
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">😊👤</span>
+                    <div class="titulo-tipo">😊 PERSONA</div>
+                    <span class="frase-poqomam">kayo' nke winaq</span>
+                    <span class="frase-espanol">¿Cómo está la persona?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">👨‍🏫❓</span>
+                    <div class="titulo-tipo">👨‍🏫 PROFESOR</div>
+                    <span class="frase-poqomam">anyo' k'uhtanel</span>
+                    <span class="frase-espanol">¿Quién es el profesor?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🏠📍</span>
+                    <div class="titulo-tipo">🏠 CASA</div>
+                    <span class="frase-poqomam">ahyo' paat</span>
+                    <span class="frase-espanol">¿Dónde está la casa?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">📖💰</span>
+                    <div class="titulo-tipo">📖 LIBRO</div>
+                    <span class="frase-poqomam">jarob' juuj</span>
+                    <span class="frase-espanol">¿Cuánto cuesta el libro?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">👵⏰</span>
+                    <div class="titulo-tipo">👵 ABUELA</div>
+                    <span class="frase-poqomam">jaruj nanit</span>
+                    <span class="frase-espanol">¿Cuándo viene la abuela?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🐱❓</span>
+                    <div class="titulo-tipo">🐱 GATO</div>
+                    <span class="frase-poqomam">anyo' miix</span>
+                    <span class="frase-espanol">¿Quién es el gato?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">👦📍</span>
+                    <div class="titulo-tipo">👦 NIÑO</div>
+                    <span class="frase-poqomam">ahyo' k'oson</span>
+                    <span class="frase-espanol">¿Dónde está el niño?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🥑💰</span>
+                    <div class="titulo-tipo">🥑 GÜISQUIL</div>
+                    <span class="frase-poqomam">jarob' k'iix</span>
+                    <span class="frase-espanol">¿Cuánto cuesta el güisquil?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🛒📍</span>
+                    <div class="titulo-tipo">🛒 MERCADO</div>
+                    <span class="frase-poqomam">ahyo' k'ay'al</span>
+                    <span class="frase-espanol">¿Dónde está el mercado?</span>
+                </div>
+            </div>
+
+            <div class="nota-info" style="margin-top: 25px; text-align: center;">
+                <strong>📖 Tabla completa de las 20 oraciones 🌟</strong>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>🇬🇹 Español</th>
+                        <th style="width: 80px;"></th>
+                        <th>🎯 Poqomam</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>❓ ¿Cómo está la persona?</td><td class="arrow">➔</td><td>kayo' nke winaq</td></tr>
+                    <tr><td>👤 ¿Quién es el profesor?</td><td class="arrow">➔</td><td>anyo' k'uhtanel</td></tr>
+                    <tr><td>🏠 ¿Dónde está la casa?</td><td class="arrow">➔</td><td>ahyo' paat</td></tr>
+                    <tr><td>📖 ¿Cuánto cuesta el libro?</td><td class="arrow">➔</td><td>jarob' juuj</td></tr>
+                    <tr><td>👵 ¿Cuándo viene la abuela?</td><td class="arrow">➔</td><td>jaruj nanit</td></tr>
+                    <tr><td>😊 ¿Por qué está alegre?</td><td class="arrow">➔</td><td>qaj'um sa'el sa'el</td></tr>
+                    <tr><td>🪑 ¿Para qué la silla?</td><td class="arrow">➔</td><td>qamaj b'ach</td></tr>
+                    <tr><td>🏘️ ¿Hasta dónde la aldea?</td><td class="arrow">➔</td><td>ku ahyo' paqom</td></tr>
+                    <tr><td>🐔 ¿Cómo está la gallina?</td><td class="arrow">➔</td><td>kayo' nke ak'ach</td></tr>
+                    <tr><td>🐱 ¿Quién es el gato?</td><td class="arrow">➔</td><td>anyo' miix</td></tr>
+                    <tr><td>👦 ¿Dónde está el niño?</td><td class="arrow">➔</td><td>ahyo' k'oson</td></tr>
+                    <tr><td>🥑 ¿Cuánto cuesta el güisquil?</td><td class="arrow">➔</td><td>jarob' k'iix</td></tr>
+                    <tr><td>👴 ¿Cuándo llega el abuelo?</td><td class="arrow">➔</td><td>jaruj tatit</td></tr>
+                    <tr><td>🐂 ¿Por qué el toro?</td><td class="arrow">➔</td><td>qaj'um tarah</td></tr>
+                    <tr><td>💧 ¿Para qué el agua?</td><td class="arrow">➔</td><td>qamaj haa'</td></tr>
+                    <tr><td>⛰️ ¿Hasta dónde el cerro?</td><td class="arrow">➔</td><td>ku ahyo' yuuq'</td></tr>
+                    <tr><td>👩 ¿Cómo está la mujer?</td><td class="arrow">➔</td><td>kayo' nke ixaaq</td></tr>
+                    <tr><td>👦 ¿Quién es el niño?</td><td class="arrow">➔</td><td>anyo' k'oson</td></tr>
+                    <tr><td>🛒 ¿Dónde está el mercado?</td><td class="arrow">➔</td><td>ahyo' k'ay'al</td></tr>
+                    <tr><td>🥑 ¿Cuánto cuesta el güisquil?</td><td class="arrow">➔</td><td>jarob' k'iix</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL FORMALES -->
+    <div id="modalFormales" class="modal-overlay">
+        <div class="modal-box modal-formales">
+            <button class="close-btn" onclick="cerrarModal('modalFormales')">&times;</button>
+            <h2 class="modal-title">💬 Conversaciones Formales 📜</h2>
+
+            <span class="ilustracion-osito">🐻💬🌟</span>
+
+            <div class="nota-info amarillo">
+                📌 <strong>Recuerda:</strong> Conversación es una actividad comunicativa oral en la que dos o más personas se alternan (cambian) los papeles de emisor y receptor y negocian el sentido de los enunciados. 🗣️
+            </div>
+
+            <div class="texto-info">
+                🌟 Esta lección será muy emocionante, ya que conversaremos entre dos y más personas haciendo uso de preguntas para darle respuesta. ✨
+            </div>
+
+            <div class="texto-info" style="border-color: #FFB3D9; box-shadow: 0 5px 0 rgba(255, 179, 217, 0.3);">
+                <span class="subtitulo-seccion">🗣️ Emisor y Receptor 👂</span>
+                <p style="text-align: center; margin-top: 15px;">
+                    <span class="resaltado" style="background: linear-gradient(135deg, #FFEAF2, #FFB3D9); color: #C44D79;">📢 Emisor:</span> Es quien envía el mensaje (habla).<br>
+                    <span class="resaltado" style="background: linear-gradient(135deg, #E8F4FF, #A0D4FF); color: #1E5A8A; margin-top: 10px; display: inline-block;">👂 Receptor:</span> Es quien recibe el mensaje (escucha).
+                </p>
+            </div>
+
+            <div class="nota-info">
+                💡 <strong>cha mulki ko na cham:</strong> Es muy necesario que conozcas frases básicas para hacer preguntas en una entrevista. 📝
+            </div>
+
+            <div class="grid-frases-osito">
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">😊👋</span>
+                    <div class="titulo-tipo">😊 SALUDO</div>
+                    <span class="frase-poqomam">qayo' n qe wilkat</span>
+                    <span class="frase-espanol">¿Cómo estás?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">👧❓</span>
+                    <div class="titulo-tipo">👧 IDENTIDAD</div>
+                    <span class="frase-poqomam">anyo' reh</span>
+                    <span class="frase-espanol">¿Quién es ella?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">👨⏰</span>
+                    <div class="titulo-tipo">👨 TIEMPO</div>
+                    <span class="frase-poqomam">jaruj n ru chale a taat</span>
+                    <span class="frase-espanol">¿Cuándo vendrá tu padre?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🏠📍</span>
+                    <div class="titulo-tipo">🏠 LUGAR</div>
+                    <span class="frase-poqomam">ahyo' wile a paat</span>
+                    <span class="frase-espanol">¿Dónde está tu casa?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🛑📍</span>
+                    <div class="titulo-tipo">🛑 "KU" (HASTA)</div>
+                    <span class="frase-poqomam">ku ahyo' wile a paat</span>
+                    <span class="frase-espanol">¿Hasta dónde queda tu casa?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🥚💰</span>
+                    <div class="titulo-tipo">🥚 CANTIDAD</div>
+                    <span class="frase-poqomam">jarob' tzaq ma' malaj</span>
+                    <span class="frase-espanol">¿Cuánto cuesta el huevo?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🍋🍽️</span>
+                    <div class="titulo-tipo">🍋 PREFERENCIA</div>
+                    <span class="frase-poqomam">La tij ma' limon</span>
+                    <span class="frase-espanol">¿Te gusta el limón? (¿Comes el limón?)</span>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>🇬🇹 Español</th>
+                        <th style="width: 80px;"></th>
+                        <th>🎯 Poqomam</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>😊 ¿Cómo estás?</td><td class="arrow">➔</td><td>qayo' n qe wilkat</td></tr>
+                    <tr><td>👧 ¿Quién es ella?</td><td class="arrow">➔</td><td>anyo' reh</td></tr>
+                    <tr><td>👨 ¿Cuándo vendrá tu padre?</td><td class="arrow">➔</td><td>jaruj n ru chale a taat</td></tr>
+                    <tr><td>🏠 ¿Dónde está tu casa?</td><td class="arrow">➔</td><td>ahyo' wile a paat</td></tr>
+                    <tr><td>🛑 ¿Hasta dónde queda tu casa?</td><td class="arrow">➔</td><td>ku ahyo' wile a paat</td></tr>
+                    <tr><td>🥚 ¿Cuánto cuesta el huevo?</td><td class="arrow">➔</td><td>jarob' tzaq ma' malaj</td></tr>
+                    <tr><td>🍋 ¿Te gusta el limón?</td><td class="arrow">➔</td><td>La tij ma' limon</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL EXTRAS -->
+    <div id="modalExtras" class="modal-overlay">
+        <div class="modal-box modal-extras">
+            <button class="close-btn" onclick="cerrarModal('modalExtras')">&times;</button>
+            <h2 class="modal-title">💙 Oraciones Extras 🎈</h2>
+
+            <span class="ilustracion-osito">🐻🎈⭐</span>
+
+            <div class="nota-info azul">
+                🎉 <strong>Oraciones extras:</strong> Practica estas frases adicionales para aprender más palabras en Poqomam. 🌟
+            </div>
+
+            <div class="grid-frases-osito">
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🍽️❓</span>
+                    <div class="titulo-tipo">🍽️ COMER</div>
+                    <span class="frase-poqomam">qamaj tij</span>
+                    <span class="frase-espanol">¿Para qué comer?</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">💧✨</span>
+                    <div class="titulo-tipo">💧 AGUA</div>
+                    <span class="frase-poqomam">haa'</span>
+                    <span class="frase-espanol">Agua</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">☀️🌟</span>
+                    <div class="titulo-tipo">☀️ SOL</div>
+                    <span class="frase-poqomam">turee' q'ij</span>
+                    <span class="frase-espanol">Hoy sol</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🎵✨</span>
+                    <div class="titulo-tipo">🎵 MÚSICA</div>
+                    <span class="frase-poqomam">xojob'</span>
+                    <span class="frase-espanol">Música</span>
+                </div>
+                <div class="tarjeta-frase-osito">
+                    <span class="icono-gigante">🌙❓</span>
+                    <div class="titulo-tipo">🌙 DORMIR</div>
+                    <span class="frase-poqomam">kayo' nke war</span>
+                    <span class="frase-espanol">¿Cómo dormir?</span>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>🇬🇹 Español</th>
+                        <th style="width: 80px;"></th>
+                        <th>🎯 Poqomam</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>🍽️ ¿Para qué comer?</td><td class="arrow">➔</td><td>qamaj tij</td></tr>
+                    <tr><td>💧 Agua</td><td class="arrow">➔</td><td>haa'</td></tr>
+                    <tr><td>☀️ Hoy sol</td><td class="arrow">➔</td><td>turee' q'ij</td></tr>
+                    <tr><td>🎵 Música</td><td class="arrow">➔</td><td>xojob'</td></tr>
+                    <tr><td>🌙 ¿Cómo dormir?</td><td class="arrow">➔</td><td>kayo' nke war</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL EVALUACIÓN -->
+    <div id="modalEvaluacion" class="modal-overlay">
+        <div class="modal-box modal-evaluacion">
+            <button class="close-btn" onclick="cerrarModal('modalEvaluacion')">&times;</button>
+            <h2 class="modal-title">🏆 Evaluación - 10 Preguntas 🏆</h2>
+
+            <span class="ilustracion-osito">🐻🏆🎯</span>
+
+            <p style="text-align:center; font-size:1.25rem; font-weight:700; color:#2EAE5E; margin-bottom:30px;">✏️ Escribe tu nombre y responde las preguntas 🌟</p>
+
+            <input type="text" id="nombreEstudiante" class="input-nombre" placeholder="✏️ Escribe tu Nombre Aquí..." required>
+
+            <form id="quizForm">
+                <div class="quiz-question">
+                    <p>1️⃣ 😊 ¿Cómo se dice "¿Cómo estás?"</p>
+                    <div class="options">
+                        <label><input type="radio" name="p1" value="correcta"> ✅ qayo' n qe wilkat</label>
+                        <label><input type="radio" name="p1" value="incorrecta"> 👤 anyo' hat awe</label>
+                        <label><input type="radio" name="p1" value="incorrecta"> 🏠 ahyo' wile a paat</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>2️⃣ 👧 ¿Cómo se dice "¿Quién es ella?"</p>
+                    <div class="options">
+                        <label><input type="radio" name="p2" value="incorrecta"> 🏡 anyo' hat awe</label>
+                        <label><input type="radio" name="p2" value="correcta"> ✅ anyo' reh</label>
+                        <label><input type="radio" name="p2" value="incorrecta"> 👡 anyo' k'uhtanel</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>3️⃣ 👨 ¿Qué significa "jaruj n ru chale a taat"?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p3" value="incorrecta"> 👤 ¿Quién es tu padre?</label>
+                        <label><input type="radio" name="p3" value="incorrecta"> 😊 ¿Cómo está tu padre?</label>
+                        <label><input type="radio" name="p3" value="correcta"> ✅ ¿Cuándo vendrá tu padre?</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>4️⃣ 🏠 ¿Cómo se dice "¿Dónde está tu casa?"</p>
+                    <div class="options">
+                        <label><input type="radio" name="p4" value="correcta"> ✅ ahyo' wile a paat</label>
+                        <label><input type="radio" name="p4" value="incorrecta"> 🐦 jarob' tzaq ma' malaj</label>
+                        <label><input type="radio" name="p4" value="incorrecta"> 👩 ku ahyo' wile a paat</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>5️⃣ 🛑 ¿Qué significa "ku ahyo' wile a paat"?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p5" value="correcta"> ✅ ¿Hasta dónde queda tu casa?</label>
+                        <label><input type="radio" name="p5" value="incorrecta"> 👦 ¿Dónde estás?</label>
+                        <label><input type="radio" name="p5" value="incorrecta"> 🚶 ¿Hasta dónde vas?</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>6️⃣ 🥚 ¿Cómo se dice "¿Cuánto cuesta el huevo?"</p>
+                    <div class="options">
+                        <label><input type="radio" name="p6" value="incorrecta"> 🌧️ jaruj n ru chale a taat</label>
+                        <label><input type="radio" name="p6" value="correcta"> ✅ jarob' tzaq ma' malaj</label>
+                        <label><input type="radio" name="p6" value="incorrecta"> 🚶 qaj'um</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>7️⃣ 🍋 ¿Qué significa "La tij ma' limon"?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p7" value="incorrecta"> 🧭 ¿Hacia dónde vas?</label>
+                        <label><input type="radio" name="p7" value="incorrecta"> 👡 ¿Dónde tu sandalia?</label>
+                        <label><input type="radio" name="p7" value="correcta"> ✅ ¿Te gusta el limón? (¿Comes el limón?)</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>8️⃣ 👧 ¿Cómo se dice "¿Quién es ella?"</p>
+                    <div class="options">
+                        <label><input type="radio" name="p8" value="correcta"> ✅ anyo' reh</label>
+                        <label><input type="radio" name="p8" value="incorrecta"> 🐔 kayo' nke ak'ach</label>
+                        <label><input type="radio" name="p8" value="incorrecta"> 🐦 jarob' ch'eet</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>9️⃣ 🏠 ¿Qué significa "ahyo' wile a paat"?</p>
+                    <div class="options">
+                        <label><input type="radio" name="p9" value="incorrecta"> 🚶 ¿Por qué?</label>
+                        <label><input type="radio" name="p9" value="correcta"> ✅ ¿Dónde está tu casa?</label>
+                        <label><input type="radio" name="p9" value="incorrecta"> 🍽️ ¿Qué comer?</label>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <p>🔟 👨 ¿Cómo se dice "¿Cuándo vendrá tu padre?"</p>
+                    <div class="options">
+                        <label><input type="radio" name="p10" value="incorrecta"> 🏠 ahyo' wile a paat</label>
+                        <label><input type="radio" name="p10" value="incorrecta"> 🏡 ku ahyo' wile a paat</label>
+                        <label><input type="radio" name="p10" value="correcta"> ✅ jaruj n ru chale a taat</label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-enviar" onclick="evaluarQuiz()">🚀 ¡Terminar el Quiz! ⭐</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL RESULTADO -->
+    <div id="modalResultado" class="modal-overlay">
+        <div class="modal-box modal-resultado" id="modalResultadoBox">
+            <button class="close-btn" onclick="cerrarModal('modalResultado')">&times;</button>
+
+            <span class="resultado-emoji" id="resultadoEmoji">🎉</span>
+
+            <h2 class="resultado-titulo-modal" id="resultadoTitulo">¡Excelente!</h2>
+            <p class="resultado-subtitulo-modal" id="resultadoSubtitulo">¡Sigue así!</p>
+
+            <div class="resultado-punteo-caja">
+                <span class="numero" id="resultadoPunteo">0</span>
+                <span class="texto">de 10 puntos</span>
+            </div>
+
+            <div class="resultado-stats-modal">
+                <div class="stat-caja-modal">
+                    <div class="stat-num" id="statAciertos">0</div>
+                    <div class="stat-label">⭐ Aciertos</div>
+                </div>
+                <div class="stat-caja-modal errores">
+                    <div class="stat-num" id="statErrores">0</div>
+                    <div class="stat-label">💔 Errores</div>
+                </div>
+            </div>
+
+            <button class="btn-cerrar-resultado" onclick="cerrarTodo()">
+                🌟 ¡Gracias por jugar! 🌟
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL HOJAS PDF -->
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-box modal-pdf">
+            <button class="close-btn" onclick="cerrarModal('modalPDFs')">&times;</button>
+            <h2 class="modal-title">🎨 Hojas de Ejercicios Poqomam 🐻</h2>
+
+            <div class="nota-info verde" style="text-align: center;">
+                🐻 <strong>¡Hola amiguito!</strong> Aquí tienes <strong>10 hojas de ejercicios</strong> para practicar las conversaciones formales en Poqomam. Cada hoja se puede <strong>descargar en PDF</strong> o <strong>imprimir</strong> individualmente. 🌟
+            </div>
+
+            <div class="hojas-lista" id="hojasLista"></div>
+            <button class="btn-cerrar-resultado" style="margin-top:25px; display:block; margin-left:auto; margin-right:auto;" onclick="cerrarModal('modalPDFs')">✖️ Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        const particulas = ['⭐', '🌟', '✨', '💖', '🎈', '🌸', '🦋', '🌺'];
+        let ultimoTiempo = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            const ahora = Date.now();
+            if (ahora - ultimoTiempo < 180) return;
+            ultimoTiempo = ahora;
+            const p = document.createElement('div');
+            p.className = 'mouse-particle';
+            p.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+            p.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+            p.style.fontSize = (Math.random() * 10 + 18) + 'px';
+            p.textContent = particulas[Math.floor(Math.random() * particulas.length)];
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1400);
+        });
+
+        function abrirModal(id) {
+            document.getElementById(id).classList.add('active');
+            const colorsMap = {
+                'modalRepaso': ['#C5B8FF', '#9B7DFF', '#E0D5FF'],
+                'modalEjemplos': ['#FFB3D9', '#FF7AA8', '#FFD6E8'],
+                'modalFormales': ['#FFE088', '#FFC850', '#FFF0B8'],
+                'modalExtras': ['#A0D4FF', '#64B4FF', '#C5E8FF'],
+                'modalEvaluacion': ['#B0EAC8', '#5FD98E', '#D5F5E3']
+            };
+            if (id !== 'modalPDFs') {
+                confetti({
+                    particleCount: 80,
+                    spread: 100,
+                    origin: { y: 0.3 },
+                    colors: colorsMap[id] || ['#FFB3D9', '#FFE088', '#A0D4FF', '#B0EAC8'],
+                    shapes: ['circle', 'star']
+                });
+            }
+        }
+
+        function cerrarModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        async function evaluarQuiz() {
+            const nombre = document.getElementById('nombreEstudiante').value.trim();
+            if (!nombre) {
+                alert('🎨 ¡Hola! ✏️ Escribe tu nombre para saber de quién es el puntaje. 🌟');
+                return;
+            }
+
+            let aciertos = 0;
+            let errores = 0;
+
+            for (let i = 1; i <= 10; i++) {
+                const opciones = document.getElementsByName('p' + i);
+                let respondida = false;
+                for (const opcion of opciones) {
+                    if (opcion.checked) {
+                        respondida = true;
+                        if (opcion.value === 'correcta') {
+                            aciertos += 1;
+                        } else {
+                            errores++;
+                        }
+                    }
+                }
+                if (!respondida) {
+                    errores++;
+                }
+            }
+
+            cerrarModal('modalEvaluacion');
+            mostrarModalResultado(aciertos, errores);
+            enviarResultado(nombre, aciertos, errores);
+        }
+
+        function mostrarModalResultado(aciertos, errores) {
+            const modalResultado = document.getElementById('modalResultado');
+            const modalBox = document.getElementById('modalResultadoBox');
+            const emoji = document.getElementById('resultadoEmoji');
+            const titulo = document.getElementById('resultadoTitulo');
+            const subtitulo = document.getElementById('resultadoSubtitulo');
+
+            if (aciertos === 10) {
+                emoji.textContent = '🏆';
+                titulo.textContent = '¡PERFECTO!';
+                subtitulo.textContent = '¡Eres una estrella del Poqomam! ⭐';
+                modalBox.className = 'modal-box modal-resultado ganador';
+                lanzarConfetiGrande();
+            } else if (aciertos >= 8) {
+                emoji.textContent = '🎉';
+                titulo.textContent = '¡Excelente Trabajo!';
+                subtitulo.textContent = '¡Casi perfecto, sigue brillando! ✨';
+                modalBox.className = 'modal-box modal-resultado ganador';
+                lanzarConfetiGrande();
+            } else if (aciertos >= 6) {
+                emoji.textContent = '😊';
+                titulo.textContent = '¡Muy Bien!';
+                subtitulo.textContent = '¡Vas por buen camino, sigue practicando! 🌟';
+                modalBox.className = 'modal-box modal-resultado';
+                confetti({
+                    particleCount: 80,
+                    spread: 90,
+                    origin: { y: 0.5 },
+                    colors: ['#FFB3D9', '#FFE088', '#A0D4FF', '#B0EAC8']
+                });
+            } else if (aciertos >= 4) {
+                emoji.textContent = '💪';
+                titulo.textContent = '¡Buen Intento!';
+                subtitulo.textContent = '¡Con un poco más de práctica lo lograrás! 🌱';
+                modalBox.className = 'modal-box modal-resultado';
+            } else {
+                emoji.textContent = '🌱';
+                titulo.textContent = '¡Sigue Intentando!';
+                subtitulo.textContent = '¡Cada intento te hace mejor, tú puedes! 💚';
+                modalBox.className = 'modal-box modal-resultado perdedor';
+            }
+
+            document.getElementById('resultadoPunteo').textContent = aciertos;
+            document.getElementById('statAciertos').textContent = aciertos;
+            document.getElementById('statErrores').textContent = errores;
+
+            modalResultado.classList.add('active');
+        }
+
+        function lanzarConfetiGrande() {
+            confetti({
+                particleCount: 200,
+                spread: 130,
+                origin: { y: 0.5 },
+                colors: ['#FFB3D9', '#FFE088', '#A0D4FF', '#B0EAC8', '#FFD6E8']
+            });
+            setTimeout(() => {
+                confetti({
+                    particleCount: 150,
+                    angle: 60,
+                    spread: 80,
+                    origin: { x: 0, y: 0.6 },
+                    colors: ['#FFB3D9', '#FFE088', '#A0D4FF']
+                });
+                confetti({
+                    particleCount: 150,
+                    angle: 120,
+                    spread: 80,
+                    origin: { x: 1, y: 0.6 },
+                    colors: ['#B0EAC8', '#FFD6E8', '#A0D4FF']
+                });
+            }, 300);
+        }
+
+        async function enviarResultado(nombre, aciertos, errores) {
+            try {
+                await fetch('/api/QuizRespuestas', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        nombre_estudiante: nombre,
+                        punteo_total: aciertos,
+                        errores: errores
+                    })
+                });
+                console.log('✅ Resultado guardado');
+            } catch (error) {
+                console.log('ℹ️ El resultado se guardará cuando haya conexión');
+            }
+        }
+
+        function cerrarTodo() {
+            cerrarModal('modalResultado');
+            cerrarModal('modalEvaluacion');
+            document.getElementById('nombreEstudiante').value = '';
+            document.getElementById('quizForm').reset();
+        }
+
+        /* ============================================================ */
+        /* GENERADORES DE LAS 10 HOJAS DE EJERCICIOS PDF                */
+        /* ============================================================ */
+
+        function hoja1() {
+            return `
+            <div class="pdf-hoja-header">
+                <div class="titulo">🐻 Hoja 1: Frases Básicas</div>
+                <div class="info"><strong>Poqomam</strong><br>Página 22 · Conversaciones Formales</div>
+            </div>
+            <div class="pdf-nombre-linea">
+                <span>✏️ Nombre:</span>
+                <div class="linea"></div>
+                <span>📅 Fecha:</span>
+                <div class="linea" style="max-width:150px;"></div>
+            </div>
+            <div class="pdf-instrucciones">📌 Instrucciones: Escribe en la línea el significado en español de cada frase en Poqomam.</div>
+
+            <div class="pdf-ejercicio">
+                <div class="num">1. qayo' n qe wilkat</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">2. anyo' reh</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">3. jaruj n ru chale a taat</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">4. ahyo' wile a paat</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">5. jarob' tzaq ma' malaj</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+
+            <div class="pdf-hoja-footer"><span class="pagina-num">Hoja 1 de 10</span> · Conversaciones Formales Poqomam · Frases Básicas 🐻</div>`;
+        }
+
+        function hoja2() {
+            return `
+            <div class="pdf-hoja-header">
+                <div class="titulo">🎈 Hoja 2: Vocabulario</div>
+                <div class="info"><strong>Poqomam</strong><br>Página 22 · Conversaciones Formales</div>
+            </div>
+            <div class="pdf-nombre-linea">
+                <span>✏️ Nombre:</span>
+                <div class="linea"></div>
+                <span>📅 Fecha:</span>
+                <div class="linea" style="max-width:150px;"></div>
+            </div>
+            <div class="pdf-instrucciones">📌 Instrucciones: Relaciona cada palabra en Poqomam con su significado en español. Escribe la letra correcta en el círculo.</div>
+
+            <div class="pdf-ejercicio">
+                <div class="num">1. paat</div>
+                <div class="opciones">
+                    <div class="opcion"><span class="circulo"></span> a) mamá</div>
+                    <div class="opcion"><span class="circulo"></span> b) casa</div>
+                    <div class="opcion"><span class="circulo"></span> c) gato</div>
+                </div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">2. tuut</div>
+                <div class="opciones">
+                    <div class="opcion"><span class="circulo"></span> a) mamá</div>
+                    <div class="opcion"><span class="circulo"></span> b) papá</div>
+                    <div class="opcion"><span class="circulo"></span> c) abuela</div>
+                </div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">3. taat</div>
+                <div class="opciones">
+                    <div class="opcion"><span class="circulo"></span> a) abuelo</div>
+                    <div class="opcion"><span class="circulo"></span> b) papá</div>
+                    <div class="opcion"><span class="circulo"></span> c) hermano</div>
+                </div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">4. malaj</div>
+                <div class="opciones">
+                    <div class="opcion"><span class="circulo"></span> a) huevo</div>
+                    <div class="opcion"><span class="circulo"></span> b) libro</div>
+                    <div class="opcion"><span class="circulo"></span> c) agua</div>
+                </div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">5. limon</div>
+                <div class="opciones">
+                    <div class="opcion"><span class="circulo"></span> a) limón</div>
+                    <div class="opcion"><span class="circulo"></span> b) naranja</div>
+                    <div class="opcion"><span class="circulo"></span> c) sandía</div>
+                </div>
+            </div>
+
+            <div class="pdf-hoja-footer"><span class="pagina-num">Hoja 2 de 10</span> · Conversaciones Formales Poqomam · Vocabulario 🎈</div>`;
+        }
+
+        function hoja3() {
+            return `
+            <div class="pdf-hoja-header">
+                <div class="titulo">🌟 Hoja 3: Adverbios Interrogativos</div>
+                <div class="info"><strong>Poqomam</strong><br>Página 22 · Conversaciones Formales</div>
+            </div>
+            <div class="pdf-nombre-linea">
+                <span>✏️ Nombre:</span>
+                <div class="linea"></div>
+                <span>📅 Fecha:</span>
+                <div class="linea" style="max-width:150px;"></div>
+            </div>
+            <div class="pdf-instrucciones">📌 Instrucciones: Escribe el adverbio interrogativo en Poqomam que corresponda a cada significado.</div>
+
+            <div class="pdf-ejercicio">
+                <div class="num">1. ¿Cómo?</div>
+                <div class="linea-escribir corta"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">2. ¿Quién?</div>
+                <div class="linea-escribir corta"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">3. ¿Dónde?</div>
+                <div class="linea-escribir corta"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">4. ¿Por qué?</div>
+                <div class="linea-escribir corta"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">5. ¿Para qué?</div>
+                <div class="linea-escribir corta"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">6. ¿Cuánto?</div>
+                <div class="linea-escribir corta"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">7. ¿Cuándo?</div>
+                <div class="linea-escribir corta"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">8. ¿Hasta?</div>
+                <div class="linea-escribir corta"></div>
+            </div>
+
+            <div class="pdf-hoja-footer"><span class="pagina-num">Hoja 3 de 10</span> · Conversaciones Formales Poqomam · Adverbios 🌟</div>`;
+        }
+
+        function hoja4() {
+            return `
+            <div class="pdf-hoja-header">
+                <div class="titulo">💬 Hoja 4: Completar Frases</div>
+                <div class="info"><strong>Poqomam</strong><br>Página 22 · Conversaciones Formales</div>
+            </div>
+            <div class="pdf-nombre-linea">
+                <span>✏️ Nombre:</span>
+                <div class="linea"></div>
+                <span>📅 Fecha:</span>
+                <div class="linea" style="max-width:150px;"></div>
+            </div>
+            <div class="pdf-instrucciones">📌 Instrucciones: Completa cada frase con el adverbio interrogativo correcto.</div>
+
+            <div class="pdf-ejercicio">
+                <div class="num">1. ¿____ n qe wilkat? (¿Cómo estás?)</div>
+                <div class="linea-escribir corta"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">2. ¿____ reh? (¿Quién es ella?)</div>
+                <div class="linea-escribir corta"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">3. ¿____ wile a paat? (¿Dónde está tu casa?)</div>
+                <div class="linea-escribir corta"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">4. ¿____ n ru chale a taat? (¿Cuándo vendrá tu padre?)</div>
+                <div class="linea-escribir corta"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">5. ¿____ tzaq ma' malaj? (¿Cuánto cuesta el huevo?)</div>
+                <div class="linea-escribir corta"></div>
+            </div>
+
+            <div class="pdf-hoja-footer"><span class="pagina-num">Hoja 4 de 10</span> · Conversaciones Formales Poqomam · Completar 💬</div>`;
+        }
+
+        function hoja5() {
+            return `
+            <div class="pdf-hoja-header">
+                <div class="titulo">🎨 Hoja 5: Verdadero o Falso</div>
+                <div class="info"><strong>Poqomam</strong><br>Página 22 · Conversaciones Formales</div>
+            </div>
+            <div class="pdf-nombre-linea">
+                <span>✏️ Nombre:</span>
+                <div class="linea"></div>
+                <span>📅 Fecha:</span>
+                <div class="linea" style="max-width:150px;"></div>
+            </div>
+            <div class="pdf-instrucciones">📌 Instrucciones: Escribe "V" si es verdadero o "F" si es falso en el círculo.</div>
+
+            <div class="pdf-ejercicio">
+                <div class="num">1. "qayo' n qe wilkat" significa "¿Cómo estás?".</div>
+                <div class="opciones">
+                    <div class="opcion"><span class="circulo"></span> V</div>
+                    <div class="opcion"><span class="circulo"></span> F</div>
+                </div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">2. "anyo' reh" significa "¿Quién es ella?".</div>
+                <div class="opciones">
+                    <div class="opcion"><span class="circulo"></span> V</div>
+                    <div class="opcion"><span class="circulo"></span> F</div>
+                </div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">3. La preposición "hasta" se dice "ku" en Poqomam.</div>
+                <div class="opciones">
+                    <div class="opcion"><span class="circulo"></span> V</div>
+                    <div class="opcion"><span class="circulo"></span> F</div>
+                </div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">4. "jarob'" significa "¿cuánto?".</div>
+                <div class="opciones">
+                    <div class="opcion"><span class="circulo"></span> V</div>
+                    <div class="opcion"><span class="circulo"></span> F</div>
+                </div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">5. "tuut" significa "papá".</div>
+                <div class="opciones">
+                    <div class="opcion"><span class="circulo"></span> V</div>
+                    <div class="opcion"><span class="circulo"></span> F</div>
+                </div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">6. "La tij ma' limon" significa "¿Te gusta el limón?".</div>
+                <div class="opciones">
+                    <div class="opcion"><span class="circulo"></span> V</div>
+                    <div class="opcion"><span class="circulo"></span> F</div>
+                </div>
+            </div>
+
+            <div class="pdf-hoja-footer"><span class="pagina-num">Hoja 5 de 10</span> · Conversaciones Formales Poqomam · V o F 🎨</div>`;
+        }
+
+        function hoja6() {
+            return `
+            <div class="pdf-hoja-header">
+                <div class="titulo">🌈 Hoja 6: Traducción</div>
+                <div class="info"><strong>Poqomam</strong><br>Página 22 · Conversaciones Formales</div>
+            </div>
+            <div class="pdf-nombre-linea">
+                <span>✏️ Nombre:</span>
+                <div class="linea"></div>
+                <span>📅 Fecha:</span>
+                <div class="linea" style="max-width:150px;"></div>
+            </div>
+            <div class="pdf-instrucciones">📌 Instrucciones: Traduce las siguientes frases al español o al Poqomam según corresponda.</div>
+
+            <div class="pdf-ejercicio">
+                <div class="num">1. anyo' reh</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">2. ¿Dónde está tu casa?</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">3. jaruj n ru chale a taat</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">4. ¿Cuánto cuesta el huevo?</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">5. ku ahyo' wile a paat</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+
+            <div class="pdf-hoja-footer"><span class="pagina-num">Hoja 6 de 10</span> · Conversaciones Formales Poqomam · Traducción 🌈</div>`;
+        }
+
+        function hoja7() {
+            return `
+            <div class="pdf-hoja-header">
+                <div class="titulo">🎈 Hoja 7: Construir Frases</div>
+                <div class="info"><strong>Poqomam</strong><br>Página 22 · Conversaciones Formales</div>
+            </div>
+            <div class="pdf-nombre-linea">
+                <span>✏️ Nombre:</span>
+                <div class="linea"></div>
+                <span>📅 Fecha:</span>
+                <div class="linea" style="max-width:150px;"></div>
+            </div>
+            <div class="pdf-instrucciones">📌 Instrucciones: Ordena las palabras para formar una frase correcta en Poqomam. Escribe la frase completa en la línea.</div>
+
+            <div class="pdf-ejercicio">
+                <div class="num">1. wilkat / n / qayo' / qe</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">2. reh / anyo'</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">3. taat / chale / ru / n / jaruj / a</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">4. paat / wile / a / ahyo'</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">5. malaj / ma' / tzaq / jarob'</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+
+            <div class="pdf-hoja-footer"><span class="pagina-num">Hoja 7 de 10</span> · Conversaciones Formales Poqomam · Construir 🎈</div>`;
+        }
+
+        function hoja8() {
+            return `
+            <div class="pdf-hoja-header">
+                <div class="titulo">⭐ Hoja 8: Une con Línea</div>
+                <div class="info"><strong>Poqomam</strong><br>Página 22 · Conversaciones Formales</div>
+            </div>
+            <div class="pdf-nombre-linea">
+                <span>✏️ Nombre:</span>
+                <div class="linea"></div>
+                <span>📅 Fecha:</span>
+                <div class="linea" style="max-width:150px;"></div>
+            </div>
+            <div class="pdf-instrucciones">📌 Instrucciones: Une con una línea cada frase en Poqomam con su significado en español.</div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 10px;">
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                    <div style="background: #FFEAF2; border: 2px solid #FF7AA8; border-radius: 10px; padding: 12px; font-weight: 700;">1. qayo' n qe wilkat</div>
+                    <div style="background: #FFEAF2; border: 2px solid #FF7AA8; border-radius: 10px; padding: 12px; font-weight: 700;">2. anyo' reh</div>
+                    <div style="background: #FFEAF2; border: 2px solid #FF7AA8; border-radius: 10px; padding: 12px; font-weight: 700;">3. ahyo' wile a paat</div>
+                    <div style="background: #FFEAF2; border: 2px solid #FF7AA8; border-radius: 10px; padding: 12px; font-weight: 700;">4. jaruj n ru chale a taat</div>
+                    <div style="background: #FFEAF2; border: 2px solid #FF7AA8; border-radius: 10px; padding: 12px; font-weight: 700;">5. jarob' tzaq ma' malaj</div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                    <div style="background: #FFF9E0; border: 2px solid #E8A800; border-radius: 10px; padding: 12px; font-weight: 700;">A. ¿Cuándo vendrá tu padre?</div>
+                    <div style="background: #FFF9E0; border: 2px solid #E8A800; border-radius: 10px; padding: 12px; font-weight: 700;">B. ¿Cómo estás?</div>
+                    <div style="background: #FFF9E0; border: 2px solid #E8A800; border-radius: 10px; padding: 12px; font-weight: 700;">C. ¿Cuánto cuesta el huevo?</div>
+                    <div style="background: #FFF9E0; border: 2px solid #E8A800; border-radius: 10px; padding: 12px; font-weight: 700;">D. ¿Quién es ella?</div>
+                    <div style="background: #FFF9E0; border: 2px solid #E8A800; border-radius: 10px; padding: 12px; font-weight: 700;">E. ¿Dónde está tu casa?</div>
+                </div>
+            </div>
+
+            <div class="pdf-hoja-footer"><span class="pagina-num">Hoja 8 de 10</span> · Conversaciones Formales Poqomam · Unir ⭐</div>`;
+        }
+
+        function hoja9() {
+            return `
+            <div class="pdf-hoja-header">
+                <div class="titulo">🌟 Hoja 9: Sopa de Letras</div>
+                <div class="info"><strong>Poqomam</strong><br>Página 22 · Conversaciones Formales</div>
+            </div>
+            <div class="pdf-nombre-linea">
+                <span>✏️ Nombre:</span>
+                <div class="linea"></div>
+                <span>📅 Fecha:</span>
+                <div class="linea" style="max-width:150px;"></div>
+            </div>
+            <div class="pdf-instrucciones">📌 Instrucciones: Encuentra las siguientes palabras en la sopa de letras y enciérralas.</div>
+
+            <div style="background: #FAFAFA; border: 3px solid #2EAE5E; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+                <div style="font-family: 'Courier New', monospace; font-size: 1.2rem; font-weight: 900; letter-spacing: 12px; text-align: center; line-height: 2.2;">
+                    P A A T Q A Y O<br>
+                    T U U T A N Y O<br>
+                    T A A T J A R U<br>
+                    M A L A J K U A<br>
+                    L I M O N A H Y<br>
+                    A K A C H Q A M<br>
+                    W I N A Q J A R
+                </div>
+            </div>
+
+            <div class="pdf-ejercicio">
+                <div class="num">📝 Palabras a buscar:</div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; font-weight: 700;">
+                    <div>paat (casa)</div>
+                    <div>tuut (mamá)</div>
+                    <div>taat (papá)</div>
+                    <div>malaj (huevo)</div>
+                    <div>limon (limón)</div>
+                    <div>qayo' (cómo)</div>
+                    <div>anyo' (quién)</div>
+                    <div>ahyo' (dónde)</div>
+                    <div>jaruj (cuándo)</div>
+                </div>
+            </div>
+
+            <div class="pdf-hoja-footer"><span class="pagina-num">Hoja 9 de 10</span> · Conversaciones Formales Poqomam · Sopa 🌟</div>`;
+        }
+
+        function hoja10() {
+            return `
+            <div class="pdf-hoja-header">
+                <div class="titulo">🎨 Hoja 10: Repaso Final</div>
+                <div class="info"><strong>Poqomam</strong><br>Página 22 · Conversaciones Formales</div>
+            </div>
+            <div class="pdf-nombre-linea">
+                <span>✏️ Nombre:</span>
+                <div class="linea"></div>
+                <span>📅 Fecha:</span>
+                <div class="linea" style="max-width:150px;"></div>
+            </div>
+            <div class="pdf-instrucciones">📌 Instrucciones: Responde las siguientes preguntas de repaso general.</div>
+
+            <div class="pdf-ejercicio">
+                <div class="num">1. Escribe 3 adverbios interrogativos en Poqomam con su significado:</div>
+                <div class="linea-escribir larga"></div>
+                <div class="linea-escribir larga"></div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">2. ¿Qué significa "qayo' n qe wilkat"?</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">3. Traduce al Poqomam: "¿Dónde está tu casa?"</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">4. Traduce al Poqomam: "¿Cuándo vendrá tu padre?"</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">5. Traduce al Poqomam: "¿Cuánto cuesta el huevo?"</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+            <div class="pdf-ejercicio">
+                <div class="num">6. ¿Qué significa la preposición "ku" en Poqomam?</div>
+                <div class="linea-escribir larga"></div>
+            </div>
+
+            <div class="pdf-hoja-footer"><span class="pagina-num">Hoja 10 de 10</span> · Conversaciones Formales Poqomam · Repaso 🎨</div>`;
+        }
+
+        const generadores = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+
+        const titulosHojas = {
+            1: "Frases Básicas",
+            2: "Vocabulario",
+            3: "Adverbios Interrogativos",
+            4: "Completar Frases",
+            5: "Verdadero o Falso",
+            6: "Traducción",
+            7: "Construir Frases",
+            8: "Une con Línea",
+            9: "Sopa de Letras",
+            10: "Repaso Final"
+        };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `<h3>🐻 Hoja ${i} · ${titulosHojas[i]} 🎨</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll"><div class="pdf-hoja hoja-${i}" id="hojaCarta${i}">${generadores[i]()}</div></div>`;
+                cont.appendChild(wrapper);
+            }
+            document.getElementById("modalPDFs").classList.add("active");
+        }
+
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_Poqomam_ConversacionesFormales.pdf";
+
+            const opciones = {
+                margin: 0,
+                filename: nombre,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#FFFFFF', scrollY: 0, scrollX: 0 },
+                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opciones).from(el).save().then(() => {
+                confetti({
+                    particleCount: 80,
+                    spread: 90,
+                    origin: { y: 0.5 },
+                    colors: ['#5FD98E', '#FFB3D9', '#FFE088', '#A0D4FF']
+                });
+            });
+        }
+
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const ventana = window.open('', '', 'width=900,height=1200');
+            ventana.document.write('<html><head><title>Hoja ' + n + ' - Conversaciones Formales Poqomam</title>');
+            ventana.document.write('<style>');
+            ventana.document.write(Array.from(document.styleSheets).map(s => { try { return Array.from(s.cssRules).map(r => r.cssText).join(''); } catch(e){ return ''; } }).join(''));
+            ventana.document.write('body { margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; background: #FFF; }');
+            ventana.document.write('.pdf-hoja { box-shadow: none; margin: 0 auto; }');
+            ventana.document.write('</style>');
+            ventana.document.write('</head><body>');
+            ventana.document.write(el.outerHTML);
+            ventana.document.write('</body></html>');
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); }, 500);
+        }
+    </script>
+</body>
+</html>

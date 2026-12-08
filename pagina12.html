@@ -1,0 +1,898 @@
+﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎡 Parque de Diversiones Poqomam - Oraciones Completas 🎢</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rye&family=Bungee&family=Baloo+2:wght@700;800&family=Fredoka:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root { --sky-top: #ff6b9d; --sky-mid: #ff9f68; --sky-bottom: #ffd166; --ferris-blue: #118ab2; --ferris-purple: #7026b9; --ferris-pink: #ec4899; --ferris-green: #06d6a0; --ferris-yellow: #ffd60a; --ferris-orange: #fb923c; --ferris-red: #ef4444; --wood: #8b4513; --wood-dark: #5c2e0a; --ticket-cream: #fef3c7; --ticket-red: #dc2626; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { overflow-x: hidden; }
+        body { font-family: 'Baloo 2', 'Fredoka', sans-serif; background: linear-gradient(180deg, #ff6b9d 0%, #ff9f68 25%, #ffd166 50%, #ffb84d 65%, #c76b2c 85%, #7a3d1f 100%); min-height: 100vh; color: #fff; display: flex; flex-direction: column; align-items: center; padding: 30px 20px; position: relative; overflow-x: hidden; }
+        body::after { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 20px; background: repeating-linear-gradient(90deg, #ef4444 0px, #ef4444 15px, #ffd60a 15px, #ffd60a 30px, #06d6a0 30px, #06d6a0 45px, #118ab2 45px, #118ab2 60px, #7026b9 60px, #7026b9 75px, #ec4899 75px, #ec4899 90px); box-shadow: 0 3px 10px rgba(0,0,0,0.4); z-index: 100; }
+        .park-bg { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+        .ferris-wheel { position: absolute; font-size: 6rem; animation: ferrisSpin 15s infinite linear; filter: drop-shadow(0 0 20px rgba(255, 214, 10, 0.6)); opacity: 0.85; }
+        @keyframes ferrisSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .carousel-icon { position: absolute; font-size: 4rem; animation: carouselBounce 3s infinite ease-in-out; opacity: 0.8; }
+        @keyframes carouselBounce { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-15px) rotate(5deg); } }
+        .park-balloon { position: absolute; bottom: -100px; font-size: 2.8rem; animation: balloonRise linear infinite; opacity: 0.9; }
+        @keyframes balloonRise { 0% { transform: translateY(0) rotate(-5deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-110vh) rotate(5deg); opacity: 0; } }
+        .fair-star { position: absolute; font-size: 1.5rem; animation: starTwinkle 1.5s infinite ease-in-out; }
+        @keyframes starTwinkle { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.5; } 50% { transform: scale(1.4) rotate(180deg); opacity: 1; } }
+        .candy { position: absolute; font-size: 2rem; animation: candyFloat 5s infinite ease-in-out; opacity: 0.85; }
+        @keyframes candyFloat { 0%, 100% { transform: translateY(0) rotate(-10deg); } 50% { transform: translateY(-20px) rotate(10deg); } }
+        .park-particle { position: fixed; pointer-events: none; font-size: 1.5rem; z-index: 9999; animation: particleFly 1.3s forwards ease-out; }
+        @keyframes particleFly { 0% { opacity: 1; } 100% { opacity: 0; transform: scale(0.2) translateY(-80px) rotate(360deg); } }
+        .container { width: 100%; max-width: 1000px; z-index: 5; position: relative; display: flex; flex-direction: column; gap: 35px; align-items: center; padding-top: 20px; }
+        .park-header { position: relative; background: linear-gradient(135deg, #7026b9 0%, #118ab2 50%, #06d6a0 100%); border: 6px solid #fff; border-radius: 30px; padding: 30px 45px; width: 100%; box-shadow: 0 15px 0 var(--wood-dark), 0 0 0 5px var(--ferris-yellow), 0 25px 60px rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: center; }
+        .park-header::before { content: "💡 💡 💡 💡 💡 💡 💡 💡 💡 💡"; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); font-size: 0.9rem; letter-spacing: 8px; }
+        .header-content h1 { font-family: 'Bungee', cursive; font-size: clamp(1.5rem, 3.5vw, 2.4rem); letter-spacing: 2px; color: #fff; text-shadow: 3px 3px 0 #7026b9, -2px -2px 0 #7026b9, 5px 5px 15px rgba(0, 0, 0, 0.5); }
+        .header-content p { font-family: 'Rye', cursive; font-size: 1.1rem; color: var(--ferris-yellow); letter-spacing: 3px; margin-top: 8px; }
+        .header-mascot { font-size: 5rem; cursor: pointer; animation: mascotBounce 3s infinite ease-in-out; transition: transform 0.3s; }
+        .header-mascot:hover { transform: scale(1.25) rotate(-12deg); }
+        @keyframes mascotBounce { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-15px) rotate(8deg); } }
+        .tickets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; width: 100%; padding: 15px; }
+        .ticket-card { position: relative; padding: 50px 25px 40px; text-align: center; cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: #1e293b; background: var(--ticket-cream); border-radius: 12px; box-shadow: 0 15px 0 rgba(0, 0, 0, 0.3), 0 20px 40px rgba(0, 0, 0, 0.3); }
+        .ticket-card::before { content: "★ ADMIT ONE ★"; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-family: 'Bungee', cursive; font-size: 0.75rem; letter-spacing: 2px; color: var(--ticket-red); background: var(--ferris-yellow); padding: 4px 12px; border-radius: 4px; box-shadow: 0 3px 0 var(--ferris-orange); }
+        .ticket-1 { border: 4px dashed var(--ferris-blue); }
+        .ticket-2 { border: 4px dashed var(--ferris-pink); }
+        .ticket-3 { border: 4px dashed var(--ferris-green); }
+        .ticket-4 { border: 4px dashed var(--ferris-orange); }
+        .ticket-5 { border: 4px dashed var(--ferris-purple); }
+        .ticket-card:hover { transform: translateY(-15px) scale(1.05) rotate(-2deg); box-shadow: 0 25px 0 rgba(0, 0, 0, 0.3), 0 30px 60px rgba(0, 0, 0, 0.4); }
+        .ticket-icon { font-size: 4rem; margin-bottom: 15px; display: inline-block; }
+        .ticket-card h3 { font-family: 'Bungee', cursive; font-size: 1.15rem; letter-spacing: 1px; color: var(--ferris-purple); margin-bottom: 8px; }
+        .ticket-card p { font-family: 'Baloo 2', sans-serif; font-size: 0.9rem; font-weight: 700; color: #6b4c7a; background: rgba(255, 255, 255, 0.7); padding: 4px 12px; border-radius: 15px; display: inline-block; border: 2px dashed var(--ticket-red); }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(20, 10, 40, 0.92); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-content { position: relative; background: linear-gradient(180deg, #fff8e1 0%, #ffeaa7 100%); border: 10px solid #fff; border-radius: 20px; padding: 60px 45px 45px; width: 95%; max-width: 95%; max-height: 92vh; overflow-y: auto; color: #3d2d52; box-shadow: 0 0 0 5px var(--ferris-red), 0 0 0 10px var(--ferris-yellow); text-align: left; }
+        .close-btn { position: absolute; top: 15px; right: 15px; background: var(--ferris-red); border: 3px solid #fff; color: #fff; font-size: 1.5rem; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 0 #7f1d1d; z-index: 5; font-weight: 800; }
+        .modal-title { font-family: 'Bungee', cursive; font-size: clamp(1.4rem, 3vw, 2rem); color: #fff; text-align: center; margin-bottom: 30px; letter-spacing: 2px; padding: 15px 30px; background: linear-gradient(135deg, var(--ferris-purple), var(--ferris-pink)); border: 4px solid #fff; border-radius: 15px; display: inline-block; position: relative; left: 50%; transform: translateX(-50%); box-shadow: 0 6px 0 var(--ferris-purple); }
+        .info-panel { background: #fff; border: 3px solid var(--ferris-yellow); border-radius: 15px; padding: 22px 25px; font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px; color: #3d2d52; font-weight: 600; box-shadow: 0 6px 0 var(--ferris-orange); }
+        .btn-park { width: 100%; background: linear-gradient(180deg, var(--ferris-green) 0%, #059669 100%); color: #fff; border: 4px solid #fff; border-radius: 15px; padding: 18px; font-family: 'Bungee', cursive; font-size: 1.2rem; letter-spacing: 3px; cursor: pointer; margin-top: 20px; box-shadow: 0 8px 0 #047857; transition: all 0.2s; }
+        .btn-park:hover { transform: translateY(-4px); box-shadow: 0 12px 0 #047857; }
+        .btn-park.pink { background: linear-gradient(180deg, var(--ferris-pink) 0%, #be185d 100%); box-shadow: 0 8px 0 #831843; }
+        .custom-input, .custom-select { width: 100%; padding: 15px 20px; border-radius: 12px; border: 3px solid var(--ferris-purple); background: #fff; color: #3d2d52; font-size: 1.05rem; font-weight: 700; font-family: 'Baloo 2', sans-serif; margin-top: 8px; outline: none; }
+        .question-box { background: linear-gradient(135deg, #fff 0%, #fff8e1 100%); padding: 20px 22px 20px 70px; border-radius: 15px; margin-bottom: 15px; border: 3px solid var(--ferris-yellow); box-shadow: 0 5px 0 var(--ferris-orange); position: relative; }
+        .question-box::before { content: "🎟️"; position: absolute; top: 50%; left: 15px; transform: translateY(-50%); width: 45px; height: 45px; background: linear-gradient(135deg, var(--ferris-pink), var(--ferris-purple)); color: #fff; border: 3px solid #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .question-box p { font-size: 1.1rem; font-weight: 700; color: #3d2d52; margin-bottom: 8px; }
+
+        /* ============================================================ */
+        /* 🎡 HOJAS DE EJERCICIOS PDF - ESTILO FERIA / PARQUE           */
+        /* ============================================================ */
+        .modal-pdf-container { max-width: 95% !important; background: #2a1f3d !important; border-color: #FFD60A !important; }
+        .hojas-lista { display: flex; flex-direction: column; gap: 24px; }
+        .hoja-wrapper {
+            background: linear-gradient(180deg, #7026b9, #118ab2);
+            border: 5px solid #FFD60A;
+            border-radius: 15px;
+            padding: 18px;
+            box-shadow: 0 0 0 4px #8b4513, 0 0 0 8px #5c2e0a, 0 15px 30px rgba(0,0,0,0.7);
+            position: relative;
+        }
+        .hoja-wrapper::before { content: "🎡 🎢 🎠 🎪 🎈"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #2a1f3d; padding: 0 12px; color: #FFD60A; font-size: 14px; letter-spacing: 6px; }
+        .hoja-wrapper h3 {
+            font-family: 'Bungee', cursive;
+            font-size: 20px;
+            color: #FFD60A;
+            margin-bottom: 14px;
+            text-align: center;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 0 #5c2e0a;
+        }
+        .hoja-acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+        .btn-pdf, .btn-print {
+            padding: 10px 20px; border: 3px solid #FFD60A;
+            border-radius: 10px; font-weight: 800; font-size: 13px;
+            cursor: pointer; transition: .2s ease;
+            font-family: 'Bungee', cursive;
+            letter-spacing: 2px;
+        }
+        .btn-pdf { background: linear-gradient(180deg, #ef4444, #991b1b); color: #FFD60A; }
+        .btn-print { background: linear-gradient(180deg, #06d6a0, #047857); color: #fff; }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); box-shadow: 0 5px 12px rgba(255,214,10,0.5); }
+        .hoja-scroll { overflow-x: auto; background: #2a1f3d; border-radius: 10px; padding: 14px; border: 3px solid #8b4513; }
+
+        /* 👇 HOJA CARTA CON ALTURA FIJA EXACTA (NO SE DESBORDA) */
+        .hoja-carta {
+            width: 21.59cm;
+            height: 27.94cm;
+            max-height: 27.94cm;
+            overflow: hidden;
+            background: #FFF8E1;
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(255,214,10,0.15), transparent 40%),
+                radial-gradient(circle at 90% 20%, rgba(236,72,153,0.10), transparent 40%),
+                radial-gradient(circle at 50% 95%, rgba(112,38,185,0.10), transparent 40%),
+                repeating-linear-gradient(90deg, transparent 0px, transparent 30px, rgba(255,214,10,0.08) 30px, rgba(255,214,10,0.08) 32px);
+            color: #3d2d52;
+            padding: 0.8cm 0.9cm;
+            margin: 0 auto;
+            font-family: 'Baloo 2', sans-serif;
+            box-sizing: border-box;
+            border: 6px solid #FFD60A;
+            outline: 3px solid #8b4513;
+            outline-offset: -6px;
+            border-radius: 15px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+        .hoja-carta::before {
+            content: "🎡 🎢 🎠 🎪 🎈 🎟️";
+            position: absolute;
+            top: 8px; left: 50%;
+            transform: translateX(-50%);
+            color: #7026b9;
+            font-size: 15px;
+            letter-spacing: 10px;
+        }
+
+        .hoja-carta .hoja-header {
+            background: linear-gradient(135deg, #7026b9, #ec4899);
+            border: 3px solid #fff;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            margin-top: 10px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            box-shadow: 0 5px 0 #5c0d24;
+        }
+        .hoja-carta .hoja-header::before {
+            content: "★ ADMIT ONE ★";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FFD60A;
+            color: #dc2626;
+            font-family: 'Bungee', cursive;
+            font-size: 10px;
+            letter-spacing: 2px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            border: 2px solid #fff;
+            box-shadow: 0 3px 0 #b45309;
+        }
+        .hoja-carta .hoja-header h1 {
+            font-family: 'Bungee', cursive;
+            font-size: 18px;
+            color: #fff;
+            margin: 4px 0 2px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 #7026b9;
+        }
+        .hoja-carta .hoja-header .subtitulo {
+            font-family: 'Rye', cursive;
+            font-size: 12px;
+            color: #FFD60A;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+        .hoja-carta .hoja-datos {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            font-size: 11px; color: #FFD60A; font-weight: 700;
+            margin-top: 6px; gap: 6px;
+            font-family: 'Baloo 2', sans-serif;
+            border-top: 1px dashed #FFD60A;
+            padding-top: 6px;
+        }
+        .hoja-carta .hoja-datos .linea {
+            display: inline-block;
+            border-bottom: 1px solid #FFD60A;
+            min-width: 80px;
+            margin-left: 4px;
+            height: 12px;
+        }
+        .hoja-carta .hoja-instruccion {
+            background: linear-gradient(180deg, #fff, #fff8e1);
+            border-left: 6px solid #ec4899;
+            border-right: 6px solid #ec4899;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12px;
+            color: #3d2d52;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+            font-family: 'Baloo 2', sans-serif;
+            box-shadow: 0 3px 0 #b45309;
+        }
+        .hoja-carta .hoja-instruccion::before { content: "🎟️ "; color: #7026b9; }
+        .hoja-carta .hoja-instruccion::after { content: " 🎟️"; color: #7026b9; }
+
+        .hoja-carta .hoja-seccion { margin-bottom: 10px; flex: 1 1 auto; }
+        .hoja-carta .hoja-seccion h3 {
+            font-family: 'Bungee', cursive;
+            font-size: 12px;
+            color: #fff;
+            background: linear-gradient(135deg, #7026b9, #ec4899);
+            border: 2px solid #FFD60A;
+            padding: 5px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            box-shadow: 0 3px 0 #5c2e0a;
+        }
+
+        .hoja-carta .hoja-pregunta {
+            font-size: 13px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            background: linear-gradient(180deg, #fff, #fff8e1);
+            border: 2px solid #FFD60A;
+            border-left: 6px solid #7026b9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-family: 'Baloo 2', sans-serif;
+            box-shadow: 0 3px 0 #b45309;
+        }
+        .hoja-carta .hoja-pregunta .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #FFD60A, #b45309);
+            color: #3d2d52;
+            width: 28px; height: 28px;
+            text-align: center; border-radius: 50%;
+            font-weight: 900; font-size: 13px; flex-shrink: 0;
+            font-family: 'Bungee', cursive;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 0 #5c2e0a;
+        }
+        .hoja-carta .hoja-pregunta .emoji-p { font-size: 20px; flex-shrink: 0; }
+        .hoja-carta .hoja-pregunta strong { color: #7026b9; font-size: 13px; font-weight: 800; }
+        .hoja-carta .hoja-pregunta .poq {
+            font-family: 'Special Elite', monospace;
+            color: #ec4899;
+            font-size: 13px;
+            font-weight: 700;
+            background: rgba(255,214,10,0.25);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 2px dashed #FFD60A;
+        }
+        .hoja-carta .hoja-linea {
+            border-bottom: 2px dotted #7026b9;
+            height: 22px;
+            margin: 4px 0 4px 32px;
+        }
+
+        /* Montaña rusa */
+        .montana-box { background: linear-gradient(180deg, #fff, #fff8e1); border: 2px solid #FFD60A; border-radius: 12px; padding: 8px; margin-bottom: 8px; box-shadow: 0 3px 0 #b45309; }
+        .montana-box .montana-titulo { background: linear-gradient(135deg, #7026b9, #ec4899); color: #FFD60A; font-family: 'Bungee', cursive; font-size: 11px; letter-spacing: 1px; padding: 3px 10px; border-radius: 6px; display: inline-block; margin-bottom: 6px; border: 2px solid #fff; }
+        .montana-box .montana-esp { font-family: 'Baloo 2', sans-serif; font-size: 12px; color: #3d2d52; margin-bottom: 6px; font-weight: 700; }
+        .montana-box .montana-vagones { background: #fff; border: 2px dashed #7026b9; border-radius: 8px; padding: 6px; display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+        .montana-box .montana-vagones span { background: linear-gradient(180deg, #FFD60A, #b45309); color: #3d2d52; border: 2px solid #fff; border-radius: 6px; padding: 3px 10px; font-family: 'Special Elite', monospace; font-size: 12px; font-weight: 800; box-shadow: 0 2px 0 #5c2e0a; }
+        .montana-box .linea-montana { border-bottom: 2px dotted #7026b9; height: 22px; }
+
+        /* Pase */
+        .pase-item { background: linear-gradient(180deg, #fff, #fff8e1); border: 2px dashed #7026b9; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; position: relative; box-shadow: 0 3px 0 #b45309; }
+        .pase-item::before, .pase-item::after { content: "🎟️"; position: absolute; font-size: 14px; }
+        .pase-item::before { left: -8px; top: 50%; transform: translateY(-50%); }
+        .pase-item::after { right: -8px; top: 50%; transform: translateY(-50%); }
+        .pase-item .numPase { background: linear-gradient(135deg, #FFD60A, #b45309); color: #3d2d52; font-family: 'Bungee', cursive; font-size: 15px; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 2px 0 #5c2e0a; }
+        .pase-item .pase-info { flex: 1; }
+        .pase-item .pase-frase { font-family: 'Special Elite', monospace; font-size: 13px; color: #7026b9; margin-bottom: 4px; background: rgba(255,214,10,0.2); padding: 2px 8px; border-radius: 6px; display: inline-block; }
+        .pase-item .pase-linea { border-bottom: 2px dotted #7026b9; height: 20px; margin-top: 4px; }
+
+        /* Rueda */
+        .rueda-item { background: linear-gradient(180deg, #fff, #fff8e1); border: 2px solid #FFD60A; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; box-shadow: 0 3px 0 #b45309; display: flex; align-items: center; gap: 10px; }
+        .rueda-item .rueda-icono { background: linear-gradient(135deg, #ec4899, #7026b9); color: #FFD60A; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 3px 0 #5c0d24; }
+        .rueda-item .rueda-info { flex: 1; }
+        .rueda-item .rueda-pista { font-family: 'Baloo 2', sans-serif; font-size: 12px; color: #3d2d52; font-weight: 700; margin-bottom: 4px; }
+        .rueda-item .rueda-linea { border-bottom: 2px dotted #7026b9; height: 20px; }
+
+        /* Circo */
+        .circo-box { background: linear-gradient(180deg, #fff, #fff8e1); border: 2px solid #FFD60A; border-radius: 10px; padding: 10px; margin-bottom: 8px; font-family: 'Special Elite', monospace; font-size: 12.5px; line-height: 1.7; color: #3d2d52; box-shadow: 0 3px 0 #b45309; }
+        .circo-box .hueco { display: inline-block; border-bottom: 2px solid #7026b9; min-width: 80px; height: 14px; vertical-align: bottom; margin: 0 3px; }
+        .circo-banco { background: #fff; border: 2px dashed #ec4899; border-radius: 10px; padding: 8px; text-align: center; margin-bottom: 8px; box-shadow: 0 3px 0 #b45309; }
+        .circo-banco strong { font-family: 'Bungee', cursive; color: #7026b9; font-size: 11px; letter-spacing: 1px; display: block; margin-bottom: 5px; }
+        .circo-banco span { display: inline-block; background: linear-gradient(180deg, #FFD60A, #b45309); color: #3d2d52; border: 2px solid #fff; border-radius: 4px; padding: 3px 8px; margin: 2px; font-family: 'Special Elite', monospace; font-size: 11px; font-weight: 800; box-shadow: 0 2px 0 #5c2e0a; }
+
+        /* Carrusel */
+        .carrusel-item { background: linear-gradient(180deg, #fff, #fff8e1); border: 2px solid #FFD60A; border-left: 6px solid #ec4899; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; box-shadow: 0 3px 0 #b45309; }
+        .carrusel-item .pregunta-carr { font-family: 'Baloo 2', sans-serif; font-size: 12px; color: #3d2d52; font-weight: 700; margin-bottom: 5px; }
+        .carrusel-item .opciones-carr { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+        .carrusel-item .opciones-carr span { background: linear-gradient(180deg, #FFD60A, #b45309); color: #3d2d52; border: 2px solid #fff; border-radius: 4px; padding: 3px 8px; font-family: 'Special Elite', monospace; font-size: 11px; font-weight: 800; box-shadow: 0 2px 0 #5c2e0a; }
+        .carrusel-item .linea-carr { border-bottom: 2px dotted #7026b9; height: 20px; }
+
+        /* Palomitas */
+        .palomitas-texto { background: linear-gradient(180deg, #fff, #fff8e1); border: 2px solid #FFD60A; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; font-family: 'Special Elite', monospace; font-size: 11.5px; line-height: 1.6; color: #3d2d52; box-shadow: 0 3px 0 #b45309; }
+        .palomitas-texto u { text-decoration-color: #ec4899; text-decoration-thickness: 2px; }
+        .palomitas-tabla { width: 100%; border-collapse: separate; border-spacing: 0 3px; }
+        .palomitas-tabla th { background: linear-gradient(135deg, #7026b9, #ec4899); color: #FFD60A; padding: 5px; font-size: 11px; border-radius: 6px; font-family: 'Bungee', cursive; border: 2px solid #FFD60A; }
+        .palomitas-tabla td { background: #fff; border: 2px solid #FFD60A; padding: 5px; font-size: 11px; color: #3d2d52; font-family: 'Special Elite', monospace; border-radius: 6px; text-align: center; font-weight: 700; }
+        .palomitas-tabla td.casilla { color: #b45309; font-size: 14px; }
+
+        /* Globos */
+        .globo-item { background: linear-gradient(180deg, #fff, #fff8e1); border: 2px solid #FFD60A; border-left: 6px solid #ef4444; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; box-shadow: 0 3px 0 #b45309; }
+        .globo-item .globo-frase { font-family: 'Special Elite', monospace; font-size: 12px; color: #3d2d52; margin-bottom: 4px; display: block; }
+        .globo-item .globo-pregunta { font-family: 'Baloo 2', sans-serif; font-size: 11px; color: #ec4899; font-weight: 800; margin-bottom: 4px; }
+        .globo-item .globo-linea { border-bottom: 2px dotted #7026b9; height: 20px; }
+
+        /* Souvenirs */
+        .souvenir-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .souvenir-col { display: flex; flex-direction: column; gap: 5px; }
+        .souvenir-item { background: linear-gradient(180deg, #fff, #fff8e1); border: 2px solid #FFD60A; border-radius: 8px; padding: 6px 10px; font-family: 'Special Elite', monospace; font-size: 11px; font-weight: 700; color: #7026b9; display: flex; align-items: center; gap: 6px; box-shadow: 0 3px 0 #b45309; }
+        .souvenir-item .num-s { background: linear-gradient(135deg, #FFD60A, #b45309); color: #3d2d52; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; font-family: 'Bungee', cursive; border: 2px solid #fff; }
+        .souvenir-item.destino { background: linear-gradient(180deg, #7026b9, #ec4899); color: #FFD60A; }
+        .souvenir-item.destino .num-s { background: linear-gradient(135deg, #FFD60A, #fff); color: #7026b9; }
+
+        /* Fotos */
+        .foto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .foto-item { background: linear-gradient(180deg, #fff, #fff8e1); border: 2px solid #FFD60A; border-radius: 10px; padding: 8px 10px; box-shadow: 0 3px 0 #b45309; }
+        .foto-item .foto-frase { font-family: 'Special Elite', monospace; color: #7026b9; font-size: 11.5px; margin-bottom: 5px; text-align: center; font-weight: 800; }
+        .foto-item .foto-marco { background: #fff; border: 2px dashed #7026b9; border-radius: 8px; height: 80px; margin-bottom: 5px; position: relative; }
+        .foto-item .foto-marco::before { content: "📸"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 26px; opacity: 0.3; }
+        .foto-item .foto-linea { border-bottom: 2px dotted #7026b9; height: 18px; }
+
+        /* Maratón */
+        .maraton-parque { background: linear-gradient(180deg, #fff, #fff8e1); border: 2px solid #FFD60A; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; box-shadow: 0 3px 0 #b45309; }
+        .maraton-parque .titulo-mar { font-family: 'Bungee', cursive; font-size: 12px; color: #7026b9; letter-spacing: 1px; display: block; margin-bottom: 6px; border-bottom: 2px dashed #7026b9; padding-bottom: 3px; }
+        .maraton-parque .pregunta-mar { font-family: 'Baloo 2', sans-serif; font-size: 11px; color: #3d2d52; font-weight: 700; margin-bottom: 5px; }
+        .maraton-parque .linea-mar { border-bottom: 2px dotted #7026b9; height: 20px; margin-bottom: 4px; }
+        .maraton-parque .opciones-mar { background: #fff; border: 2px dashed #ec4899; border-radius: 8px; padding: 6px; text-align: center; margin-bottom: 6px; }
+        .maraton-parque .opciones-mar span { display: inline-block; background: linear-gradient(180deg, #FFD60A, #b45309); color: #3d2d52; border: 2px solid #fff; border-radius: 4px; padding: 3px 8px; margin: 2px; font-family: 'Special Elite', monospace; font-size: 11px; font-weight: 800; box-shadow: 0 2px 0 #5c2e0a; }
+        .maraton-parque table { width: 100%; border-collapse: separate; border-spacing: 0 4px; }
+        .maraton-parque table td { background: #fff; border: 2px solid #FFD60A; padding: 5px 8px; font-family: 'Special Elite', monospace; font-size: 11px; color: #3d2d52; border-radius: 6px; }
+        .maraton-parque table td.titulo-td { background: linear-gradient(135deg, #7026b9, #ec4899); color: #FFD60A; font-family: 'Bungee', cursive; letter-spacing: 1px; text-align: center; }
+
+        .hoja-carta .hoja-pie {
+            margin-top: 8px;
+            border-top: 2px double #7026b9;
+            padding-top: 5px;
+            font-size: 10px;
+            color: #7026b9;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'Bungee', cursive;
+            letter-spacing: 2px;
+        }
+        .hoja-carta .hoja-pie::before { content: "🎡 "; color: #ec4899; }
+        .hoja-carta .hoja-pie::after { content: " 🎟️"; color: #ec4899; }
+
+        @media (max-width: 550px) { .park-header { flex-direction: column; padding: 25px 20px; } .header-mascot { font-size: 3.5rem; } .header-content h1 { font-size: 1.1rem; } .tickets-grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
+        @media (max-width: 400px) { .tickets-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 15px; right: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 12px 22px; text-decoration: none; border-radius: 12px; font-family: Arial, sans-serif; font-weight: bold; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 20px rgba(255,87,34,0.6); border: 3px solid white; display: flex; align-items: center; gap: 6px;">
+        ⬅ 🏠 MENÚ PRINCIPAL
+    </a>
+
+    <div class="park-bg">
+        <div class="ferris-wheel" style="top: 15%; right: 5%;">🎡</div>
+        <div class="ferris-wheel" style="top: 60%; left: 3%; animation-duration: 20s; animation-direction: reverse;">🎡</div>
+        <div class="carousel-icon" style="top: 40%; left: 8%;">🎠</div>
+        <div class="carousel-icon" style="top: 75%; right: 8%; animation-delay: 1.5s;">🎪</div>
+        <div class="park-balloon" style="left: 10%; animation-duration: 12s;">🎈</div>
+        <div class="park-balloon" style="left: 55%; animation-duration: 14s; animation-delay: 6s;">🎈</div>
+        <div class="candy" style="top: 25%; left: 15%;">🍭</div>
+        <div class="candy" style="top: 55%; right: 12%; animation-delay: 1.5s;">🍿</div>
+        <div class="candy" style="top: 80%; left: 25%; animation-delay: 3s;">🍦</div>
+        <div class="fair-star" style="top: 12%; left: 40%;">⭐</div>
+        <div class="fair-star" style="top: 65%; left: 45%; animation-delay: 2s;">⭐</div>
+    </div>
+
+    <div class="container">
+        <header class="park-header">
+            <div class="header-content">
+                <h1>🎡 ORACIONES COMPLETAS 🎢</h1>
+                <p>— 🎪 Parque Poqomam 🎈 —</p>
+            </div>
+            <div class="header-mascot" onclick="lanzarConfeti()">🎈</div>
+        </header>
+
+        <div class="tickets-grid">
+            <div class="ticket-card ticket-1" onclick="abrirModal('mPrincipal')">
+                <div class="ticket-icon">📖</div>
+                <h3>📖 Más Ejemplos</h3>
+                <p>🎟️ 17 oraciones ✨</p>
+            </div>
+            <div class="ticket-card ticket-2" onclick="abrirModal('mFormales')">
+                <div class="ticket-icon">📜</div>
+                <h3>📜 Oraciones Formales</h3>
+                <p>🎟️ 3 oraciones ✨</p>
+            </div>
+            <div class="ticket-card ticket-3" onclick="abrirModal('mAtracciones')">
+                <div class="ticket-icon">🎪</div>
+                <h3>🎪 Oraciones Extras</h3>
+                <p>🎟️ 3 oraciones más ✨</p>
+            </div>
+            <div class="ticket-card ticket-4" onclick="abrirModal('mEvaluacion')">
+                <div class="ticket-icon">🏆</div>
+                <h3>🏆 Evaluación</h3>
+                <p>📝 10 preguntas de pase ✨</p>
+            </div>
+            <div class="ticket-card ticket-5" onclick="abrirModalPDFs()">
+                <div class="ticket-icon">🎡</div>
+                <h3>🎡 Hojas de Feria</h3>
+                <p>🖨️ 10 hojas PDF tamaño carta ✨</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mPrincipal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mPrincipal')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">📖 Más Ejemplos (17) ✨</div></div>
+            <div class="info-panel"><p style="text-align: center; font-size: 3rem;">🎡📖🌟</p></div>
+            <button class="btn-park pink" onclick="cerrarModal('mPrincipal')">🎈 ¡Entendido! ✨</button>
+        </div>
+    </div>
+    <div id="mFormales" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mFormales')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">📜 Oraciones Formales ✨</div></div>
+            <button class="btn-park pink" onclick="cerrarModal('mFormales')">🎢 ¡Excelente! ✨</button>
+        </div>
+    </div>
+    <div id="mAtracciones" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mAtracciones')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🎪 Oraciones Extras ✨</div></div>
+            <button class="btn-park pink" onclick="cerrarModal('mAtracciones')">🎡 ¡Wow! ✨</button>
+        </div>
+    </div>
+    <div id="mEvaluacion" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mEvaluacion')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🏆 Evaluación ✨</div></div>
+            <div style="margin-bottom: 20px;">
+                <label style="font-weight: 800; color: var(--ferris-purple); font-size: 1.1rem;">✏️ Nombre:</label>
+                <input type="text" id="txtNombre" class="custom-input" placeholder="✍️ Tu nombre completo...">
+            </div>
+            <div class="question-box"><p>1️⃣ ¿Cómo se traduce "Ayer llovió"?</p><select id="p1" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">eew ru'an jab'</option><option value="no">aqal naje wi ch'ee</option></select></div>
+            <div class="question-box"><p>2️⃣ ¿Qué significa "najt wilkin"?</p><select id="p2" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">Estoy lejos</option><option value="no">Estoy cerca</option></select></div>
+            <div class="question-box"><p>3️⃣ Traduzca: "naq n kamane"</p><select id="p3" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">Ahora estoy trabajando</option><option value="no">Ayer comí</option></select></div>
+            <div class="question-box"><p>4️⃣ ¿Cómo se dice "Hoy veremos tu carro"?</p><select id="p4" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">turee' n qalam a carr</option><option value="no">eew ru'an jab'</option></select></div>
+            <div class="question-box"><p>5️⃣ ¿Qué significa "ru'na n tz'ijb'am a b'e"?</p><select id="p5" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">A continuación, escribiré tu nombre</option><option value="no">Mañana irás conmigo</option></select></div>
+            <div class="question-box"><p>6️⃣ ¿Cómo se dice "El niño está asustado aquí"?</p><select id="p6" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">yo'jenaq wile ma' sa' lajo'</option><option value="no">makel che</option></select></div>
+            <div class="question-box"><p>7️⃣ ¿Qué significa "ru'na n laq'am nu kamex"?</p><select id="p7" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">Hoy compraré mi playera</option><option value="no">Pasado mañana me bañaré</option></select></div>
+            <div class="question-box"><p>8️⃣ ¿Cómo se traduce "najt wile ma' rax paat reh Juan"?</p><select id="p8" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">La casa verde de Juan está lejos</option><option value="no">El carro rojo de Juan está cerca</option></select></div>
+            <div class="question-box"><p>9️⃣ ¿Qué significa "lajo' n qa tikem ma chee'"?</p><select id="p9" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">Aquí sembraremos el árbol</option><option value="no">Allá venden conejos</option></select></div>
+            <div class="question-box"><p>🔟 ¿Cómo se dice "Mañana, Antonio y yo, iremos de compras"?</p><select id="p10" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">akal, Antonio ja'ar hen, n koje laq'ol</option><option value="no">are' kiro n ka k'otaj reh ma' k'olob'</option></select></div>
+            <button class="btn-park" onclick="guardar()">🌟 ¡Enviar Respuestas! ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL HOJAS DE FERIA PDF -->
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-content modal-pdf-container">
+            <button class="close-btn" onclick="cerrarModal('modalPDFs')">&times;</button>
+            <div class="modal-title" style="color: #FFD60A;">🎡 Hojas de Feria Poqomam 🎟️</div>
+            <p style="font-size: 1.15rem; color: #FFD60A; font-weight: 700; margin-bottom: 20px; text-align: center; font-family: 'Baloo 2', sans-serif;">
+                📚 10 hojas con actividades <strong>NUEVAS</strong> con estilo de <strong>feria y parque de diversiones</strong>.<br>
+                ✏️ Cada hoja se puede descargar en PDF o imprimir en tamaño carta vertical.
+            </p>
+            <div class="hojas-lista" id="hojasLista"></div>
+            <button class="btn-park pink" style="margin-top:20px;" onclick="cerrarModal('modalPDFs')">✖️ Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        const parkEmojis = ['🎡', '🎢', '🎠', '🎪', '🎈', '🎉', '🍭', '🍿', '🍦', '🎟️'];
+        let lastTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTime < 90) return;
+            lastTime = now;
+            const p = document.createElement('div');
+            p.className = 'park-particle';
+            p.textContent = parkEmojis[Math.floor(Math.random() * parkEmojis.length)];
+            p.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+            p.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+            p.style.fontSize = (Math.random() * 12 + 14) + 'px';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1300);
+        });
+        function abrirModal(id) { document.getElementById(id).style.display = 'flex'; if (id !== 'modalPDFs') { confetti({ particleCount: 60, spread: 90, origin: { y: 0.3 }, colors: ['#ffd60a', '#ec4899', '#7026b9', '#06d6a0', '#118ab2'] }); } }
+        function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
+        function lanzarConfeti() { confetti({ particleCount: 130, spread: 110, origin: { y: 0.6 }, colors: ['#ffd60a', '#ec4899', '#7026b9', '#06d6a0', '#118ab2', '#fb923c'] }); }
+        async function guardar() {
+            const alumno = document.getElementById('txtNombre').value.trim();
+            if (!alumno) { alert('⚠️ Escribe tu nombre. ✏️'); return; }
+            let aciertos = 0, resueltas = 0;
+            for (let i = 1; i <= 10; i++) {
+                const el = document.getElementById(`p${i}`);
+                if (el) {
+                    const sel = el.value;
+                    if (sel !== "") resueltas++;
+                    if (sel === "ok") aciertos++;
+                }
+            }
+            const punteo = Math.round((aciertos / 10) * 100);
+            try {
+                const res = await fetch('/api/ejemplosoraciones', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombreEstudiante: alumno, punteoTotal: punteo, preguntasResueltas: resueltas }) });
+                if (res.ok) {
+                    lanzarConfeti();
+                    setTimeout(() => {
+                        alert(`🎉✨ ¡¡EXCELENTE ${alumno.toUpperCase()}!! 🎡🎢\n\n⭐ Punteo final: ${punteo}/100\n✅ Acertaste ${aciertos} de 10 preguntas. 🎯`);
+                        cerrarModal('mEvaluacion');
+                        window.location.reload();
+                    }, 800);
+                } else { alert('⚠️ Error al guardar.'); }
+            } catch (e) { console.error(e); alert('📡 Problema de conexión.'); }
+        }
+
+        /* ============================================================ */
+        /* 🎡 HOJAS DE EJERCICIOS PDF - ESTILO FERIA / PARQUE           */
+        /* ============================================================ */
+
+        const ORACIONES = [
+            { poq:"aqal naje wi ch'ee", esp:"Mañana irás conmigo", e:"🌅", adv:"aqal" },
+            { poq:"eew ru'an jab'", esp:"Ayer llovió", e:"🌧️", adv:"eew" },
+            { poq:"turee' jonere ru'an k'uxeq", esp:"Hoy por la mañana hizo frío", e:"❄️", adv:"turee'" },
+            { poq:"ahlo' n ki k'ayaj imol", esp:"Allá venden conejos", e:"🐰", adv:"ahlo'" },
+            { poq:"coz tz'aa' n ru'an", esp:"Aquí hace mucho calor", e:"🔥", adv:"coz" },
+            { poq:"are' wile su saq miix", esp:"Ahí está el gato blanco", e:"🐱", adv:"are'" },
+            { poq:"yo'jenaq wile ma' sa' lajo'", esp:"El niño está asustado aquí", e:"😨", adv:"lajo'" },
+            { poq:"makel che", esp:"Ya es tarde", e:"🌙", adv:"makel" },
+            { poq:"najt wilkin", esp:"Estoy lejos", e:"🛤️", adv:"najt" },
+            { poq:"ru'na n laq'am nu kamex", esp:"Hoy compraré mi playera", e:"👕", adv:"ru'na" },
+            { poq:"pam ku'ajar n tine ni'e", esp:"Pasado mañana me bañaré", e:"🚿", adv:"pam ku'ajar" },
+            { poq:"naq n kamane", esp:"Ahora estoy trabajando", e:"💼", adv:"naq" },
+            { poq:"akal n wa'nam tak'e nu juuj", esp:"Mañana haré mis trabajos", e:"📚", adv:"akal" },
+            { poq:"ko ki kaj ma' jab' turee'", esp:"Hoy no vino el agua", e:"💧", adv:"turee'" },
+            { poq:"n ru kamane eew Carlos", esp:"Carlos trabajó ayer", e:"👨", adv:"eew" },
+            { poq:"lajo' n qa tikem ma chee'", esp:"Aquí sembraremos el árbol", e:"🌳", adv:"lajo'" },
+            { poq:"ahlo' wile mix pam b'ee", esp:"Allá, hay gatos en el camino", e:"🐱", adv:"ahlo'" },
+            { poq:"ru'na n tz'ijb'am a b'e", esp:"A continuación, escribiré tu nombre", e:"✍️", adv:"ru'na" },
+            { poq:"najt wile ma' rax paat reh Juan", esp:"La casa verde de Juan está lejos", e:"🏡", adv:"najt" },
+            { poq:"turee' n qalam a carr", esp:"Hoy veremos tu carro", e:"🚗", adv:"turee'" }
+        ];
+
+        function revolver(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+        function tomar(arr, n) { return revolver(arr).slice(0, n); }
+
+        function encabezado(numero, titulo, instruccion) {
+            return `
+            <div class="hoja-header">
+                <h1>🎡 Poqomam en la Feria 🎟️</h1>
+                <div class="subtitulo">Entrada ${numero} · ${titulo}</div>
+                <div class="hoja-datos">
+                    <span>🎠 Visitante: <span class="linea"></span></span>
+                    <span>📅 Fecha: <span class="linea"></span></span>
+                    <span>⭐ Punteo: <span class="linea"></span></span>
+                </div>
+            </div>
+            <div class="hoja-instruccion">${instruccion}</div>`;
+        }
+        function pie(n) { return `<div class="hoja-pie">Parque Poqomam · Entrada ${n} de 10 · 🎡 ¡Buena diversión! 🎢</div>`; }
+
+        /* HOJA 1 — 🎢 MONTAÑA RUSA */
+        function hoja1() {
+            const sel = tomar(ORACIONES, 5);
+            let h = encabezado(1, "Montaña Rusa de Frases 🎢", "Ordena las palabras de cada vagón para formar la oración correcta.");
+            h += `<div class="hoja-seccion"><h3>🎢 ¡Sube a la montaña rusa!</h3>`;
+            sel.forEach((o, i) => {
+                const palabras = o.poq.split(" ").filter(x => x.trim());
+                const desorden = revolver([...palabras]);
+                h += `<div class="montana-box">
+                    <span class="montana-titulo">🎢 VAGÓN ${i+1}</span>
+                    <div class="montana-esp">🇪🇸 Significado: <strong>${o.esp}</strong></div>
+                    <div class="montana-vagones">${desorden.map(p => `<span>${p}</span>`).join("")}</div>
+                    <div style="font-size:11px; color:#7026b9; margin-bottom:4px; font-family:'Baloo 2'; font-weight:700;">✏️ Escribe la oración en orden:</div>
+                    <div class="linea-montana"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(1);
+        }
+
+        /* HOJA 2 — 🎟️ PASE DE ENTRADA */
+        function hoja2() {
+            const sel = tomar(ORACIONES, 6);
+            let h = encabezado(2, "Pase de Entrada 🎟️", "Traduce cada oración al español y escríbela en tu ticket de entrada.");
+            h += `<div class="hoja-seccion"><h3>🎟️ ¡Traduce tu ticket!</h3>`;
+            sel.forEach((o, i) => {
+                h += `<div class="pase-item">
+                    <div class="numPase">${i+1}</div>
+                    <div class="pase-info">
+                        <span class="pase-frase">🎬 ${o.poq}</span>
+                        <div style="font-size:11px; color:#3d2d52; font-family:'Baloo 2'; font-weight:700;">✏️ Escribe el significado en español:</div>
+                        <div class="pase-linea"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(2);
+        }
+
+        /* HOJA 3 — 🎡 RUEDA DE LA FORTUNA */
+        function hoja3() {
+            const sel = tomar(ORACIONES, 6);
+            let h = encabezado(3, "Rueda de la Fortuna 🎡", "Lee la pista y escribe la oración completa en Poqomam.");
+            h += `<div class="hoja-seccion"><h3>🎡 ¡Gira la rueda!</h3>`;
+            sel.forEach((o, i) => {
+                h += `<div class="rueda-item">
+                    <div class="rueda-icono">🎡</div>
+                    <div class="rueda-info">
+                        <div class="rueda-pista"><strong>${i+1}.</strong> Frase: <strong>${o.esp}</strong> ${o.e}</div>
+                        <div style="font-size:11px; color:#7026b9; font-weight:700; margin-bottom:4px; font-family:'Baloo 2';">✏️ Escribe la oración en Poqomam:</div>
+                        <div class="rueda-linea"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(3);
+        }
+
+        /* HOJA 4 — 🎪 FUNCIÓN DEL CIRCO */
+        function hoja4() {
+            let h = encabezado(4, "Función del Circo 🎪", "Completa la función del circo con las palabras que faltan del banco.");
+            h += `<div class="hoja-seccion"><h3>🎪 La gran función</h3>
+            <div class="circo-banco">
+                <strong>🎪 BANCO DE PALABRAS:</strong>
+                <span>turee'</span> <span>ew</span> <span>naq</span> <span>akal</span> <span>lajo'</span> <span>najt</span> <span>makel</span> <span>ahlo'</span>
+            </div>
+            <div class="circo-box">
+                <strong>🎪 ACTO 1:</strong> El presentador dijo: "¡<span class="hueco"></span> comenzamos la función!"<br><br>
+                <strong>🎪 ACTO 2:</strong> Los payasos llegaron <span class="hueco"></span> al circo, muy emocionados.<br><br>
+                <strong>🎪 ACTO 3:</strong> El trapecista dijo: "<span class="hueco"></span> vamos a saltar sin red."<br><br>
+                <strong>🎪 ACTO 4:</strong> Los leones estaban <span class="hueco"></span>, en su jaula.<br><br>
+                <strong>🎪 ACTO 5:</strong> Los niños gritaron: "¡Estamos <span class="hueco"></span>, aquí en primera fila!"<br><br>
+                <strong>🎪 ACTO 6:</strong> El mago apareció <span class="hueco"></span>, en el escenario, en menos de un segundo.<br><br>
+                <strong>🎪 ACTO 7:</strong> <span class="hueco"></span> fue la mejor función del año, muy tarde en la noche.<br><br>
+                <strong>🎪 ACTO 8:</strong> El público pidió que volvieran <span class="hueco"></span>.
+            </div></div>`;
+            return h + pie(4);
+        }
+
+        /* HOJA 5 — 🎠 CARRUSEL DE ADVERBIOS */
+        function hoja5() {
+            const frases = [
+                { esp:"Mañana irás conmigo 🌅", opciones:["aqal", "eew", "naq"], correcta:"aqal" },
+                { esp:"Ayer llovió 🌧️", opciones:["aqal", "eew", "turee'"], correcta:"eew" },
+                { esp:"Hoy por la mañana hizo frío ❄️", opciones:["turee'", "eew", "akal"], correcta:"turee'" },
+                { esp:"Allá venden conejos 🐰", opciones:["lajo'", "ahlo'", "are'"], correcta:"ahlo'" },
+                { esp:"Aquí hace mucho calor 🔥", opciones:["coz", "najt", "are'"], correcta:"coz" },
+                { esp:"Ahí está el gato blanco 🐱", opciones:["are'", "lajo'", "najt"], correcta:"are'" }
+            ];
+            let h = encabezado(5, "Carrusel de Adverbios 🎠", "Elige el adverbio correcto para cada oración y escríbelo en la línea.");
+            h += `<div class="hoja-seccion"><h3>🎠 ¡Sube al carrusel!</h3>`;
+            frases.forEach((f, i) => {
+                h += `<div class="carrusel-item">
+                    <div class="pregunta-carr"><strong>${i+1}.</strong> ${f.esp}</div>
+                    <div class="opciones-carr">${f.opciones.map(o => `<span>🎠 ${o}</span>`).join("")}</div>
+                    <div style="font-size:11px; color:#7026b9; font-family:'Baloo 2'; font-weight:700; margin-bottom:4px;">✏️ Escribe el adverbio correcto:</div>
+                    <div class="linea-carr"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(5);
+        }
+
+        /* HOJA 6 — 🍿 PALOMITAS DE PALABRAS */
+        function hoja6() {
+            let h = encabezado(6, "Palomitas de Palabras 🍿", "Lee el texto del puesto de palomitas y cuenta cuántas oraciones con cada adverbio hay.");
+            h += `<div class="hoja-seccion"><h3>🍿 ¡Cuenta las palomitas!</h3>
+            <div class="palomitas-texto">
+                <strong>📖 Texto:</strong><br>
+                <u>Aqal</u> naje wi ch'ee 🌅. <u>Eew</u> ru'an jab' 🌧️. <u>Turee'</u> jonere ru'an k'uxeq ❄️. <u>Ahlo'</u> n ki k'ayaj imol 🐰. <u>Coz</u> tz'aa' n ru'an 🔥. <u>Are'</u> wile su saq miix 🐱. <u>Lajo'</u> n qa tikem ma chee' 🌳. <u>Naq</u> n kamane 💼. <u>Akal</u> n wa'nam tak'e nu juuj 📚. <u>Makel</u> che 🌙.
+            </div>
+            <table class="palomitas-tabla">
+                <thead><tr><th>Adverbio</th><th>¿Cuántos?</th></tr></thead>
+                <tbody>
+                    <tr><td>🌅 Aqal (mañana)</td><td class="casilla">______</td></tr>
+                    <tr><td>🌧️ Eew (ayer)</td><td class="casilla">______</td></tr>
+                    <tr><td>❄️ Turee' (hoy)</td><td class="casilla">______</td></tr>
+                    <tr><td>🐰 Ahlo' (allá)</td><td class="casilla">______</td></tr>
+                    <tr><td>🔥 Coz (aquí)</td><td class="casilla">______</td></tr>
+                    <tr><td>🐱 Are' (ahí)</td><td class="casilla">______</td></tr>
+                    <tr><td>🌳 Lajo' (aquí)</td><td class="casilla">______</td></tr>
+                    <tr><td>💼 Naq (ahora)</td><td class="casilla">______</td></tr>
+                </tbody>
+            </table></div>`;
+            return h + pie(6);
+        }
+
+        /* HOJA 7 — 🎈 GLOBOS DE VERDAD */
+        function hoja7() {
+            const oracionesErrores = [
+                { mal:"Ayer llovió = aqal ru'an jab'", bien:"eew ru'an jab'", e:"🌧️" },
+                { mal:"Mañana irás = eew naje wi ch'ee", bien:"aqal naje wi ch'ee", e:"🌅" },
+                { mal:"Hoy hace frío = akal jonere ru'an k'uxeq", bien:"turee' jonere ru'an k'uxeq", e:"❄️" },
+                { mal:"Estoy lejos = lajo' wilkin", bien:"najt wilkin", e:"🛤️" },
+                { mal:"Ahora trabajo = akal n kamane", bien:"naq n kamane", e:"💼" },
+                { mal:"Ya es tarde = jonere che", bien:"makel che", e:"🌙" }
+            ];
+            let h = encabezado(7, "Globos de Verdad 🎈", "Cada globo tiene una traducción incorrecta. ¡Corrígela escribiendo la forma correcta!");
+            h += `<div class="hoja-seccion"><h3>🎈 ¡Explota el globo incorrecto!</h3>`;
+            oracionesErrores.forEach((o, i) => {
+                h += `<div class="globo-item">
+                    <span class="globo-frase">🎈 ${i+1}. ${o.e} <strong>${o.mal}</strong> ❌</span>
+                    <div class="globo-pregunta">✏️ La forma correcta es:</div>
+                    <div class="globo-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(7);
+        }
+
+        /* HOJA 8 — 🎁 SOUVENIRS */
+        function hoja8() {
+            const sel = tomar(ORACIONES, 6);
+            const der = revolver([...sel]);
+            let h = encabezado(8, "Souvenirs de Frases 🎁", "Une cada oración en Poqomam con su significado en español.");
+            h += `<div class="hoja-seccion"><h3>🎁 ¡Une los souvenirs!</h3>
+            <div class="souvenir-grid">
+                <div class="souvenir-col">
+                    ${sel.map((o, i) => `<div class="souvenir-item"><span class="num-s">${i+1}</span>🎟️ ${o.poq}</div>`).join("")}
+                </div>
+                <div class="souvenir-col">
+                    ${der.map((o, i) => `<div class="souvenir-item destino"><span class="num-s">${String.fromCharCode(65+i)}</span>${o.esp}</div>`).join("")}
+                </div>
+            </div></div>`;
+            return h + pie(8);
+        }
+
+        /* HOJA 9 — 📸 FOTOGRAFÍA DE LA FERIA */
+        function hoja9() {
+            const sel = tomar(ORACIONES, 4);
+            let h = encabezado(9, "Fotografía de la Feria 📸", "Dibuja cada escena según la oración y escribe su significado en español.");
+            h += `<div class="hoja-seccion"><h3>📸 ¡Captura la escena!</h3>
+            <div class="foto-grid">`;
+            sel.forEach((o, i) => {
+                h += `<div class="foto-item">
+                    <div class="foto-frase">🎟️ ${o.poq}</div>
+                    <div class="foto-marco"></div>
+                    <div style="font-size:11px; color:#3d2d52; margin-bottom:4px; font-family:'Baloo 2'; font-weight:700;">✏️ Significado:</div>
+                    <div class="foto-linea"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(9);
+        }
+
+        /* HOJA 10 — 🏆 MARATÓN DE FERIA */
+        function hoja10() {
+            const sel = tomar(ORACIONES, 4);
+            let h = encabezado(10, "¡Maratón de Feria! 🏆", "Completa las 4 pruebas del maratón. ¡Tú puedes, campeón de la feria!");
+            h += `<div class="hoja-seccion">`;
+            h += `<div class="maraton-parque">
+                <span class="titulo-mar">🎢 Prueba 1 · Ordena la oración</span>
+                <div class="pregunta-mar">Ordena las palabras para formar "Mañana irás conmigo":</div>
+                <div class="opciones-mar">
+                    <span>naje</span> <span>aqal</span> <span>wi</span> <span>ch'ee</span>
+                </div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-parque">
+                <span class="titulo-mar">🎡 Prueba 2 · Traduce al Poqomam</span>
+                <div class="pregunta-mar">Traduce: "Ayer llovió 🌧️"</div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-parque">
+                <span class="titulo-mar">🎠 Prueba 3 · Completa la tabla</span>
+                <div class="pregunta-mar">Escribe cada elemento de la oración "${sel[0].poq}" en su lugar:</div>
+                <table>
+                    <tr><td class="titulo-td">⏰ Adverbio</td><td></td></tr>
+                    <tr><td class="titulo-td">⚡ Verbo</td><td></td></tr>
+                    <tr><td class="titulo-td">🔗 Preposición</td><td></td></tr>
+                    <tr><td class="titulo-td">🏷️ Sustantivo</td><td></td></tr>
+                </table>
+            </div>`;
+            h += `<div class="maraton-parque">
+                <span class="titulo-mar">🎪 Prueba 4 · Crea tu oración final</span>
+                <div class="pregunta-mar">Escribe una oración completa en Poqomam con 2 adverbios diferentes:</div>
+                <div class="linea-mar"></div>
+                <div class="linea-mar"></div>
+                <div style="font-size:11px; color:#7026b9; font-family:'Baloo 2'; font-weight:700; margin-top:6px;">✏️ Adverbios que usaste: _______________________________</div>
+            </div>`;
+            h += `</div>`;
+            return h + pie(10);
+        }
+
+        const gen = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+        const titulos = {
+            1: "Montaña Rusa de Frases",
+            2: "Pase de Entrada",
+            3: "Rueda de la Fortuna",
+            4: "Función del Circo",
+            5: "Carrusel de Adverbios",
+            6: "Palomitas de Palabras",
+            7: "Globos de Verdad",
+            8: "Souvenirs de Frases",
+            9: "Fotografía de la Feria",
+            10: "¡Maratón de Feria!"
+        };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `<h3>🎡 Entrada ${i} · ${titulos[i]} 🎟️</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll"><div class="hoja-carta" id="hojaCarta${i}">${gen[i]()}</div></div>`;
+                cont.appendChild(wrapper);
+            }
+            document.getElementById("modalPDFs").style.display = "flex";
+        }
+
+        /* ============================================================ */
+        /* 📄 DESCARGA PDF — HOJA COMPLETA EN 1 SOLA PÁGINA CARTA       */
+        /* ============================================================ */
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_Poqomam_Feria.pdf";
+
+            const opciones = {
+                margin: 0,
+                filename: nombre,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#FFF8E1',
+                    scrollX: 0,
+                    scrollY: 0,
+                    width: el.scrollWidth,
+                    height: el.scrollHeight
+                },
+                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' },
+                pagebreak: { mode: [] }
+            };
+
+            html2pdf().set(opciones).from(el).save();
+        }
+
+        /* ============================================================ */
+        /* 🖨️ IMPRIMIR — HOJA COMPLETA EN 1 SOLA PÁGINA CARTA           */
+        /* ============================================================ */
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+
+            const ventana = window.open('', '', 'width=900,height=1200');
+            const estilos = Array.from(document.styleSheets).map(s => {
+                try { return Array.from(s.cssRules).map(r => r.cssText).join(''); }
+                catch(e){ return ''; }
+            }).join('');
+
+            ventana.document.write(`
+                <html>
+                <head>
+                    <title>Hoja ${n}</title>
+                    <style>
+                        @page { size: letter portrait; margin: 0; }
+                        html, body { margin: 0; padding: 0; background: #FFF8E1; }
+                        .hoja-carta {
+                            width: 21.59cm !important;
+                            height: 27.94cm !important;
+                            max-height: 27.94cm !important;
+                            overflow: hidden !important;
+                            margin: 0 auto !important;
+                            box-shadow: none !important;
+                        }
+                        ${estilos}
+                    </style>
+                </head>
+                <body>${el.outerHTML}</body>
+                </html>
+            `);
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); ventana.close(); }, 600);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-park') || e.target.closest('.ticket-card') || e.target.closest('.header-mascot') || e.target.closest('select') || e.target.closest('.close-btn') || e.target.closest('input') || e.target.closest('.btn-pdf') || e.target.closest('.btn-print') || e.target.closest('.modal-pdf-container')) return;
+            confetti({ particleCount: 12, spread: 45, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }, colors: ['#ffd60a', '#ec4899', '#7026b9'] });
+        });
+    </script>
+</body>
+</html>

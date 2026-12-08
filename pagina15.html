@@ -1,0 +1,1393 @@
+﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🕹️ Arcade Poqomam - Adverbios Interrogativos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@700;900&family=Baloo+2:wght@700;800&family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --neon-yellow: #ffff00;
+            --neon-green: #00ff00;
+            --neon-purple: #a855f7;
+            --neon-orange: #ff6600;
+            --arcade-black: #0a0014;
+            --arcade-dark: #1a0033;
+            --arcade-purple: #2d1b69;
+            --arcade-blue: #1e40af;
+            --screen-green: #39ff14;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { overflow-x: hidden; }
+
+        body {
+            font-family: 'Baloo 2', 'Orbitron', sans-serif;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 0, 255, 0.15) 0%, transparent 40%), radial-gradient(circle at 80% 30%, rgba(0, 255, 255, 0.15) 0%, transparent 40%), radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.15) 0%, transparent 50%), linear-gradient(180deg, #0a0014 0%, #1a0033 50%, #0a0014 100%);
+            min-height: 100vh;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(0, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 0, 255, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: gridMove 20s infinite linear;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridMove { 0% { background-position: 0 0, 0 0; } 100% { background-position: 40px 40px, 40px 40px; } }
+
+        body::after {
+            content: "◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 30px;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00, #00ff00, #a855f7, #ff00ff);
+            background-size: 300% 100%;
+            color: #000;
+            font-family: monospace;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            overflow: hidden;
+            box-shadow: 0 3px 20px rgba(255, 0, 255, 0.6);
+            z-index: 100;
+            animation: ledScroll 5s infinite linear;
+            font-weight: 900;
+        }
+
+        @keyframes ledScroll { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+
+        .arcade-bg { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+
+        .pixel-char { position: absolute; font-size: 2.5rem; animation: pixelFloat 4s infinite ease-in-out; filter: drop-shadow(0 0 10px currentColor); opacity: 0.75; }
+        @keyframes pixelFloat { 0%, 100% { transform: translateY(0) translateX(0); } 25% { transform: translateY(-15px) translateX(10px); } 50% { transform: translateY(-5px) translateX(-10px); } 75% { transform: translateY(-20px) translateX(5px); } }
+
+        .coin { position: absolute; font-size: 1.8rem; animation: coinSpin 3s infinite linear; filter: drop-shadow(0 0 15px #ffff00); opacity: 0.85; }
+        @keyframes coinSpin { 0% { transform: rotateY(0deg) translateY(0); } 50% { transform: rotateY(180deg) translateY(-10px); } 100% { transform: rotateY(360deg) translateY(0); } }
+
+        .arcade-heart { position: absolute; font-size: 1.5rem; animation: heartPulse 2s infinite ease-in-out; filter: drop-shadow(0 0 10px #ff0066); opacity: 0.7; }
+        @keyframes heartPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+        .scanlines { position: fixed; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.15) 0px, rgba(0, 0, 0, 0.15) 2px, transparent 2px, transparent 4px); pointer-events: none; z-index: 99; opacity: 0.5; }
+
+        .arcade-particle { position: fixed; pointer-events: none; font-size: 1.4rem; z-index: 9999; animation: particleFly 1.3s forwards ease-out; filter: drop-shadow(0 0 10px currentColor); }
+        @keyframes particleFly { 0% { opacity: 1; transform: scale(1) rotate(0deg); } 100% { opacity: 0; transform: scale(0.2) translateY(-80px) rotate(360deg); } }
+
+        .container { width: 100%; max-width: 1000px; z-index: 5; position: relative; display: flex; flex-direction: column; gap: 35px; align-items: center; padding-top: 20px; }
+
+        .arcade-header {
+            position: relative;
+            background: linear-gradient(180deg, #1a0033 0%, #2d1b69 100%);
+            border: 6px solid var(--neon-pink);
+            border-radius: 20px;
+            padding: 30px 45px;
+            width: 100%;
+            box-shadow: 0 0 0 4px var(--neon-cyan), 0 0 0 8px var(--arcade-black), 0 20px 60px rgba(255, 0, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .header-content h1 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(1rem, 2.5vw, 1.7rem);
+            color: #fff;
+            letter-spacing: 2px;
+            line-height: 1.5;
+            text-shadow: 0 0 5px var(--neon-pink), 0 0 15px var(--neon-pink), 0 0 30px var(--neon-pink);
+        }
+
+        .header-content p {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--neon-cyan);
+            letter-spacing: 4px;
+            margin-top: 12px;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .header-mascot { font-size: 5rem; cursor: pointer; filter: drop-shadow(0 0 20px var(--neon-cyan)); animation: mascotBounce 2s infinite ease-in-out; transition: transform 0.3s; }
+        .header-mascot:hover { transform: scale(1.25) rotate(-12deg); }
+        @keyframes mascotBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+        .screens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; width: 100%; padding: 15px; }
+
+        .screen-card {
+            position: relative;
+            padding: 50px 25px 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: linear-gradient(180deg, var(--arcade-dark) 0%, var(--arcade-purple) 100%);
+            border: 5px solid;
+            border-radius: 15px;
+            box-shadow: 0 12px 0 rgba(0, 0, 0, 0.6);
+        }
+
+        .screen-card::after { content: "● ● ● ● ●"; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); font-size: 0.6rem; letter-spacing: 6px; }
+
+        .screen-1 { border-color: var(--neon-cyan); box-shadow: 0 12px 0 rgba(0, 255, 255, 0.4), 0 0 40px rgba(0, 255, 255, 0.4); }
+        .screen-1::after { color: var(--neon-cyan); }
+        .screen-2 { border-color: var(--neon-pink); box-shadow: 0 12px 0 rgba(255, 0, 255, 0.4), 0 0 40px rgba(255, 0, 255, 0.4); }
+        .screen-2::after { color: var(--neon-pink); }
+        .screen-3 { border-color: var(--neon-yellow); box-shadow: 0 12px 0 rgba(255, 255, 0, 0.4), 0 0 40px rgba(255, 255, 0, 0.4); }
+        .screen-3::after { color: var(--neon-yellow); }
+        .screen-4 { border-color: var(--neon-green); box-shadow: 0 12px 0 rgba(0, 255, 0, 0.4), 0 0 40px rgba(0, 255, 0, 0.4); }
+        .screen-4::after { color: var(--neon-green); }
+        .screen-5 { border-color: var(--neon-purple); box-shadow: 0 12px 0 rgba(168, 85, 247, 0.4), 0 0 40px rgba(168, 85, 247, 0.4); }
+        .screen-5::after { color: var(--neon-purple); }
+
+        .screen-card:hover { transform: translateY(-15px) scale(1.05) rotate(-1deg); box-shadow: 0 20px 0 rgba(0, 0, 0, 0.6), 0 0 70px currentColor; }
+
+        .screen-icon { font-size: 4rem; margin-bottom: 15px; display: inline-block; animation: iconBounce 2s infinite ease-in-out; filter: drop-shadow(0 0 15px currentColor); }
+        @keyframes iconBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.15); } }
+        .screen-card:hover .screen-icon { transform: scale(1.3) rotate(15deg); }
+
+        .screen-card h3 { font-family: 'Press Start 2P', monospace; font-size: 0.95rem; letter-spacing: 1px; color: #fff; margin-bottom: 12px; line-height: 1.5; text-shadow: 0 0 10px currentColor; }
+        .screen-card p { font-family: 'Orbitron', sans-serif; font-size: 0.75rem; color: var(--neon-cyan); background: rgba(0, 0, 0, 0.6); padding: 6px 14px; border-radius: 15px; display: inline-block; border: 2px dashed currentColor; letter-spacing: 1px; }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(5, 0, 20, 0.95); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+
+        .modal-content {
+            position: relative;
+            background: linear-gradient(180deg, #1a0033 0%, #2d1b69 100%);
+            border: 6px solid var(--neon-cyan);
+            border-radius: 20px;
+            padding: 55px 40px 40px;
+            width: 95%;
+            max-width: 95%;
+            max-height: 92vh;
+            overflow-y: auto;
+            color: #fff;
+            box-shadow: 0 0 0 4px var(--neon-pink), 0 0 0 8px var(--arcade-black), 0 0 80px rgba(0, 255, 255, 0.6);
+            text-align: left;
+        }
+
+        .close-btn { position: absolute; top: 15px; right: 15px; background: var(--neon-pink); border: 3px solid #fff; color: #fff; font-size: 1.4rem; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px var(--neon-pink); z-index: 5; font-weight: 800; }
+        .close-btn:hover { background: #ff33ff; transform: translateY(-3px) rotate(90deg); }
+
+        .modal-title { font-family: 'Press Start 2P', monospace; font-size: clamp(0.9rem, 2vw, 1.4rem); color: #fff; text-align: center; margin-bottom: 30px; line-height: 1.6; padding: 20px 30px; background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple)); border: 3px solid #fff; border-radius: 12px; display: inline-block; position: relative; left: 50%; transform: translateX(-50%); box-shadow: 0 0 30px var(--neon-pink); }
+
+        .info-panel { background: rgba(0, 0, 0, 0.5); border: 3px solid var(--neon-cyan); border-left: 8px solid var(--neon-yellow); border-radius: 10px; padding: 22px 28px; font-size: 1.05rem; line-height: 1.7; margin-bottom: 20px; color: var(--screen-green); font-weight: 700; font-family: 'Baloo 2', sans-serif; box-shadow: 0 0 20px rgba(0, 255, 255, 0.4); }
+
+        .btn-arcade { width: 100%; background: linear-gradient(180deg, var(--neon-green) 0%, #008800 100%); color: #000; border: 4px solid #fff; border-radius: 15px; padding: 18px; font-family: 'Press Start 2P', monospace; font-size: 0.9rem; letter-spacing: 2px; cursor: pointer; margin-top: 20px; box-shadow: 0 0 30px var(--neon-green), 0 8px 0 #004400; transition: all 0.2s; }
+        .btn-arcade:hover { transform: translateY(-4px); box-shadow: 0 0 50px var(--neon-green), 0 12px 0 #004400; }
+        .btn-arcade.pink { background: linear-gradient(180deg, var(--neon-pink) 0%, #990099 100%); color: #fff; box-shadow: 0 0 30px var(--neon-pink), 0 8px 0 #550055; }
+
+        .custom-input { width: 100%; padding: 15px 22px; border-radius: 10px; border: 4px solid var(--neon-cyan); background: #000; color: var(--screen-green); font-size: 1.1rem; font-weight: 700; font-family: 'Press Start 2P', monospace; margin-top: 10px; outline: none; text-align: center; box-shadow: 0 0 20px var(--neon-cyan); }
+
+        .question-box { background: rgba(0, 0, 0, 0.5); padding: 20px 22px 20px 70px; border-radius: 15px; margin-bottom: 15px; border: 3px solid var(--neon-cyan); box-shadow: 0 0 20px rgba(0, 255, 255, 0.4); position: relative; }
+        .question-box::before { content: "🎮"; position: absolute; top: 50%; left: 15px; transform: translateY(-50%); width: 45px; height: 45px; background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple)); color: #fff; border: 3px solid #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .question-box p { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+
+        /* ============================================================ */
+        /* 📖 HOJAS DE EJERCICIOS PDF - ESTILO HISTORIETA / CÓMIC       */
+        /* ============================================================ */
+        .modal-pdf-container { max-width: 95% !important; background: #FFF8E7 !important; border-color: #FBBF24 !important; }
+        .hojas-lista { display: flex; flex-direction: column; gap: 24px; }
+        .hoja-wrapper {
+            background: linear-gradient(180deg, #FEF3C7, #FDE68A);
+            border: 5px solid #1E40AF;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 0 0 4px #1E3A8A, 0 0 0 8px #FEF3C7, 0 15px 30px rgba(30, 64, 175, 0.5);
+            position: relative;
+        }
+        .hoja-wrapper::before { content: "💬 💥 📖 🦸 ✏️"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #FFF8E7; padding: 0 12px; color: #1E40AF; font-size: 14px; letter-spacing: 6px; }
+        .hoja-wrapper h3 {
+            font-family: 'Bangers', cursive;
+            font-size: 24px;
+            color: #DC2626;
+            margin-bottom: 14px;
+            text-align: center;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 0 #FEF3C7, -1px -1px 0 #1E40AF;
+        }
+        .hoja-acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+        .btn-pdf, .btn-print {
+            padding: 10px 20px; border: 3px solid #1E40AF;
+            border-radius: 8px; font-weight: 900; font-size: 13px;
+            cursor: pointer; transition: .2s ease;
+            font-family: 'Bangers', cursive;
+            letter-spacing: 2px;
+        }
+        .btn-pdf { background: linear-gradient(180deg, #DC2626, #991B1B); color: #FEF3C7; }
+        .btn-print { background: linear-gradient(180deg, #16A34A, #15803D); color: #fff; }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(30, 64, 175, 0.5); }
+        .hoja-scroll { overflow-x: auto; background: #FEF3C7; border-radius: 10px; padding: 14px; border: 3px solid #1E40AF; }
+
+        .hoja-carta {
+            width: 21.59cm;
+            height: 27.94cm;
+            max-height: 27.94cm;
+            overflow: hidden;
+            background: #FFF8E7;
+            background-image:
+                radial-gradient(circle, rgba(30, 64, 175, 0.15) 1px, transparent 1.5px),
+                radial-gradient(circle at 10% 10%, rgba(251, 191, 36, 0.15), transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(220, 38, 38, 0.1), transparent 40%);
+            background-size: 15px 15px, 100% 100%, 100% 100%;
+            color: #1E293B;
+            padding: 0.7cm 0.8cm;
+            margin: 0 auto;
+            font-family: 'Comic Neue', 'Baloo 2', cursive;
+            box-sizing: border-box;
+            border: 6px solid #1E40AF;
+            outline: 3px solid #FBBF24;
+            outline-offset: -6px;
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+        .hoja-carta::before {
+            content: "💬 💥 📖 🦸 ✏️";
+            position: absolute;
+            top: 6px; left: 50%;
+            transform: translateX(-50%);
+            color: #1E40AF;
+            font-size: 14px;
+            letter-spacing: 10px;
+        }
+
+        .hoja-carta .hoja-header {
+            background: linear-gradient(135deg, #1E40AF, #7C3AED);
+            border: 3px solid #FBBF24;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            margin-top: 10px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            box-shadow: 0 5px 0 #1E3A8A;
+        }
+        .hoja-carta .hoja-header::before {
+            content: "📖 HISTORIETA POQOMAM 📖";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FBBF24;
+            color: #1E293B;
+            font-family: 'Bangers', cursive;
+            font-size: 12px;
+            letter-spacing: 2px;
+            padding: 3px 12px;
+            border-radius: 4px;
+            border: 2px solid #fff;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .hoja-carta .hoja-header h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 22px;
+            color: #FEF3C7;
+            margin: 4px 0 2px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #1E3A8A;
+        }
+        .hoja-carta .hoja-header .subtitulo {
+            font-family: 'Comic Neue', cursive;
+            font-size: 12px;
+            color: #FDE68A;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+        .hoja-carta .hoja-datos {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            font-size: 11px; color: #FDE68A; font-weight: 700;
+            margin-top: 6px; gap: 6px;
+            font-family: 'Comic Neue', cursive;
+            border-top: 1px dashed #FDE68A;
+            padding-top: 6px;
+        }
+        .hoja-carta .hoja-datos .linea {
+            display: inline-block;
+            border-bottom: 1px solid #FDE68A;
+            min-width: 80px;
+            margin-left: 4px;
+            height: 12px;
+        }
+        .hoja-carta .hoja-instruccion {
+            background: linear-gradient(180deg, #FEF3C7, #FDE68A);
+            border-left: 6px solid #DC2626;
+            border-right: 6px solid #DC2626;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12px;
+            color: #1E293B;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+            font-family: 'Comic Neue', cursive;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .hoja-carta .hoja-instruccion::before { content: "💬 "; color: #DC2626; }
+        .hoja-carta .hoja-instruccion::after { content: " 💬"; color: #DC2626; }
+
+        .hoja-carta .hoja-seccion { margin-bottom: 10px; flex: 1 1 auto; }
+        .hoja-carta .hoja-seccion h3 {
+            font-family: 'Bangers', cursive;
+            font-size: 15px;
+            color: #fff;
+            background: linear-gradient(135deg, #DC2626, #991B1B);
+            border: 2px solid #FBBF24;
+            padding: 5px 14px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            box-shadow: 0 3px 0 #7F1D1D;
+        }
+
+        .hoja-carta .hoja-pregunta {
+            font-size: 13px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #1E40AF;
+            border-left: 6px solid #DC2626;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-family: 'Comic Neue', cursive;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .hoja-carta .hoja-pregunta .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #FBBF24, #D97706);
+            color: #1E293B;
+            width: 28px; height: 28px;
+            text-align: center; border-radius: 50%;
+            font-weight: 900; font-size: 13px; flex-shrink: 0;
+            font-family: 'Bangers', cursive;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 0 #7F1D1D;
+        }
+        .hoja-carta .hoja-pregunta .emoji-p { font-size: 20px; flex-shrink: 0; }
+        .hoja-carta .hoja-pregunta strong { color: #DC2626; font-size: 13px; font-weight: 800; }
+        .hoja-carta .hoja-pregunta .poq {
+            font-family: 'Comic Neue', cursive;
+            color: #1E40AF;
+            font-size: 14px;
+            font-weight: 700;
+            background: rgba(251, 191, 36, 0.25);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 2px dashed #FBBF24;
+        }
+        .hoja-carta .hoja-linea {
+            border-bottom: 2px dotted #1E40AF;
+            height: 22px;
+            margin: 4px 0 4px 32px;
+        }
+
+        /* BOCADILLO */
+        .bocadillo-item {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #1E40AF;
+            border-radius: 20px 20px 20px 4px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .bocadillo-item::before {
+            content: "";
+            position: absolute;
+            bottom: -14px; left: 30px;
+            width: 0; height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 14px solid #1E40AF;
+        }
+        .bocadillo-item::after {
+            content: "";
+            position: absolute;
+            bottom: -10px; left: 33px;
+            width: 0; height: 0;
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-top: 10px solid #FEF3C7;
+        }
+        .bocadillo-item .bocadillo-icon { font-size: 32px; flex-shrink: 0; }
+        .bocadillo-item .bocadillo-info { flex: 1; }
+        .bocadillo-item .bocadillo-pregunta {
+            font-family: 'Comic Neue', cursive;
+            font-size: 14px;
+            color: #1E40AF;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .bocadillo-item .bocadillo-linea {
+            border-bottom: 2px dotted #1E40AF;
+            height: 20px;
+        }
+
+        /* TIRA CÓMICA (VINETAS) */
+        .tira-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .vineta-item {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 3px solid #1E40AF;
+            border-radius: 8px;
+            padding: 10px;
+            position: relative;
+            box-shadow: 0 4px 0 #B45309;
+            min-height: 80px;
+        }
+        .vineta-item .vineta-num {
+            position: absolute;
+            top: -12px; left: -12px;
+            background: #DC2626;
+            color: #FEF3C7;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bangers', cursive;
+            font-size: 16px;
+            border: 2px solid #fff;
+            box-shadow: 0 3px 0 #7F1D1D;
+        }
+        .vineta-item .vineta-contenido {
+            font-family: 'Comic Neue', cursive;
+            font-size: 12px;
+            color: #1E293B;
+            font-weight: 700;
+            margin-top: 4px;
+            margin-bottom: 6px;
+        }
+        .vineta-item .vineta-linea {
+            border-bottom: 2px dotted #1E40AF;
+            height: 20px;
+        }
+        .tira-piezas {
+            background: #fff;
+            border: 2px dashed #DC2626;
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .tira-piezas span {
+            display: inline-block;
+            background: linear-gradient(180deg, #FBBF24, #D97706);
+            color: #1E293B;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            margin: 2px;
+            font-family: 'Bangers', cursive;
+            font-size: 13px;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 0 #92400E;
+        }
+
+        /* ONOMATOPEYA */
+        .onomatopeya-item {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 3px solid #DC2626;
+            border-radius: 20px 20px 20px 4px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .onomatopeya-item .onomatopeya-burst {
+            font-family: 'Bangers', cursive;
+            font-size: 22px;
+            color: #DC2626;
+            background: #FBBF24;
+            padding: 4px 12px;
+            border-radius: 8px;
+            border: 3px solid #1E40AF;
+            transform: rotate(-8deg);
+            flex-shrink: 0;
+            text-shadow: 2px 2px 0 #FEF3C7;
+        }
+        .onomatopeya-item .onomatopeya-info { flex: 1; }
+        .onomatopeya-item .onomatopeya-pista {
+            font-family: 'Comic Neue', cursive;
+            font-size: 12px;
+            color: #1E40AF;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .onomatopeya-item .onomatopeya-linea {
+            border-bottom: 2px dotted #1E40AF;
+            height: 20px;
+        }
+
+        /* SÚPER HÉROE (CLASIFICAR) */
+        .heroe-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .heroe-item {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 3px solid #1E40AF;
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .heroe-item .heroe-titulo {
+            font-family: 'Bangers', cursive;
+            font-size: 13px;
+            color: #fff;
+            background: linear-gradient(135deg, #DC2626, #991B1B);
+            padding: 3px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+        .heroe-item .heroe-caja {
+            background: #fff;
+            border: 2px dashed #1E40AF;
+            border-radius: 6px;
+            min-height: 40px;
+            padding: 4px;
+        }
+        .heroe-banco {
+            background: #fff;
+            border: 2px dashed #DC2626;
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .heroe-banco strong {
+            font-family: 'Bangers', cursive;
+            font-size: 13px;
+            color: #DC2626;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .heroe-banco span {
+            display: inline-block;
+            background: linear-gradient(180deg, #FBBF24, #D97706);
+            color: #1E293B;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            margin: 2px;
+            font-family: 'Comic Neue', cursive;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 0 2px 0 #92400E;
+        }
+
+        /* COMPLETA LA VIÑETA */
+        .completa-item {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #1E40AF;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .completa-item .completa-esp {
+            font-family: 'Comic Neue', cursive;
+            font-size: 13px;
+            color: #1E293B;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .completa-item .completa-pista {
+            font-family: 'Comic Neue', cursive;
+            font-size: 11px;
+            color: #DC2626;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .completa-item .completa-linea {
+            border-bottom: 2px dotted #1E40AF;
+            height: 22px;
+        }
+
+        /* DIBUJA EL PERSONAJE */
+        .dibuja-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .dibuja-item {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 3px solid #1E40AF;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 4px 0 #B45309;
+            text-align: center;
+        }
+        .dibuja-item .dibuja-titulo {
+            font-family: 'Bangers', cursive;
+            font-size: 14px;
+            color: #DC2626;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+        .dibuja-item .dibuja-marco {
+            background: #fff;
+            border: 2px dashed #1E40AF;
+            border-radius: 6px;
+            height: 90px;
+            margin-bottom: 6px;
+            position: relative;
+        }
+        .dibuja-item .dibuja-marco::before {
+            content: "✏️";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+            opacity: 0.3;
+        }
+        .dibuja-item .dibuja-linea {
+            border-bottom: 2px dotted #1E40AF;
+            height: 20px;
+        }
+
+        /* NOTA PERIODÍSTICA */
+        .nota-item {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #1E40AF;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .nota-item .nota-titular {
+            font-family: 'Bangers', cursive;
+            font-size: 16px;
+            color: #DC2626;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .nota-item .nota-frase {
+            font-family: 'Comic Neue', cursive;
+            font-size: 12px;
+            color: #1E293B;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .nota-item .nota-linea {
+            border-bottom: 2px dotted #1E40AF;
+            height: 22px;
+        }
+
+        /* PENSAMIENTO */
+        .pensamiento-item {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #1E40AF;
+            border-radius: 20px 20px 20px 4px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #B45309;
+            position: relative;
+        }
+        .pensamiento-item::before {
+            content: "💭";
+            position: absolute;
+            top: -14px; left: 15px;
+            font-size: 22px;
+        }
+        .pensamiento-item .pensamiento-esp {
+            font-family: 'Comic Neue', cursive;
+            font-size: 13px;
+            color: #1E40AF;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .pensamiento-item .pensamiento-pista {
+            font-family: 'Comic Neue', cursive;
+            font-size: 11px;
+            color: #DC2626;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .pensamiento-item .pensamiento-linea {
+            border-bottom: 2px dotted #1E40AF;
+            height: 20px;
+        }
+
+        /* MARATÓN */
+        .maraton-comic {
+            background: linear-gradient(180deg, #fff, #FEF3C7);
+            border: 2px solid #1E40AF;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .maraton-comic .titulo-mar {
+            font-family: 'Bangers', cursive;
+            font-size: 15px;
+            color: #DC2626;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 6px;
+            border-bottom: 2px dashed #1E40AF;
+            padding-bottom: 4px;
+        }
+        .maraton-comic .pregunta-mar {
+            font-family: 'Comic Neue', cursive;
+            font-size: 12px;
+            color: #1E293B;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .maraton-comic .linea-mar {
+            border-bottom: 2px dotted #1E40AF;
+            height: 22px;
+            margin-bottom: 4px;
+        }
+        .maraton-comic .opciones-mar {
+            background: #fff;
+            border: 2px dashed #DC2626;
+            border-radius: 8px;
+            padding: 6px;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .maraton-comic .opciones-mar span {
+            display: inline-block;
+            background: linear-gradient(180deg, #FBBF24, #D97706);
+            color: #1E293B;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            margin: 2px;
+            font-family: 'Bangers', cursive;
+            font-size: 13px;
+            box-shadow: 0 2px 0 #92400E;
+        }
+        .maraton-comic table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 4px;
+        }
+        .maraton-comic table td {
+            background: #fff;
+            border: 2px solid #1E40AF;
+            padding: 5px 8px;
+            font-family: 'Comic Neue', cursive;
+            font-size: 12px;
+            color: #1E293B;
+            border-radius: 6px;
+        }
+        .maraton-comic table td.titulo-td {
+            background: linear-gradient(135deg, #DC2626, #991B1B);
+            color: #FEF3C7;
+            font-family: 'Bangers', cursive;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .hoja-carta .hoja-pie {
+            margin-top: 8px;
+            border-top: 2px double #1E40AF;
+            padding-top: 5px;
+            font-size: 10px;
+            color: #DC2626;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'Bangers', cursive;
+            letter-spacing: 2px;
+        }
+        .hoja-carta .hoja-pie::before { content: "💬 "; color: #1E40AF; }
+        .hoja-carta .hoja-pie::after { content: " 💥"; color: #1E40AF; }
+
+        @media (max-width: 768px) { .header-content h1 { font-size: 0.9rem; } .header-mascot { font-size: 4rem; } .modal-content { padding: 45px 22px 30px; } .modal-title { font-size: 0.85rem; } .btn-arcade { font-size: 0.75rem; padding: 15px; } }
+        @media (max-width: 550px) { .arcade-header { flex-direction: column; padding: 25px 20px; } .header-mascot { font-size: 3.5rem; } .header-content h1 { font-size: 0.75rem; } .screens-grid { grid-template-columns: 1fr 1fr; gap: 20px; } .screen-card { padding: 35px 12px 25px; } .screen-icon { font-size: 2.5rem; } .screen-card h3 { font-size: 0.65rem; } }
+        @media (max-width: 400px) { .screens-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="scanlines"></div>
+
+    <a href="index.html" style="position: fixed; top: 45px; right: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 12px 22px; text-decoration: none; border-radius: 12px; font-family: Arial, sans-serif; font-weight: bold; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); border: 3px solid white; display: flex; align-items: center; gap: 6px;">
+        ⬅️ 🏠 MENÚ PRINCIPAL
+    </a>
+
+    <div class="arcade-bg">
+        <div class="pixel-char" style="top: 12%; left: 3%; color: var(--neon-pink);">👾</div>
+        <div class="pixel-char" style="top: 30%; right: 4%; color: var(--neon-cyan);">🕹️</div>
+        <div class="pixel-char" style="top: 60%; left: 5%; color: var(--neon-yellow);">🎮</div>
+        <div class="pixel-char" style="top: 80%; right: 6%; color: var(--neon-green);">👾</div>
+        <div class="coin" style="top: 20%; left: 12%;">🪙</div>
+        <div class="coin" style="top: 50%; right: 10%; animation-delay: 1s;">🪙</div>
+        <div class="arcade-heart" style="top: 35%; left: 8%;">❤️</div>
+    </div>
+
+    <div class="container">
+        <header class="arcade-header">
+            <div class="header-content">
+                <h1>INSERT COIN ▶ ADVERBIOS INTERROGATIVOS</h1>
+                <p>— ARCADE POQOMAM —</p>
+            </div>
+            <div class="header-mascot" onclick="lanzarConfeti()">🕹️</div>
+        </header>
+
+        <div class="screens-grid">
+            <div class="screen-card screen-1" onclick="abrirModal('mConcepto')">
+                <div class="screen-icon">📺</div>
+                <h3>CONCEPTO</h3>
+                <p>▶ START</p>
+            </div>
+            <div class="screen-card screen-2" onclick="abrirModal('mVocabulario')">
+                <div class="screen-icon">🎯</div>
+                <h3>VOCABULARIO</h3>
+                <p>▶ 7 PALABRAS</p>
+            </div>
+            <div class="screen-card screen-3" onclick="abrirModal('mReglas')">
+                <div class="screen-icon">📋</div>
+                <h3>REGLAS</h3>
+                <p>▶ 5 PASOS</p>
+            </div>
+            <div class="screen-card screen-4" onclick="abrirModal('mNombre')">
+                <div class="screen-icon">🏆</div>
+                <h3>EVALUACIÓN</h3>
+                <p>▶ 10 NIVELES</p>
+            </div>
+            <div class="screen-card screen-5" onclick="abrirModalPDFs()">
+                <div class="screen-icon">📖</div>
+                <h3>HOJAS CÓMIC</h3>
+                <p>▶ 10 VIÑETAS</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mConcepto" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mConcepto')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">📺 CONCEPTO: Adverbios Interrogativos</div></div>
+            <div class="info-panel" style="text-align: center;"><p style="font-size: 3rem;">❓🔍📺</p></div>
+            <button class="btn-arcade pink" onclick="cerrarModal('mConcepto')">◀ CONTINUAR</button>
+        </div>
+    </div>
+
+    <div id="mVocabulario" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mVocabulario')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🎯 VOCABULARIO</div></div>
+            <div class="info-panel" style="text-align: center;"><p style="font-size: 3rem;">🎯📖✨</p></div>
+            <button class="btn-arcade pink" onclick="cerrarModal('mVocabulario')">◀ CONTINUAR</button>
+        </div>
+    </div>
+
+    <div id="mReglas" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mReglas')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">📋 REGLA GRAMATICAL</div></div>
+            <div class="info-panel" style="text-align: center;"><p style="font-size: 3rem;">📋📐✨</p></div>
+            <button class="btn-arcade pink" onclick="cerrarModal('mReglas')">◀ CONTINUAR</button>
+        </div>
+    </div>
+
+    <div id="mNombre" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mNombre')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🎮 NUEVO JUGADOR</div></div>
+            <div class="info-panel" style="text-align: center;"><p style="font-size: 3rem;">🎮🕹️✨</p></div>
+            <label style="font-weight: 800; color: var(--neon-yellow); font-size: 0.85rem; font-family: 'Press Start 2P', monospace;">▶ NOMBRE:</label>
+            <input type="text" id="txtNombre" class="custom-input" placeholder="PLAYER 1" maxlength="50">
+            <button class="btn-arcade" onclick="iniciarQuiz()">▶ PRESS START</button>
+            <button class="btn-arcade pink" style="margin-top: 10px;" onclick="cerrarModal('mNombre')">✖ SALIR</button>
+        </div>
+    </div>
+
+    <div id="mQuiz" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mQuiz')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🎮 LEVEL UP: Adverbios Interrogativos</div></div>
+            <div class="question-box"><p>1️⃣ ¿Cómo se dice '¿quién?' en Poqomam?</p><select id="p1" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">anyo'</option><option value="no">ahyo'</option></select></div>
+            <div class="question-box"><p>2️⃣ ¿Cómo se dice '¿dónde?' en Poqomam?</p><select id="p2" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">ahyo'</option><option value="no">qaj'um</option></select></div>
+            <div class="question-box"><p>3️⃣ ¿Cómo se dice '¿cómo?' en Poqomam?</p><select id="p3" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">kayo' nke</option><option value="no">anyo'</option></select></div>
+            <div class="question-box"><p>4️⃣ ¿Cómo se dice '¿por qué?' en Poqomam?</p><select id="p4" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">qaj'um</option><option value="no">jaruj</option></select></div>
+            <div class="question-box"><p>5️⃣ ¿Cómo se dice '¿para qué?' en Poqomam?</p><select id="p5" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">qamaj</option><option value="no">anyo'</option></select></div>
+            <div class="question-box"><p>6️⃣ ¿Cómo se dice '¿cuánto?' en Poqomam?</p><select id="p6" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">jarob'</option><option value="no">jaruj</option></select></div>
+            <div class="question-box"><p>7️⃣ ¿Cómo se dice '¿cuándo?' en Poqomam?</p><select id="p7" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">jaruj</option><option value="no">qamaj</option></select></div>
+            <div class="question-box"><p>8️⃣ ¿Qué indica la tilde en los adverbios interrogativos?</p><select id="p8" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Si la frase es pregunta o respuesta</option><option value="no">El número de palabras</option></select></div>
+            <div class="question-box"><p>9️⃣ Según la regla, ¿cuál es el primer elemento a escribir?</p><select id="p9" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">El adverbio interrogativo</option><option value="no">El verbo</option></select></div>
+            <div class="question-box"><p>🔟 Según la regla, ¿cuál es el último elemento?</p><select id="p10" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">El sustantivo</option><option value="no">El adverbio</option></select></div>
+            <button class="btn-arcade" onclick="guardar()">🌟 Enviar Respuestas ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL HOJAS CÓMIC PDF -->
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-content modal-pdf-container">
+            <button class="close-btn" onclick="cerrarModal('modalPDFs')">&times;</button>
+            <div class="modal-title" style="color: #DC2626;">📖 Hojas de Cómic Poqomam 💥</div>
+            <p style="font-size: 1.15rem; color: #1E293B; font-weight: 700; margin-bottom: 20px; text-align: center; font-family: 'Comic Neue', cursive;">
+                📚 10 hojas con actividades <strong>NUEVAS</strong> con estilo de <strong>historieta y cómic</strong>.<br>
+                ✏️ Cada hoja se descarga e imprime en <strong>UNA SOLA página carta</strong>.
+            </p>
+            <div class="hojas-lista" id="hojasLista"></div>
+            <button class="btn-arcade pink" style="margin-top:20px;" onclick="cerrarModal('modalPDFs')">✖ CERRAR</button>
+        </div>
+    </div>
+
+    <script>
+        const arcadeEmojis = ['⭐', '🕹️', '🎮', '👾', '🪙', '❤️', '✨', '💫', '🌟', '🎯'];
+        const arcadeColors = ['#ff00ff', '#00ffff', '#ffff00', '#00ff00', '#a855f7', '#ff6600'];
+        let lastTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTime < 90) return;
+            lastTime = now;
+            const p = document.createElement('div');
+            p.className = 'arcade-particle';
+            p.textContent = arcadeEmojis[Math.floor(Math.random() * arcadeEmojis.length)];
+            p.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+            p.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+            p.style.fontSize = (Math.random() * 12 + 14) + 'px';
+            p.style.color = arcadeColors[Math.floor(Math.random() * arcadeColors.length)];
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1300);
+        });
+        function abrirModal(id) { document.getElementById(id).style.display = 'flex'; if (id !== 'modalPDFs') { confetti({ particleCount: 60, spread: 90, origin: { y: 0.3 }, colors: arcadeColors }); } }
+        function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
+        function lanzarConfeti() { confetti({ particleCount: 130, spread: 110, origin: { y: 0.6 }, colors: arcadeColors }); }
+        function iniciarQuiz() {
+            const input = document.getElementById('txtNombre').value.trim();
+            if (!input) { alert('🎮 Escribe tu nombre.'); return; }
+            document.getElementById('lblEstudiante').innerText = input;
+            cerrarModal('mNombre');
+            abrirModal('mQuiz');
+            lanzarConfeti();
+        }
+        async function guardar() {
+            const alumno = document.getElementById('txtNombre').value.trim();
+            if (!alumno) { alert('🎮 Escribe tu nombre.'); return; }
+            let aciertos = 0, resueltas = 0;
+            for (let i = 1; i <= 10; i++) {
+                const el = document.getElementById(`p${i}`);
+                if (el) {
+                    const sel = el.value;
+                    if (sel !== "") resueltas++;
+                    if (sel === "ok") aciertos++;
+                }
+            }
+            const punteo = Math.round((aciertos / 10) * 100);
+            try {
+                const res = await fetch('/api/Adverbios/GuardarPunteo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ NombreEstudiante: alumno, PunteoTotal: punteo, PreguntasResueltas: resueltas }) });
+                if (res.ok) {
+                    lanzarConfeti();
+                    setTimeout(() => {
+                        alert(`🏆 ¡¡EXCELENTE ${alumno.toUpperCase()}!! 🎮\n\n⭐ Punteo: ${punteo}/100\n✅ Acertaste ${aciertos} de 10.`);
+                        cerrarModal('mQuiz');
+                        window.location.reload();
+                    }, 800);
+                } else { alert('⚠️ Error al guardar.'); }
+            } catch (e) { console.error(e); alert('📡 Problema de conexión.'); }
+        }
+
+        /* ============================================================ */
+        /* 📖 HOJAS DE EJERCICIOS PDF - ESTILO HISTORIETA / CÓMIC       */
+        /* ============================================================ */
+
+        const INTERROGATIVOS = [
+            { poq:"anyo'", es:"¿quién?", e:"👤" },
+            { poq:"ahyo'", es:"¿dónde?", e:"📍" },
+            { poq:"kayo' nke", es:"¿cómo?", e:"🎨" },
+            { poq:"qaj'um", es:"¿por qué?", e:"🤔" },
+            { poq:"qamaj", es:"¿para qué?", e:"💡" },
+            { poq:"jarob'", es:"¿cuánto?", e:"🔢" },
+            { poq:"jaruj", es:"¿cuándo?", e:"⏰" }
+        ];
+
+        function revolver(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+        function tomar(arr, n) { return revolver(arr).slice(0, n); }
+
+        function encabezado(numero, titulo, instruccion) {
+            return `
+            <div class="hoja-header">
+                <h1>📖 HISTORIETA POQOMAM 📖</h1>
+                <div class="subtitulo">Viñeta ${numero} · ${titulo}</div>
+                <div class="hoja-datos">
+                    <span>✏️ Artista: <span class="linea"></span></span>
+                    <span>📅 Fecha: <span class="linea"></span></span>
+                    <span>⭐ Punteo: <span class="linea"></span></span>
+                </div>
+            </div>
+            <div class="hoja-instruccion">${instruccion}</div>`;
+        }
+        function pie(n) { return `<div class="hoja-pie">Historieta Poqomam · Viñeta ${n} de 10 · 💬 ¡Sigue dibujando! 💥</div>`; }
+
+        /* HOJA 1 — 💬 BOCADILLO DE DIÁLOGO */
+        function hoja1() {
+            const sel = tomar(INTERROGATIVOS, 6);
+            let h = encabezado(1, "Bocadillo de Diálogo 💬", "Escribe la pregunta en Poqomam dentro del bocadillo de cada personaje.");
+            h += `<div class="hoja-seccion"><h3>💬 ¡Completa los bocadillos!</h3>`;
+            sel.forEach((p, i) => {
+                h += `<div class="bocadillo-item">
+                    <span class="bocadillo-icon">💬</span>
+                    <div class="bocadillo-info">
+                        <div class="bocadillo-pregunta">${i+1}. Escribe la pregunta para: <strong>${p.e} ${p.es}</strong></div>
+                        <div class="bocadillo-linea"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(1);
+        }
+
+        /* HOJA 2 — 📖 TIRA CÓMICA (ORDENAR) */
+        function hoja2() {
+            const frases = [
+                { esp:"¿Dónde se fue?", partes:["Ahyo'", "xbe?"] },
+                { esp:"¿Quién es el niño?", partes:["Anyo'", "ri", "ak'?"] },
+                { esp:"¿Cuánto es el maíz?", partes:["Jarob'", "ri", "kinwa?"] },
+                { esp:"¿Cómo se fue?", partes:["Kayo'", "nke", "xbe?"] }
+            ];
+            let h = encabezado(2, "Tira Cómica 📖", "Ordena las palabras para formar la pregunta correcta en cada viñeta.");
+            h += `<div class="hoja-seccion"><h3>📖 ¡Ordena cada viñeta!</h3>`;
+            frases.forEach((f, i) => {
+                const piezas = revolver([...f.partes]);
+                h += `<div class="tira-grid">
+                    <div class="vineta-item">
+                        <span class="vineta-num">${i+1}</span>
+                        <div class="vineta-contenido">🇪🇸 ${f.esp}</div>
+                        <div class="tira-piezas">${piezas.map(p => `<span>${p}</span>`).join("")}</div>
+                        <div class="vineta-linea"></div>
+                    </div>
+                    <div class="vineta-item">
+                        <span class="vineta-num">${i+1}</span>
+                        <div class="vineta-contenido">✏️ Dibuja o escribe lo que imaginas:</div>
+                        <div class="vineta-linea"></div>
+                        <div class="vineta-linea" style="margin-top:4px;"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(2);
+        }
+
+        /* HOJA 3 — 💥 ONOMATOPEYA */
+        function hoja3() {
+            const onomatopeyas = ["¡BAM!", "¡POW!", "¡ZAS!", "¡CRASH!", "¡BOOM!", "¡WOW!"];
+            const sel = tomar(INTERROGATIVOS, 6);
+            let h = encabezado(3, "Onomatopeya Gramatical 💥", "Escribe el adverbio interrogativo que corresponde según la pista en cada onomatopeya.");
+            h += `<div class="hoja-seccion"><h3>💥 ¡Descifra las onomatopeyas!</h3>`;
+            sel.forEach((p, i) => {
+                const ono = onomatopeyas[i % onomatopeyas.length];
+                h += `<div class="onomatopeya-item">
+                    <span class="onomatopeya-burst">${ono}</span>
+                    <div class="onomatopeya-info">
+                        <div class="onomatopeya-pista">${i+1}. Para preguntar ${p.es} ${p.e} escribo:</div>
+                        <div class="onomatopeya-linea"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(3);
+        }
+
+        /* HOJA 4 — 🦸 SÚPER HÉROE (CLASIFICAR) */
+        function hoja4() {
+            const tipos = ["tiempo", "lugar", "modo"];
+            const clasificacion = {
+                tiempo: "jaruj",
+                lugar: "ahyo'",
+                modo: "kayo' nke"
+            };
+            const piezas = revolver([
+                {p:"jaruj", t:"tiempo"}, {p:"jarob'", t:"cantidad"}, {p:"ahyo'", t:"lugar"},
+                {p:"kayo' nke", t:"modo"}, {p:"anyo'", t:"persona"}, {p:"qaj'um", t:"razón"}
+            ]);
+            let h = encabezado(4, "Súper Héroe 🦸", "Ayuda al héroe a clasificar cada poder según el tipo de pregunta.");
+            h += `<div class="hoja-seccion"><h3>🦸 ¡Clasifica los poderes!</h3>
+            <div class="heroe-banco">
+                <strong>⭐ PODERES DEL HÉROE:</strong>
+                ${piezas.map(p => `<span>${p.p}</span>`).join("")}
+            </div>
+            <div class="heroe-grid">`;
+            tipos.forEach(t => {
+                const nombres = {tiempo:"⏰ Tiempo", lugar:"📍 Lugar", modo:"🎨 Modo"};
+                h += `<div class="heroe-item">
+                    <span class="heroe-titulo">${nombres[t]}</span>
+                    <div class="heroe-caja"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(4);
+        }
+
+        /* HOJA 5 — ✏️ COMPLETA LA VIÑETA */
+        function hoja5() {
+            const frases = [
+                { esp:"¿Dónde está la casa?", hueco:"_______ wile ri ja?", tipo:"lugar", e:"🏠" },
+                { esp:"¿Quién es el niño?", hueco:"_______ ri ak'?", tipo:"persona", e:"👦" },
+                { esp:"¿Cuánto es el maíz?", hueco:"_______ ri kinwa?", tipo:"cantidad", e:"🌽" },
+                { esp:"¿Cuándo se fue?", hueco:"_______ xbe?", tipo:"tiempo", e:"🚶" },
+                { esp:"¿Cómo se fue?", hueco:"_______ xbe?", tipo:"modo", e:"🏃" },
+                { esp:"¿Por qué llovió?", hueco:"_______ xooq'?", tipo:"razón", e:"🌧️" }
+            ];
+            let h = encabezado(5, "Completa la Viñeta ✏️", "Escribe el adverbio interrogativo que falta en cada viñeta.");
+            h += `<div class="hoja-seccion"><h3>✏️ ¡Completa el diálogo!</h3>`;
+            frases.forEach((f, i) => {
+                h += `<div class="completa-item">
+                    <div class="completa-esp">${i+1}. ${f.e} ${f.hueco} <em>(${f.esp})</em></div>
+                    <div class="completa-pista">✏️ Tipo: ${f.tipo}</div>
+                    <div class="completa-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(5);
+        }
+
+        /* HOJA 6 — 🎨 DIBUJA EL PERSONAJE */
+        function hoja6() {
+            const sel = tomar(INTERROGATIVOS, 4);
+            let h = encabezado(6, "Dibuja el Personaje 🎨", "Dibuja un personaje que haga cada tipo de pregunta y escribe qué pregunta haría.");
+            h += `<div class="hoja-seccion"><h3>🎨 ¡Dibuja el personaje!</h3>
+            <div class="dibuja-grid">`;
+            sel.forEach((p, i) => {
+                h += `<div class="dibuja-item">
+                    <div class="dibuja-titulo">${i+1}. ${p.e} ${p.es}</div>
+                    <div class="dibuja-marco"></div>
+                    <div style="font-size:11px; color:#DC2626; font-weight:700; margin-bottom:4px;">✏️ Su pregunta:</div>
+                    <div class="dibuja-linea"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(6);
+        }
+
+        /* HOJA 7 — 📰 NOTA PERIODÍSTICA */
+        function hoja7() {
+            const notas = [
+                { titular:"¡ENCONTRADO!", esp:"¿Dónde está el libro?", e:"📚" },
+                { titular:"¡GRAN MISTERIO!", esp:"¿Quién se fue?", e:"🚶" },
+                { titular:"¡SORPRESA!", esp:"¿Cuánto cuesta?", e:"💰" },
+                { titular:"¡URGENTE!", esp:"¿Cuándo sucedió?", e:"⏰" }
+            ];
+            let h = encabezado(7, "Nota Periodística 📰", "Convierte cada titular en una pregunta en Poqomam.");
+            h += `<div class="hoja-seccion"><h3>📰 ¡Escribe el titular!</h3>`;
+            notas.forEach((n, i) => {
+                h += `<div class="nota-item">
+                    <div class="nota-titular">${n.titular} ${n.e}</div>
+                    <div class="nota-frase">✏️ Pregunta: <strong>${n.esp}</strong></div>
+                    <div style="font-size:11px; color:#DC2626; font-weight:700; margin-bottom:4px;">Escribe la pregunta en Poqomam:</div>
+                    <div class="nota-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(7);
+        }
+
+        /* HOJA 8 — 💭 PENSAMIENTO DEL PERSONAJE */
+        function hoja8() {
+            const sel = tomar(INTERROGATIVOS, 6);
+            let h = encabezado(8, "Pensamiento del Personaje 💭", "Escribe qué está pensando el personaje como una pregunta en Poqomam.");
+            h += `<div class="hoja-seccion"><h3>💭 ¿Qué está pensando?</h3>`;
+            sel.forEach((p, i) => {
+                h += `<div class="pensamiento-item">
+                    <div class="pensamiento-esp">${i+1}. El personaje piensa: <strong>${p.e} ${p.es}</strong></div>
+                    <div class="pensamiento-pista">✏️ Escribe su pregunta en Poqomam:</div>
+                    <div class="pensamiento-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(8);
+        }
+
+        /* HOJA 9 — 🎬 STORYBOARD */
+        function hoja9() {
+            const escenas = [
+                { p:"¿Dónde se fue?", t:"lugar" },
+                { p:"¿Quién es el niño?", t:"persona" },
+                { p:"¿Cuánto cuesta?", t:"cantidad" },
+                { p:"¿Cuándo sucedió?", t:"tiempo" }
+            ];
+            let h = encabezado(9, "Storyboard 🎬", "Dibuja y describe cada escena de tu historieta usando el adverbio interrogativo.");
+            h += `<div class="hoja-seccion"><h3>🎬 ¡Arma tu historieta!</h3>
+            <div class="dibuja-grid">`;
+            escenas.forEach((e, i) => {
+                h += `<div class="dibuja-item">
+                    <div class="dibuja-titulo">Escena ${i+1}: ${e.p}</div>
+                    <div class="dibuja-marco"></div>
+                    <div style="font-size:11px; color:#DC2626; font-weight:700; margin-bottom:4px;">✏️ Escribe la pregunta en Poqomam:</div>
+                    <div class="dibuja-linea"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(9);
+        }
+
+        /* HOJA 10 — 🏆 MARATÓN DE CÓMIC */
+        function hoja10() {
+            const sel = tomar(INTERROGATIVOS, 4);
+            let h = encabezado(10, "¡Maratón de Cómic! 🏆", "Completa las 4 pruebas del maratón. ¡Tú puedes, gran artista!");
+            h += `<div class="hoja-seccion">`;
+            h += `<div class="maraton-comic">
+                <span class="titulo-mar">💬 Prueba 1 · Escribe la pregunta</span>
+                <div class="pregunta-mar">¿Cómo preguntarías "${sel[0].es}" en Poqomam?</div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-comic">
+                <span class="titulo-mar">💥 Prueba 2 · Traduce al español</span>
+                <div class="pregunta-mar">Traduce: "<strong>${sel[1].poq}</strong>"</div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-comic">
+                <span class="titulo-mar">📖 Prueba 3 · Completa la tabla</span>
+                <div class="pregunta-mar">Escribe la traducción de cada adverbio interrogativo:</div>
+                <table>
+                    <tr><td class="titulo-td">anyo'</td><td></td></tr>
+                    <tr><td class="titulo-td">ahyo'</td><td></td></tr>
+                    <tr><td class="titulo-td">jaruj</td><td></td></tr>
+                </table>
+            </div>`;
+            h += `<div class="maraton-comic">
+                <span class="titulo-mar">🏆 Prueba 4 · Crea tu viñeta</span>
+                <div class="pregunta-mar">Escribe una pregunta completa en Poqomam:</div>
+                <div class="linea-mar"></div>
+                <div class="linea-mar" style="margin-top:6px;"></div>
+                <div style="font-size:11px; color:#DC2626; font-weight:700; margin-top:6px;">✏️ Adverbio usado: _______________________________</div>
+            </div>`;
+            h += `</div>`;
+            return h + pie(10);
+        }
+
+        const gen = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+        const titulos = {
+            1: "Bocadillo de Diálogo",
+            2: "Tira Cómica",
+            3: "Onomatopeya Gramatical",
+            4: "Súper Héroe",
+            5: "Completa la Viñeta",
+            6: "Dibuja el Personaje",
+            7: "Nota Periodística",
+            8: "Pensamiento del Personaje",
+            9: "Storyboard",
+            10: "¡Maratón de Cómic!"
+        };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `<h3>📖 Viñeta ${i} · ${titulos[i]} 💥</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll"><div class="hoja-carta" id="hojaCarta${i}">${gen[i]()}</div></div>`;
+                cont.appendChild(wrapper);
+            }
+            document.getElementById("modalPDFs").style.display = "flex";
+        }
+
+        /* ============================================================ */
+        /* 📄 DESCARGA PDF — HOJA COMPLETA EN 1 SOLA PÁGINA CARTA       */
+        /* ============================================================ */
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_Poqomam_Comic.pdf";
+
+            const opciones = {
+                margin: 0,
+                filename: nombre,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#FFF8E7',
+                    scrollX: 0,
+                    scrollY: 0,
+                    width: el.scrollWidth,
+                    height: el.scrollHeight
+                },
+                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' },
+                pagebreak: { mode: [] }
+            };
+
+            html2pdf().set(opciones).from(el).save();
+        }
+
+        /* ============================================================ */
+        /* 🖨️ IMPRIMIR — HOJA COMPLETA EN 1 SOLA PÁGINA CARTA           */
+        /* ============================================================ */
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+
+            const ventana = window.open('', '', 'width=900,height=1200');
+            const estilos = Array.from(document.styleSheets).map(s => {
+                try { return Array.from(s.cssRules).map(r => r.cssText).join(''); }
+                catch(e){ return ''; }
+            }).join('');
+
+            ventana.document.write(`
+                <html>
+                <head>
+                    <title>Hoja ${n}</title>
+                    <style>
+                        @page { size: letter portrait; margin: 0; }
+                        html, body { margin: 0; padding: 0; background: #FFF8E7; }
+                        .hoja-carta {
+                            width: 21.59cm !important;
+                            height: 27.94cm !important;
+                            max-height: 27.94cm !important;
+                            overflow: hidden !important;
+                            margin: 0 auto !important;
+                            box-shadow: none !important;
+                        }
+                        ${estilos}
+                    </style>
+                </head>
+                <body>${el.outerHTML}</body>
+                </html>
+            `);
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); ventana.close(); }, 600);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-arcade') || e.target.closest('.screen-card') || e.target.closest('.header-mascot') || e.target.closest('select') || e.target.closest('.close-btn') || e.target.closest('input') || e.target.closest('.btn-pdf') || e.target.closest('.btn-print') || e.target.closest('.modal-pdf-container')) return;
+            confetti({ particleCount: 12, spread: 45, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }, colors: arcadeColors });
+        });
+    </script>
+</body>
+</html>

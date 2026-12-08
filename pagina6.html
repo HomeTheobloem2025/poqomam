@@ -1,0 +1,1001 @@
+﻿﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 ¡Aventura Poqomam Parte 2! 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Baloo+2:wght@600;800&family=Orbitron:wght@700;900&family=Exo+2:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root { --primary-yellow: #FFD166; --primary-orange: #FF9F1C; --primary-pink: #FF477E; --primary-purple: #7026B9; --primary-blue: #118AB2; --primary-green: #06D6A0; }
+        * { box-sizing: border-box; font-family: 'Fredoka', 'Baloo 2', cursive, sans-serif; margin: 0; padding: 0; }
+        html, body { overflow-x: hidden; }
+        body { background: linear-gradient(180deg, #1a0b3d 0%, #3b1163 35%, #6a1b9a 70%, #4a148c 100%); min-height: 100vh; color: #fff; display: flex; flex-direction: column; align-items: center; padding: 20px; position: relative; overflow-x: hidden; }
+        .magic-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .cloud { position: absolute; background: rgba(255, 255, 255, 0.08); border-radius: 100px; filter: blur(2px); animation: floatCloud linear infinite; }
+        .cloud::before, .cloud::after { content: ''; position: absolute; background: inherit; border-radius: 50%; }
+        .cloud::before { width: 60%; height: 120%; top: -40%; left: 10%; }
+        .cloud::after { width: 50%; height: 100%; top: -30%; right: 10%; }
+        .cloud-1 { width: 220px; height: 70px; top: 15%; left: -250px; animation-duration: 45s; }
+        .cloud-2 { width: 160px; height: 55px; top: 40%; left: -200px; animation-duration: 60s; animation-delay: 5s; }
+        .cloud-3 { width: 300px; height: 90px; top: 70%; left: -350px; animation-duration: 55s; animation-delay: 10s; }
+        @keyframes floatCloud { 0% { transform: translateX(0); } 100% { transform: translateX(calc(100vw + 400px)); } }
+        .star { position: absolute; color: #FFD166; font-size: 1.2rem; animation: twinkle 2s infinite ease-in-out; opacity: 0.7; text-shadow: 0 0 10px currentColor; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); } 50% { opacity: 1; transform: scale(1.3) rotate(180deg); } }
+        .balloon { position: absolute; bottom: -100px; font-size: 2.5rem; animation: riseUp linear infinite; opacity: 0.85; }
+        @keyframes riseUp { 0% { transform: translateY(0) rotate(-5deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-110vh) rotate(5deg); opacity: 0; } }
+        .shooting-star { position: absolute; width: 3px; height: 3px; background: #fff; border-radius: 50%; box-shadow: 0 0 10px 3px #FFD166; animation: shoot 6s infinite linear; }
+        .shooting-star::after { content: ''; position: absolute; top: 50%; left: 0; width: 80px; height: 2px; background: linear-gradient(90deg, #fff, transparent); transform: translateY(-50%); }
+        .shooting-star:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .shooting-star:nth-child(2) { top: 60%; left: 30%; animation-delay: 3s; }
+        @keyframes shoot { 0% { transform: translate(0,0) rotate(-45deg); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(80vw, 80vh) rotate(-45deg); opacity: 0; } }
+        .floating-char { position: absolute; font-size: 3rem; animation: bobble 4s infinite ease-in-out; filter: drop-shadow(0 8px 6px rgba(0,0,0,0.5)); z-index: 1; pointer-events: none; }
+        @keyframes bobble { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-25px) rotate(5deg); } }
+        .magic-particle { position: fixed; pointer-events: none; font-size: 1.2rem; z-index: 9999; animation: particleFade 1s forwards ease-out; }
+        @keyframes particleFade { 0% { opacity: 1; transform: scale(1) rotate(0deg); } 100% { opacity: 0; transform: scale(0.3) translateY(-50px) rotate(360deg); } }
+        .main-container { max-width: 1100px; width: 100%; z-index: 2; text-align: center; position: relative; }
+        .hero-banner { background: linear-gradient(135deg, #FF9F1C 0%, #FF477E 35%, #7026B9 70%, #118AB2 100%); background-size: 300% 300%; border: 7px solid #FFF; border-radius: 55px; padding: 30px 35px; box-shadow: 0 20px 0px rgba(0, 0, 0, 0.4), 0 0 0 12px rgba(255, 209, 102, 0.6); display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; animation: gradientShift 8s infinite ease-in-out; position: relative; overflow: hidden; }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .hero-banner::before { content: ""; position: absolute; top: -50%; left: -20%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.25) 5%, transparent 60%); animation: rotateGlow 15s infinite linear; pointer-events: none; }
+        @keyframes rotateGlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .mascot-box { font-size: 5.5rem; animation: mascot-wiggle 2s infinite ease-in-out; cursor: pointer; filter: drop-shadow(0 10px 12px rgba(0,0,0,0.5)); transition: transform 0.3s; line-height: 1; position: relative; z-index: 2; }
+        .mascot-box:hover { transform: scale(1.3) rotate(15deg); }
+        @keyframes mascot-wiggle { 0%, 100% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-18deg) scale(1.12); } 75% { transform: rotate(18deg) scale(1.12); } }
+        .title-box h1 { font-family: 'Baloo 2', cursive; font-size: 3rem; font-weight: 800; letter-spacing: 2px; background: linear-gradient(180deg, #fff 0%, #FFD166 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(5px 5px 0 #000) drop-shadow(0 0 15px rgba(255, 209, 102, 0.8)); animation: titlePop 2s infinite alternate; }
+        @keyframes titlePop { 0% { transform: scale(1); } 100% { transform: scale(1.03); } }
+        .title-box p { font-size: 1.3rem; background: rgba(0,0,0,0.35); padding: 10px 25px; border-radius: 30px; display: inline-block; margin-top: 10px; backdrop-filter: blur(6px); border: 3px solid rgba(255,255,255,0.6); font-weight: 600; }
+        .worlds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-bottom: 40px; padding: 0 10px; }
+        .world-card { border: 6px solid #FFF; border-radius: 40px; padding: 30px 18px; cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 15px 0px rgba(0, 0, 0, 0.35), 0 0 30px rgba(255,255,255,0.2); display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; animation: cardFloat 3s infinite alternate ease-in-out; }
+        .world-card:nth-child(2) { animation-delay: 0.4s; }
+        .world-card:nth-child(3) { animation-delay: 0.8s; }
+        .world-card:nth-child(4) { animation-delay: 1.2s; }
+        .world-card:nth-child(5) { animation-delay: 1.6s; }
+        .world-card:nth-child(6) { animation-delay: 2s; }
+        @keyframes cardFloat { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(-12px) rotate(0.5deg); } }
+        .world-card::before { content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.4) 50%, transparent 60%); animation: shine 3s infinite; pointer-events: none; }
+        @keyframes shine { 0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); } 100% { transform: translateX(100%) translateY(100%) rotate(45deg); } }
+        .card-1 { background: linear-gradient(180deg, #FFD166 0%, #FF9F1C 100%); }
+        .card-2 { background: linear-gradient(180deg, #FF477E 0%, #7026B9 100%); }
+        .card-3 { background: linear-gradient(180deg, #06D6A0 0%, #118AB2 100%); }
+        .card-4 { background: linear-gradient(180deg, #FF9F1C 0%, #FF477E 100%); }
+        .card-5 { background: linear-gradient(180deg, #c084fc 0%, #7e22ce 100%); }
+        .card-6 { background: linear-gradient(180deg, #0F172A 0%, #4C1D95 100%); }
+        .world-card:hover { transform: translateY(-22px) scale(1.08) rotate(-1deg); box-shadow: 0 28px 0px rgba(0, 0, 0, 0.35), 0 0 50px rgba(255, 209, 102, 0.9); }
+        .world-icon { font-size: 4.5rem; margin-bottom: 15px; transition: transform 0.5s; filter: drop-shadow(0 10px 8px rgba(0,0,0,0.4)); }
+        .world-card:hover .world-icon { transform: rotate(20deg) scale(1.3); }
+        .world-card h3 { font-family: 'Baloo 2', cursive; font-size: 1.7rem; font-weight: 800; text-shadow: 3px 3px 0 #000, 0 0 15px rgba(0,0,0,0.5); color: #fff; margin-bottom: 8px; }
+        .world-card p { font-size: 1.15rem; background: rgba(0,0,0,0.25); padding: 6px 14px; border-radius: 20px; font-weight: 600; border: 2px solid rgba(255,255,255,0.3); }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 10px; }
+        .modal-body { background: linear-gradient(180deg, #2b193d 0%, #1a0b3d 100%); border: 8px solid var(--primary-yellow); border-radius: 50px; padding: 40px 35px; width: 95%; max-width: 95%; max-height: 92vh; overflow-y: auto; box-shadow: 0 28px 0px rgba(0,0,0,0.6), 0 0 0 12px rgba(255, 159, 28, 0.5); animation: pop-modal 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align: center; position: relative; }
+        @keyframes pop-modal { 0% { transform: scale(0) rotate(-15deg); opacity: 0; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+        .modal-title { font-family: 'Baloo 2', cursive; font-size: 2.6rem; font-weight: 800; color: var(--primary-yellow); text-shadow: 4px 4px 0px #000, 0 0 25px #FFD166; margin-bottom: 25px; }
+        .info-card-text { background: rgba(255, 255, 255, 0.12); border-radius: 30px; padding: 25px; font-size: 1.4rem; line-height: 1.7; margin-bottom: 20px; text-align: left; border: 4px dashed var(--primary-green); }
+        .game-table { width: 100%; border-collapse: separate; border-spacing: 0 14px; margin: 20px 0; }
+        .game-table th { background: linear-gradient(180deg, var(--primary-purple), #4a148c); color: var(--primary-yellow); padding: 18px; font-size: 1.5rem; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 5px 0 rgba(0,0,0,0.3); }
+        .game-table td { background: rgba(255, 255, 255, 0.15); padding: 16px; font-size: 1.3rem; border-radius: 18px; font-weight: bold; border: 2px solid rgba(255,255,255,0.35); }
+        .word-highlight { color: var(--primary-green); font-size: 1.5rem; text-shadow: 0 0 15px #06D6A0; font-weight: 700; }
+        .btn-game { background: linear-gradient(180deg, #10B981, #059669); color: #000; border: 5px solid #FFF; padding: 18px 45px; border-radius: 35px; font-size: 1.6rem; font-weight: 700; cursor: pointer; box-shadow: 0 12px 0px #047857; transition: all 0.15s; display: inline-block; margin-top: 18px; text-transform: uppercase; letter-spacing: 1px; position: relative; }
+        .btn-game:hover { transform: translateY(-6px) scale(1.05); box-shadow: 0 18px 0px #047857; }
+        .btn-game:active { transform: translateY(6px); box-shadow: 0 6px 0px #047857; }
+        .btn-close { background: linear-gradient(180deg, #FF477E, #be123c); box-shadow: 0 12px 0px #9f1239; color: white; }
+        .input-game { width: 100%; padding: 22px; border-radius: 30px; border: 6px solid var(--primary-yellow); font-size: 1.6rem; text-align: center; outline: none; margin: 25px 0; background: #fff; color: #000; font-weight: 700; }
+        .quiz-card { background: rgba(255, 255, 255, 0.12); border: 4px solid rgba(255, 209, 102, 0.7); border-radius: 28px; padding: 25px; margin-bottom: 22px; text-align: left; }
+        .quiz-card p { font-size: 1.4rem; margin-bottom: 14px; font-weight: 600; color: #FFD166; text-shadow: 2px 2px 0 #000; }
+        .select-game { width: 100%; padding: 16px; border-radius: 18px; border: 4px solid var(--primary-green); font-size: 1.3rem; background: #fff; color: #000; font-weight: 600; outline: none; }
+        .tabla-frases { width: 100%; border-collapse: separate; border-spacing: 0 10px; margin: 15px 0; }
+        .tabla-frases th { background: linear-gradient(180deg, var(--primary-pink), #be123c); color: #fff; padding: 14px; font-size: 1.15rem; border-radius: 18px; border: 3px solid #fff; }
+        .tabla-frases td { background: rgba(255, 255, 255, 0.15); color: #fff; padding: 14px; font-size: 1.15rem; border-radius: 18px; font-weight: 800; border: 2px solid rgba(255,255,255,0.35); }
+        .poqomam-frase { color: var(--primary-green); font-weight: 900; text-shadow: 0 0 10px #06D6A0; }
+        .btn-audio { background: linear-gradient(180deg, var(--primary-pink), #be123c); color: #fff; border: 3px solid #fff; border-radius: 50%; width: 42px; height: 42px; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 0 #9f1239; }
+        .frase-icono { font-size: 50px; display: block; margin-bottom: 5px; }
+
+        /* ============================================================ */
+        /* 🚀 HOJAS DE EJERCICIOS PDF - ESTILO CÓSMICO MÁGICO           */
+        /* ============================================================ */
+        .modal-pdf-container { max-width: 95% !important; background: #0F172A !important; border-color: #38BDF8 !important; }
+        .hojas-lista { display: flex; flex-direction: column; gap: 24px; }
+        .hoja-wrapper {
+            background: linear-gradient(145deg, #1E293B, #0F172A);
+            border: 3px solid #38BDF8;
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.35), inset 0 0 20px rgba(56, 189, 248, 0.08);
+        }
+        .hoja-wrapper h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            color: #38BDF8;
+            margin-bottom: 12px;
+            text-align: center;
+            letter-spacing: 3px;
+            text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+            text-transform: uppercase;
+        }
+        .hoja-acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+        .btn-pdf, .btn-print {
+            padding: 10px 20px; border: 2px solid #38BDF8;
+            border-radius: 10px; font-weight: 900; font-size: 13px;
+            cursor: pointer; color: #0F172A; transition: .2s ease;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            background: linear-gradient(135deg, #38BDF8, #06D6A0);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+        .btn-print { background: linear-gradient(135deg, #FFD166, #FF9F1C); border-color: #FFD166; box-shadow: 0 0 15px rgba(255, 209, 102, 0.5); }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.7); }
+        .hoja-scroll { overflow-x: auto; background: #050B20; border-radius: 10px; padding: 14px; }
+
+        .hoja-carta {
+            width: 21.59cm; min-height: 27.94cm;
+            background: #FFFFFF;
+            background-image:
+                radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.10), transparent 40%),
+                radial-gradient(circle at 88% 20%, rgba(255, 209, 102, 0.10), transparent 40%),
+                radial-gradient(circle at 50% 90%, rgba(192, 132, 252, 0.10), transparent 40%),
+                radial-gradient(circle, #1E293B 1px, transparent 1.5px),
+                radial-gradient(circle, #FFD166 1px, transparent 1.5px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 60px 60px, 90px 90px;
+            background-position: 0 0, 0 0, 0 0, 10px 20px, 30px 40px;
+            color: #0F172A;
+            padding: 1cm 1cm;
+            margin: 0 auto;
+            font-family: 'Exo 2', 'Fredoka', Arial, sans-serif;
+            box-sizing: border-box;
+            border: 6px solid #38BDF8;
+            border-radius: 8px;
+            position: relative;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+
+        .hoja-carta .hoja-header {
+            background: linear-gradient(135deg, #0F172A, #4C1D95);
+            border: 3px solid #38BDF8;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 16px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+        }
+        .hoja-carta .hoja-header::before {
+            content: "✦ 🚀 ✦ 🌟 ✦ 🪐 ✦";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0F172A;
+            padding: 0 12px;
+            font-size: 14px;
+            color: #FFD166;
+            letter-spacing: 2px;
+        }
+        .hoja-carta .hoja-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            color: #38BDF8;
+            margin: 8px 0 4px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+        }
+        .hoja-carta .hoja-header .subtitulo {
+            font-family: 'Exo 2', sans-serif;
+            font-size: 15px;
+            color: #FFD166;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+        .hoja-carta .hoja-datos {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            font-size: 12px; color: #fff; font-weight: 700;
+            margin-top: 12px; gap: 8px;
+            font-family: 'Exo 2', sans-serif;
+            border-top: 1px dashed #38BDF8;
+            padding-top: 8px;
+        }
+        .hoja-carta .hoja-datos .linea {
+            display: inline-block;
+            border-bottom: 2px solid #FFD166;
+            min-width: 100px;
+            margin-left: 4px;
+            height: 14px;
+        }
+        .hoja-carta .hoja-instruccion {
+            background: linear-gradient(135deg, #FFF3C4, #FFE7A0);
+            border-left: 6px solid #FF9F1C;
+            border-right: 6px solid #FF9F1C;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #7A4B00;
+            font-weight: 800;
+            margin-bottom: 18px;
+            text-align: center;
+            font-family: 'Exo 2', sans-serif;
+            box-shadow: 0 4px 12px rgba(255, 159, 28, 0.2);
+        }
+        .hoja-carta .hoja-instruccion::before { content: "🌠 "; font-size: 16px; }
+        .hoja-carta .hoja-instruccion::after { content: " 🌠"; font-size: 16px; }
+
+        .hoja-carta .hoja-seccion { margin-bottom: 16px; }
+        .hoja-carta .hoja-seccion h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 15px;
+            color: #fff;
+            background: linear-gradient(135deg, #4C1D95, #7026B9);
+            padding: 8px 16px;
+            border-radius: 999px;
+            display: inline-block;
+            margin-bottom: 12px;
+            letter-spacing: 1.5px;
+            box-shadow: 0 0 15px rgba(76, 29, 149, 0.4);
+            text-transform: uppercase;
+        }
+
+        .hoja-carta .hoja-pregunta {
+            font-size: 15px;
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            background: linear-gradient(135deg, #F0F9FF, #E0F2FE);
+            border: 2px solid #38BDF8;
+            border-left: 5px solid #4C1D95;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-family: 'Exo 2', sans-serif;
+            box-shadow: 0 2px 8px rgba(56, 189, 248, 0.15);
+        }
+        .hoja-carta .hoja-pregunta .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #4C1D95, #7026B9); color: #FFD166;
+            width: 28px; height: 28px; line-height: 28px;
+            text-align: center; border-radius: 50%;
+            font-weight: 900; font-size: 14px; flex-shrink: 0;
+            font-family: 'Orbitron', sans-serif;
+            box-shadow: 0 0 12px rgba(76, 29, 149, 0.6);
+        }
+        .hoja-carta .hoja-pregunta .emoji-p { font-size: 26px; flex-shrink: 0; }
+        .hoja-carta .hoja-pregunta strong { color: #4C1D95; font-size: 16px; font-weight: 800; }
+        .hoja-carta .hoja-pregunta .poq {
+            font-family: 'Orbitron', sans-serif;
+            color: #06D6A0;
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(6, 214, 160, 0.4);
+        }
+        .hoja-carta .hoja-opciones {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 8px; margin-top: 8px; width: 100%;
+        }
+        .hoja-carta .hoja-opciones label {
+            font-size: 14px; color: #0F172A;
+            background: #fff; border: 2px solid #38BDF8;
+            border-radius: 8px; padding: 8px;
+            display: flex; align-items: center; gap: 8px;
+            font-weight: 700; font-family: 'Exo 2', sans-serif;
+        }
+        .hoja-carta .hoja-opciones input[type="radio"] { transform: scale(1.3); accent-color: #4C1D95; }
+        .hoja-carta .hoja-linea {
+            border-bottom: 2px dotted #4C1D95;
+            height: 28px;
+            margin: 6px 0 6px 36px;
+        }
+        .hoja-carta .empareja-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 10px; }
+        .hoja-carta .empareja-col { display: flex; flex-direction: column; gap: 10px; }
+        .hoja-carta .empareja-item {
+            background: linear-gradient(135deg, #FFF8E1, #FFF3C4);
+            border: 2px solid #FFD166;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex; align-items: center; gap: 10px;
+            font-family: 'Exo 2', sans-serif;
+            color: #7A4B00;
+        }
+        .hoja-carta .empareja-item .num-circulo {
+            background: linear-gradient(135deg, #4C1D95, #7026B9); color: #FFD166;
+            width: 26px; height: 26px; line-height: 26px;
+            text-align: center; border-radius: 50%;
+            font-size: 12px; flex-shrink: 0;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+        }
+        .hoja-carta .empareja-item .emoji-i { font-size: 22px; }
+        .hoja-carta .empareja-item.derecha { background: linear-gradient(135deg, #E0F2FE, #BAE6FD); border-color: #38BDF8; color: #0F172A; }
+        .hoja-carta .empareja-item.derecha .num-circulo { background: linear-gradient(135deg, #38BDF8, #06D6A0); color: #0F172A; }
+
+        .hoja-carta .sopa-grid {
+            display: grid; grid-template-columns: repeat(10, 1fr);
+            gap: 3px; max-width: 340px; margin: 0 auto;
+            border: 2px solid #4C1D95; padding: 6px;
+            background: linear-gradient(135deg, #F0F9FF, #E0F2FE);
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(76, 29, 149, 0.2);
+        }
+        .hoja-carta .sopa-grid div {
+            aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+            font-size: 15px; font-weight: 900;
+            border: 1px solid #BAE6FD;
+            background: #FFFFFF;
+            color: #4C1D95; border-radius: 3px;
+            font-family: 'Orbitron', monospace;
+        }
+        .hoja-carta .sopa-palabras {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            justify-content: center; margin-top: 14px;
+        }
+        .hoja-carta .sopa-palabras span {
+            background: linear-gradient(135deg, #FFF3C4, #FFD166);
+            border: 2px solid #FF9F1C;
+            padding: 5px 12px; border-radius: 999px;
+            color: #7A4B00; font-weight: 900; font-size: 13px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .hoja-carta .vf-lista { display: flex; flex-direction: column; gap: 10px; }
+        .hoja-carta .vf-item {
+            display: flex; align-items: center; gap: 12px;
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border: 2px solid #06D6A0;
+            border-radius: 10px; padding: 10px 12px;
+        }
+        .hoja-carta .vf-item .emoji-vf { font-size: 24px; }
+        .hoja-carta .vf-item .texto-vf { flex: 1; font-size: 14px; font-weight: 700; color: #065F46; font-family: 'Exo 2', sans-serif; }
+        .hoja-carta .vf-item .cajas { display: flex; gap: 8px; }
+        .hoja-carta .vf-item .caja-v, .hoja-carta .vf-item .caja-f {
+            width: 38px; height: 38px;
+            border: 2px solid #4C1D95; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; font-weight: 900; background: #FFFFFF;
+            color: #4C1D95;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .hoja-carta .contar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .hoja-carta .contar-item {
+            background: linear-gradient(135deg, #FFF8E1, #FFF3C4);
+            border: 2px solid #FFD166;
+            border-radius: 10px; padding: 12px; text-align: center;
+        }
+        .hoja-carta .contar-item .emoji-c { font-size: 38px; margin-bottom: 6px; }
+        .hoja-carta .contar-item .nombre-c { font-size: 13px; font-weight: 700; color: #7A4B00; margin-bottom: 6px; font-family: 'Exo 2', sans-serif; }
+        .hoja-carta .contar-item .caja-dibujo {
+            border: 2px dashed #FF9F1C;
+            border-radius: 6px;
+            height: 70px;
+            background: #FFFFFF;
+        }
+
+        .hoja-carta .hoja-pie {
+            margin-top: 18px;
+            border-top: 3px solid #4C1D95;
+            padding-top: 8px;
+            font-size: 11px;
+            color: #4C1D95;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .hoja-carta .hoja-pie::before { content: "🚀 "; }
+        .hoja-carta .hoja-pie::after { content: " ✨"; }
+
+        @media(max-width:900px) { .hoja-carta { width: 100%; min-height: auto; padding: 14px; } }
+        @media (max-width: 768px) { .title-box h1 { font-size: 2.2rem; } .mascot-box { font-size: 4rem; } .modal-body { padding: 30px 22px; } .modal-title { font-size: 2rem; } .btn-game { font-size: 1.3rem; padding: 15px 30px; } }
+        @media (max-width: 550px) { .hero-banner { flex-direction: column; padding: 25px 20px; } .mascot-box { font-size: 3.5rem; } .title-box h1 { font-size: 1.7rem; } .worlds-grid { grid-template-columns: 1fr 1fr; gap: 18px; } .world-card { padding: 20px 12px; } .world-card h3 { font-size: 1.3rem; } .world-card p { font-size: 0.95rem; } }
+        @media (max-width: 400px) { .worlds-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 15px; right: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 12px 22px; text-decoration: none; border-radius: 12px; font-family: Arial, sans-serif; font-weight: bold; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 20px rgba(255,87,34,0.6); border: 3px solid white; display: flex; align-items: center; gap: 6px;">
+        ⬅ 🏠 MENÚ PRINCIPAL
+    </a>
+
+    <div class="magic-bg">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="floating-char" style="top: 12%; left: 3%; animation-delay: 0s;">🦄</div>
+        <div class="floating-char" style="top: 25%; right: 4%; animation-delay: 1s;">🌈</div>
+        <div class="floating-char" style="top: 60%; left: 2%; animation-delay: 2s;">🐢</div>
+        <div class="floating-char" style="top: 75%; right: 3%; animation-delay: 1.5s;">🦋</div>
+        <div class="floating-char" style="top: 45%; left: 4%; animation-delay: 0.5s;">🐝</div>
+        <div class="balloon" style="left: 8%; animation-duration: 12s;">🎈</div>
+        <div class="balloon" style="left: 45%; animation-duration: 14s; animation-delay: 5s;">🎈</div>
+        <div class="balloon" style="left: 85%; animation-duration: 13s; animation-delay: 7s;">🎈</div>
+    </div>
+
+    <div class="main-container">
+        <header class="hero-banner">
+            <div class="mascot-box" onclick="lanzarConfeti()">🐾</div>
+            <div class="title-box">
+                <h1>📦 B. ARTÍCULOS Y POSESIVOS ✨</h1>
+                <p>✨ 🔢 Plurales y Palabras con Vocal en Poqomam 🎵 ✨</p>
+            </div>
+            <div class="mascot-box" onclick="lanzarConfeti()">🦜</div>
+        </header>
+
+        <div class="worlds-grid">
+            <div class="world-card card-1" onclick="abrirModal('modalArticulos')">
+                <div class="world-icon">📦</div>
+                <h3>1️⃣ 📦 Artículo Plural</h3>
+                <p>🔢 El uso del artículo take' ✨</p>
+            </div>
+            <div class="world-card card-2" onclick="abrirModal('modalEjemplos')">
+                <div class="world-icon">🔍</div>
+                <h3>2️⃣ 🔍 Ejemplos</h3>
+                <p>👀 Singular vs. Plural 🎯</p>
+            </div>
+            <div class="world-card card-3" onclick="abrirModal('modalVocales')">
+                <div class="world-icon">🔤</div>
+                <h3>3️⃣ 🔤 Con Vocales</h3>
+                <p>🎵 Posesivos antes de vocal ✨</p>
+            </div>
+            <div class="world-card card-4" onclick="abrirModal('modalFrases')">
+                <div class="world-icon">🎁</div>
+                <h3>4️⃣ 🎁 20 Frases</h3>
+                <p>✨ ¡Posesivo + Adjetivo + Sustantivo! 🎯</p>
+            </div>
+            <div class="world-card card-5" onclick="abrirModal('modalNombre')">
+                <div class="world-icon">🏆</div>
+                <h3>5️⃣ 🏆 Evaluación</h3>
+                <p>⚡ Quiz interactivo (10 Preguntas) 📝</p>
+            </div>
+            <div class="world-card card-6" onclick="abrirModalPDFs()">
+                <div class="world-icon">🚀</div>
+                <h3>6️⃣ 🚀 Hojas Cósmicas</h3>
+                <p>🖨️ 10 hojas PDF tamaño carta ✨</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalArticulos" class="modal-overlay">
+        <div class="modal-body">
+            <div class="modal-title">📦 Artículo Plural (los/las) ✨</div>
+            <div class="info-card-text">
+                <h4 style="color: var(--primary-yellow); text-align: center; margin-bottom: 15px;">📖 REPASO DE LA LECCIÓN ANTERIOR ✨</h4>
+                <p>🌟 En el <strong>juego anterior</strong> aprendimos sobre las <strong>8 Categorías Gramaticales</strong> y también vimos los <strong>Adjetivos Posesivos</strong> (nu, a, ru, ka). ¡Ahora vamos a combinarlos con el artículo plural <em>take'</em>! 🚀</p>
+            </div>
+            <div class="info-card-text"><p>📌 <strong>B. Utilizaremos el artículo los/las ➔ take'</strong> 🔢</p></div>
+            <table class="game-table">
+                <thead><tr><th>🇪🇸 Español</th><th>🇬🇹 Poqomam</th></tr></thead>
+                <tbody>
+                    <tr><td>🙋 mis</td><td class="word-highlight">nu take'</td></tr>
+                    <tr><td>👤 tus</td><td class="word-highlight">a take'</td></tr>
+                    <tr><td>🧑 sus</td><td class="word-highlight">ki take'</td></tr>
+                    <tr><td>👥 nuestros/as</td><td class="word-highlight">ka take'</td></tr>
+                </tbody>
+            </table>
+            <button class="btn-game btn-close" onclick="cerrarModal('modalArticulos')">👍 ¡Entendido! ✨</button>
+        </div>
+    </div>
+
+    <div id="modalEjemplos" class="modal-overlay">
+        <div class="modal-body">
+            <div class="modal-title">🔍 Ejemplos Comparativos ✨</div>
+            <p style="color: var(--primary-yellow); font-size: 1.5rem; margin-bottom: 15px;">🎯 Singular vs Plural 🔢:</p>
+            <table class="game-table">
+                <thead><tr><th>1️⃣ Ejemplo Singular</th><th>🔢 Ejemplo Plural</th></tr></thead>
+                <tbody>
+                    <tr><td>🏠 mi casa ➔ <strong>nu paat</strong></td><td>🏠 mis casas ➔ <strong>take' nu paat</strong></td></tr>
+                    <tr><td>🐱 tu gato ➔ <strong>a miix</strong></td><td>🐱 tus gatos ➔ <strong>take' a miix</strong></td></tr>
+                    <tr><td>🐶 su perro ➔ <strong>ru tz'e'</strong></td><td>🐶 sus perros ➔ <strong>take' ki tz'e'</strong></td></tr>
+                    <tr><td>👕 nuestra playera ➔ <strong>ka kamex</strong></td><td>👕 nuestras playeras ➔ <strong>take' ka kamex</strong></td></tr>
+                </tbody>
+            </table>
+            <button class="btn-game btn-close" onclick="cerrarModal('modalEjemplos')">🚀 ¡Genial! ✨</button>
+        </div>
+    </div>
+
+    <div id="modalVocales" class="modal-overlay">
+        <div class="modal-body">
+            <div class="modal-title">🔤 Palabras que Inician con Vocal ✨</div>
+            <div class="info-card-text">
+                <p>🎵 Conozcamos los adjetivos posesivos colocados antes del sustantivo en forma singular y con palabras que inician con <strong>vocal</strong> 🔤:</p>
+            </div>
+            <table class="game-table">
+                <thead><tr><th>🇪🇸 Español</th><th>🇬🇹 Poqomam</th></tr></thead>
+                <tbody>
+                    <tr><td>🙋 mi</td><td class="word-highlight">w</td></tr>
+                    <tr><td>👤 tu</td><td class="word-highlight">aw</td></tr>
+                    <tr><td>🧑 su</td><td class="word-highlight">r</td></tr>
+                    <tr><td>👥 nuestro/a</td><td class="word-highlight">k</td></tr>
+                    <tr><td>👨‍👩‍👧 vuestro (ustedes)</td><td class="word-highlight">aw-ta</td></tr>
+                </tbody>
+            </table>
+            <button class="btn-game btn-close" onclick="cerrarModal('modalVocales')">✨ ¡Excelente! ✨</button>
+        </div>
+    </div>
+
+    <div id="modalFrases" class="modal-overlay">
+        <div class="modal-body" style="border-color: #c084fc;">
+            <div class="modal-title" style="color: #c084fc;">🎁 ¡20 Frases Mágicas! ✨🎩</div>
+            <div class="info-card-text" style="border-left-color: #c084fc; text-align: center;">
+                <p>🎯 Aprende frases con <strong>Posesivo + Adjetivo + Sustantivo</strong> ✨<br>🔊 ¡Haz clic en 🔊 para escuchar cada frase! 🎧</p>
+            </div>
+            <table class="tabla-frases">
+                <thead><tr><th>🇪🇸 Español</th><th>🇬🇹 Poqomam</th><th>🔊</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="frase-icono">🏠</span>mis casas bonitas</td><td class="poqomam-frase">take' nu moox paat</td><td><button class="btn-audio" onclick="hablar('take nu moox paat')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🐱</span>tus gatos blancos</td><td class="poqomam-frase">take' a saq miix</td><td><button class="btn-audio" onclick="hablar('take a saq miix')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🐶</span>sus perros grandes</td><td class="poqomam-frase">take' ki nem tz'e'</td><td><button class="btn-audio" onclick="hablar('take ki nem tze')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">👕</span>nuestras playeras verdes</td><td class="poqomam-frase">take' ka rax kamex</td><td><button class="btn-audio" onclick="hablar('take ka rax kamex')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">📖</span>mis libros pequeños</td><td class="poqomam-frase">take' nu piit juuj</td><td><button class="btn-audio" onclick="hablar('take nu piit juuj')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🪑</span>tus mesas rojas</td><td class="poqomam-frase">take' a qaaq mes</td><td><button class="btn-audio" onclick="hablar('take a qaaq mes')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🪑</span>sus sillas amarillas</td><td class="poqomam-frase">take' ki q'aan b'ach</td><td><button class="btn-audio" onclick="hablar('take ki qaan bach')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🌳</span>nuestros árboles grandes</td><td class="poqomam-frase">take' ka nem chee'</td><td><button class="btn-audio" onclick="hablar('take ka nem chee')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🐔</span>mis gallinas blancas</td><td class="poqomam-frase">take' nu saq ak'ach</td><td><button class="btn-audio" onclick="hablar('take nu saq akach')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🐰</span>tus conejos pequeños</td><td class="poqomam-frase">take' a piit imol</td><td><button class="btn-audio" onclick="hablar('take a piit imol')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🐰</span>mi conejo bonito</td><td class="poqomam-frase">wimol moox</td><td><button class="btn-audio" onclick="hablar('wimol moox')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🥑</span>tu aguacate grande</td><td class="poqomam-frase">awooj nem</td><td><button class="btn-audio" onclick="hablar('awooj nem')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🌽</span>su elote blanco</td><td class="poqomam-frase">rajn saq</td><td><button class="btn-audio" onclick="hablar('rajn saq')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🐝</span>nuestra abeja amarilla</td><td class="poqomam-frase">ka ajkaj q'aan</td><td><button class="btn-audio" onclick="hablar('ka ajkaj qaan')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">👦</span>mi hermano pequeño</td><td class="poqomam-frase">wimaas piit</td><td><button class="btn-audio" onclick="hablar('wimaas piit')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">👵</span>tu abuela alegre</td><td class="poqomam-frase">awanit sa'el</td><td><button class="btn-audio" onclick="hablar('awanit sael')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">👧</span>su hermana bonita</td><td class="poqomam-frase">rixaaq moox</td><td><button class="btn-audio" onclick="hablar('rixaaq moox')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">👴</span>nuestro abuelo grande</td><td class="poqomam-frase">katatit nem</td><td><button class="btn-audio" onclick="hablar('katatit nem')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🐶</span>vuestro perro blanco</td><td class="poqomam-frase">aw-ta tz'e' saq</td><td><button class="btn-audio" onclick="hablar('awta tze saq')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🏠</span>vuestra casa bonita</td><td class="poqomam-frase">aw-ta paat moox</td><td><button class="btn-audio" onclick="hablar('awta paat moox')">🔊</button></td></tr>
+                </tbody>
+            </table>
+            <button class="btn-game" style="background: linear-gradient(180deg, #c084fc, #7e22ce); box-shadow: 0 12px 0px #5b21b6;" onclick="cerrarModal('modalFrases')">🎉 ¡Genial! ✨</button>
+        </div>
+    </div>
+
+    <div id="modalNombre" class="modal-overlay">
+        <div class="modal-body">
+            <div class="modal-title">🎮 ✏️ ¡Ingresa tu Nombre! 📝</div>
+            <p style="font-size: 1.5rem; margin-bottom: 10px;">✍️ Escribe tu nombre para iniciar la evaluación 🎯:</p>
+            <input type="text" id="txtNombreAlumno" class="input-game" placeholder="✏️ Tu nombre aquí..." autocomplete="off">
+            <button class="btn-game" onclick="validarEIniciarQuiz()">⚡ Comenzar Quiz 🎮</button>
+            <br>
+            <button class="btn-game btn-close" style="padding: 12px 30px; font-size: 1.2rem; margin-top: 15px;" onclick="cerrarModal('modalNombre')">✖️ Cancelar</button>
+        </div>
+    </div>
+
+    <div id="modalQuiz" class="modal-overlay">
+        <div class="modal-body">
+            <div class="modal-title">🏆 Quiz: Parte 2 ✨</div>
+            <p style="font-size: 1.5rem; margin-bottom: 20px;">👤 Estudiante: <strong id="lblNombreEstudiante" style="color: var(--primary-yellow);"></strong></p>
+            <div id="quizQuestions">
+                <div class="quiz-card"><p>1️⃣ 🤔 ¿Cómo se traduce el artículo plural "los / las" en Poqomam?</p><select id="p1" class="select-game"><option value="">-- Selecciona --</option><option value="take'">take'</option><option value="paat">paat</option><option value="miix">miix</option></select></div>
+                <div class="quiz-card"><p>2️⃣ 🤔 ¿Cómo se dice "mis" en Poqomam? 🙋</p><select id="p2" class="select-game"><option value="">-- Selecciona --</option><option value="nu take'">nu take'</option><option value="a take'">a take'</option><option value="ki take'">ki take'</option></select></div>
+                <div class="quiz-card"><p>3️⃣ 🤔 ¿Cómo se dice "tus" en Poqomam? 👤</p><select id="p3" class="select-game"><option value="">-- Selecciona --</option><option value="a take'">a take'</option><option value="nu take'">nu take'</option><option value="ka take'">ka take'</option></select></div>
+                <div class="quiz-card"><p>4️⃣ 🤔 ¿Cómo se dice "mis casas" 🏠?</p><select id="p4" class="select-game"><option value="">-- Selecciona --</option><option value="take' nu paat">take' nu paat</option><option value="nu paat">nu paat</option><option value="take' a paat">take' a paat</option></select></div>
+                <div class="quiz-card"><p>5️⃣ 🤔 ¿Cómo se dice "tus gatos" 🐱?</p><select id="p5" class="select-game"><option value="">-- Selecciona --</option><option value="take' a miix">take' a miix</option><option value="a miix">a miix</option><option value="take' ki miix">take' ki miix</option></select></div>
+                <div class="quiz-card"><p>6️⃣ 🤔 En palabras que inician con vocal, ¿cuál es el prefijo para "mi"? 🔤</p><select id="p6" class="select-game"><option value="">-- Selecciona --</option><option value="w">w</option><option value="nu">nu</option><option value="aw">aw</option></select></div>
+                <div class="quiz-card"><p>7️⃣ 🤔 En palabras que inician con vocal, ¿cuál es el prefijo para "tu"? 🔤</p><select id="p7" class="select-game"><option value="">-- Selecciona --</option><option value="aw">aw</option><option value="w">w</option><option value="r">r</option></select></div>
+                <div class="quiz-card"><p>8️⃣ 🤔 En palabras que inician con vocal, ¿cuál es el prefijo para "su"? 🔤</p><select id="p8" class="select-game"><option value="">-- Selecciona --</option><option value="r">r</option><option value="k">k</option><option value="ru">ru</option></select></div>
+                <div class="quiz-card"><p>9️⃣ 🤔 En palabras que inician con vocal, ¿cuál es el prefijo para "nuestro/a"? 🔤</p><select id="p9" class="select-game"><option value="">-- Selecciona --</option><option value="k">k</option><option value="ka">ka</option><option value="w">w</option></select></div>
+                <div class="quiz-card"><p>🔟 🤔 En palabras que inician con vocal, ¿cuál es para "vuestro (ustedes)"? 🔤</p><select id="p10" class="select-game"><option value="">-- Selecciona --</option><option value="aw-ta">aw-ta</option><option value="a-ta">a-ta</option><option value="ki take'">ki take'</option></select></div>
+            </div>
+            <button class="btn-game" onclick="guardarRegistroEInventario()">🌟 Enviar Respuestas ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL HOJAS CÓSMICAS -->
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-body modal-pdf-container">
+            <div class="modal-title" style="color: #38BDF8;">🚀 Hojas Cósmicas de Poqomam ✨</div>
+            <p style="font-size: 1.3rem; color: #FFD166; margin-bottom: 20px; text-align: center; font-family: 'Exo 2', sans-serif;">
+                📚 10 hojas estilo <strong>espacial mágico</strong> para practicar los <strong>Artículos Plurales y Posesivos con Vocal</strong>.<br>
+                ✏️ Cada hoja se puede descargar en PDF o imprimir en tamaño carta vertical.
+            </p>
+            <div class="hojas-lista" id="hojasLista"></div>
+            <button class="btn-game btn-close" onclick="cerrarModal('modalPDFs')">✖️ Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        let nombreEstudiante = "";
+
+        function hablar(texto) {
+            if (!window.speechSynthesis) return;
+            window.speechSynthesis.cancel();
+            const v = new SpeechSynthesisUtterance(texto);
+            v.lang = 'es-GT';
+            v.rate = 0.8;
+            window.speechSynthesis.speak(v);
+        }
+
+        const particleEmojis = ['✨', '⭐', '🌟', '💫', '🌈', '💖', '🎉', '🦋', '🌸', '🍀'];
+        let lastParticleTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastParticleTime < 80) return;
+            lastParticleTime = now;
+            const particle = document.createElement('div');
+            particle.className = 'magic-particle';
+            particle.textContent = particleEmojis[Math.floor(Math.random() * particleEmojis.length)];
+            particle.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+            particle.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+            particle.style.fontSize = (Math.random() * 15 + 12) + 'px';
+            document.body.appendChild(particle);
+            setTimeout(() => particle.remove(), 1000);
+        });
+        function generarEstrellas() {
+            const bg = document.querySelector('.magic-bg');
+            const estrellas = ['⭐', '✨', '🌟', '💫', '✴️'];
+            for (let i = 0; i < 30; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.textContent = estrellas[Math.floor(Math.random() * estrellas.length)];
+                star.style.top = Math.random() * 100 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                bg.appendChild(star);
+            }
+        }
+        generarEstrellas();
+        function abrirModal(id) { document.getElementById(id).style.display = 'flex'; if (id !== 'modalPDFs' && id !== 'modalQuiz') { confetti({ particleCount: 40, spread: 60, origin: { y: 0.3 }, colors: ['#FFD166', '#06D6A0', '#FF477E', '#118AB2', '#7026B9'] }); } }
+        function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
+        function lanzarConfeti() { confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 }, colors: ['#FFD166', '#06D6A0', '#FF477E', '#118AB2', '#FF9F1C', '#7026B9'] }); }
+        function validarEIniciarQuiz() {
+            const input = document.getElementById('txtNombreAlumno').value;
+            if (!input.trim()) { alert('⚠️ ¡Por favor escribe tu nombre para comenzar! ✏️'); return; }
+            nombreEstudiante = input;
+            document.getElementById('lblNombreEstudiante').innerText = nombreEstudiante;
+            cerrarModal('modalNombre');
+            abrirModal('modalQuiz');
+            lanzarConfeti();
+        }
+        async function guardarRegistroEInventario() {
+            const respuestas = { p1: "take'", p2: "nu take'", p3: "a take'", p4: "take' nu paat", p5: "take' a miix", p6: "w", p7: "aw", p8: "r", p9: "k", p10: "aw-ta" };
+            let aciertos = 0, resueltas = 0;
+            for (let i = 1; i <= 10; i++) {
+                const val = document.getElementById(`p${i}`).value;
+                if (val !== "") resueltas++;
+                if (val === respuestas[`p${i}`]) aciertos++;
+            }
+            const punteo = Math.round((aciertos / 10) * 100);
+            const payload = { nombre: nombreEstudiante, punteoTotal: punteo, preguntasResueltas: resueltas };
+            try {
+                const res = await fetch('/api/evaluacionposesivosplurales', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                if (res.ok) {
+                    lanzarConfeti();
+                    setTimeout(() => { confetti({ particleCount: 250, spread: 150, origin: { y: 0.5 } }); }, 300);
+                    setTimeout(() => {
+                        alert(`🎉✨ ¡¡EXCELENTE TRABAJO ${nombreEstudiante.toUpperCase()}!! 🏆🎪\n\n⭐ Tu Punteo final fue: ${punteo}/100\n✅ Respondiste correctamente ${aciertos} de 10 preguntas. 🎯`);
+                        cerrarModal('modalQuiz');
+                        window.location.reload();
+                    }, 800);
+                } else { alert('⚠️ Error al intentar guardar los datos en el servidor.'); }
+            } catch (err) { console.error(err); alert('📡 No se pudo conectar con el servidor.'); }
+        }
+
+        /* ============================================================ */
+        /* 🚀 HOJAS DE EJERCICIOS PDF - ESTILO CÓSMICO MÁGICO           */
+        /* ============================================================ */
+
+        const VOCAB_COSMICO = [
+            { es:"mis casas", poq:"take' nu paat", emoji:"🏠", tipo:"plural" },
+            { es:"tus gatos", poq:"take' a miix", emoji:"🐱", tipo:"plural" },
+            { es:"sus perros", poq:"take' ki tz'e'", emoji:"🐕", tipo:"plural" },
+            { es:"nuestras playeras", poq:"take' ka kamex", emoji:"👕", tipo:"plural" },
+            { es:"mis libros", poq:"take' nu juuj", emoji:"📖", tipo:"plural" },
+            { es:"tus mesas", poq:"take' a mes", emoji:"🪑", tipo:"plural" },
+            { es:"sus sillas", poq:"take' ki b'ach", emoji:"🪑", tipo:"plural" },
+            { es:"nuestros árboles", poq:"take' ka chee'", emoji:"🌳", tipo:"plural" },
+            { es:"mis gallinas", poq:"take' nu ak'ach", emoji:"🐔", tipo:"plural" },
+            { es:"tus conejos", poq:"take' a imol", emoji:"🐰", tipo:"plural" }
+        ];
+
+        const VOCAB_VOCAL = [
+            { es:"mi conejo", poq:"wimol", emoji:"🐰", prefijo:"w" },
+            { es:"tu aguacate", poq:"awooj", emoji:"🥑", prefijo:"aw" },
+            { es:"su elote", poq:"rajn", emoji:"🌽", prefijo:"r" },
+            { es:"nuestra abeja", poq:"ka ajkaj", emoji:"🐝", prefijo:"k" },
+            { es:"mi hermano", poq:"wimaas", emoji:"👦", prefijo:"w" },
+            { es:"tu abuela", poq:"awanit", emoji:"👵", prefijo:"aw" },
+            { es:"su hermana", poq:"rixaaq", emoji:"👧", prefijo:"r" },
+            { es:"nuestro abuelo", poq:"katatit", emoji:"👴", prefijo:"k" },
+            { es:"vuestro perro", poq:"aw-ta tz'e'", emoji:"🐶", prefijo:"aw-ta" },
+            { es:"vuestra casa", poq:"aw-ta paat", emoji:"🏠", prefijo:"aw-ta" }
+        ];
+
+        const POSESIVOS_PLURAL = [
+            { es:"mis", poq:"nu take'", emoji:"🙋" },
+            { es:"tus", poq:"a take'", emoji:"👤" },
+            { es:"sus", poq:"ki take'", emoji:"🧑" },
+            { es:"nuestros/as", poq:"ka take'", emoji:"👥" }
+        ];
+
+        const POSESIVOS_VOCAL = [
+            { es:"mi", poq:"w", emoji:"🙋" },
+            { es:"tu", poq:"aw", emoji:"👤" },
+            { es:"su", poq:"r", emoji:"🧑" },
+            { es:"nuestro/a", poq:"k", emoji:"👥" },
+            { es:"vuestro", poq:"aw-ta", emoji:"👨‍👩‍👧" }
+        ];
+
+        function revolver(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+        function tomar(arr, n) { return revolver(arr).slice(0, n); }
+
+        function encabezadoCosmico(numero, titulo, instruccion) {
+            return `
+            <div class="hoja-header">
+                <h1>✦ Poqomam Espacial ✦</h1>
+                <div class="subtitulo">Hoja ${numero} · ${titulo}</div>
+                <div class="hoja-datos">
+                    <span>🚀 Astronauta: <span class="linea"></span></span>
+                    <span>📅 Fecha: <span class="linea"></span></span>
+                    <span>⭐ Punteo: <span class="linea"></span></span>
+                </div>
+            </div>
+            <div class="hoja-instruccion">${instruccion}</div>`;
+        }
+        function pieCosmico(n) {
+            return `<div class="hoja-pie">Poqomam Espacial · Hoja ${n} de 10 · ¡Misión cumplida! 🪐</div>`;
+        }
+
+        /* HOJA 1 — Une el posesivo plural con su significado */
+        function hoja1() {
+            const sel = tomar(POSESIVOS_PLURAL, 4);
+            const der = revolver([...sel]);
+            let h = encabezadoCosmico(1, "Une el Posesivo Plural", "Une con una línea cada posesivo plural en Poqomam con su significado en español.");
+            h += `<div class="hoja-seccion"><h3>🚀 Une las columnas</h3>
+            <div class="empareja-grid">
+                <div class="empareja-col">
+                    ${sel.map((p, i) => `<div class="empareja-item"><span class="num-circulo">${i+1}</span><span class="emoji-i">${p.emoji}</span><span class="poq">${p.poq}</span></div>`).join("")}
+                </div>
+                <div class="empareja-col">
+                    ${der.map((p, i) => `<div class="empareja-item derecha"><span class="num-circulo">${String.fromCharCode(65+i)}</span><span>${p.es}</span></div>`).join("")}
+                </div>
+            </div></div>`;
+            return h + pieCosmico(1);
+        }
+
+        /* HOJA 2 — Traduce la frase plural */
+        function hoja2() {
+            const sel = tomar(VOCAB_COSMICO, 6);
+            let h = encabezadoCosmico(2, "Traduce la Frase Plural", "Escribe la frase completa en Poqomam. Recuerda el orden: take' + Posesivo + Adjetivo + Sustantivo.");
+            sel.forEach((p, i) => {
+                h += `<div class="hoja-pregunta">
+                    <span class="num">${i+1}</span>
+                    <span class="emoji-p">${p.emoji}</span>
+                    <strong>${p.es}</strong>
+                    <div class="hoja-linea"></div>
+                </div>`;
+            });
+            return h + pieCosmico(2);
+        }
+
+        /* HOJA 3 — Elige el posesivo plural correcto */
+        function hoja3() {
+            const sel = tomar(VOCAB_COSMICO, 6);
+            let h = encabezadoCosmico(3, "Elige el Posesivo", "Marca con una ✗ el posesivo plural correcto para cada frase.");
+            sel.forEach((p, i) => {
+                const distract = tomar(POSESIVOS_PLURAL.filter(x => !p.poq.includes(x.poq)).map(x => x.poq), 2);
+                const ops = revolver([POSESIVOS_PLURAL.find(x => p.poq.includes(x.poq))?.poq || "nu take'", ...distract]);
+                h += `<div class="hoja-pregunta">
+                    <span class="num">${i+1}</span>
+                    <span class="emoji-p">${p.emoji}</span>
+                    <strong>${p.es}</strong>
+                    <div class="hoja-opciones">
+                        ${ops.map(o => `<label><input type="radio" name="h3_${i}"> ${o}</label>`).join("")}
+                    </div>
+                </div>`;
+            });
+            return h + pieCosmico(3);
+        }
+
+        /* HOJA 4 — Sopa de letras cósmica */
+        function hoja4() {
+            const palabras = ["TAKE", "NU", "KI", "KA", "AW", "W"];
+            const tamaño = 10;
+            const grid = Array.from({length: tamaño}, () => Array(tamaño).fill(""));
+            const colocadas = [];
+            palabras.forEach(poq => {
+                let ok = false, intentos = 0;
+                while (!ok && intentos < 60) {
+                    intentos++;
+                    const dir = Math.random() < 0.5 ? "H" : "V";
+                    const f = Math.floor(Math.random() * tamaño);
+                    const c = Math.floor(Math.random() * tamaño);
+                    if (dir === "H" && c + poq.length <= tamaño) {
+                        let libre = true;
+                        for (let k = 0; k < poq.length; k++) if (grid[f][c+k] && grid[f][c+k] !== poq[k]) libre = false;
+                        if (libre) { for (let k = 0; k < poq.length; k++) grid[f][c+k] = poq[k]; colocadas.push(poq); ok = true; }
+                    } else if (dir === "V" && f + poq.length <= tamaño) {
+                        let libre = true;
+                        for (let k = 0; k < poq.length; k++) if (grid[f+k][c] && grid[f+k][c] !== poq[k]) libre = false;
+                        if (libre) { for (let k = 0; k < poq.length; k++) grid[f+k][c] = poq[k]; colocadas.push(poq); ok = true; }
+                    }
+                }
+            });
+            const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            for (let f = 0; f < tamaño; f++) for (let c = 0; c < tamaño; c++) if (!grid[f][c]) grid[f][c] = letras[Math.floor(Math.random()*letras.length)];
+            let h = encabezadoCosmico(4, "Sopa Estelar", "Busca los 6 posesivos escondidos en la sopa de letras. ¡Están en las tarjetas de abajo!");
+            h += `<div class="hoja-seccion"><div class="sopa-grid">`;
+            for (let f = 0; f < tamaño; f++) for (let c = 0; c < tamaño; c++) h += `<div>${grid[f][c]}</div>`;
+            h += `</div><div class="sopa-palabras">${colocadas.map(p => `<span>⭐ ${p}</span>`).join("")}</div></div>`;
+            return h + pieCosmico(4);
+        }
+
+        /* HOJA 5 — Completa con el posesivo de vocal */
+        function hoja5() {
+            const sel = tomar(VOCAB_VOCAL, 6);
+            let h = encabezadoCosmico(5, "Posesivo con Vocal", "Escribe el prefijo correcto (w, aw, r, k, aw-ta) según el significado.");
+            sel.forEach((p, i) => {
+                h += `<div class="hoja-pregunta">
+                    <span class="num">${i+1}</span>
+                    <span class="emoji-p">${p.emoji}</span>
+                    <strong>______ + ${p.poq.replace(p.prefijo, "")}</strong>
+                    <span style="color:#4C1D95; font-style:italic;">(${p.es})</span>
+                    <div class="hoja-linea"></div>
+                </div>`;
+            });
+            return h + pieCosmico(5);
+        }
+
+        /* HOJA 6 — Verdadero o Falso */
+        function hoja6() {
+            const sel = tomar([...VOCAB_COSMICO, ...VOCAB_VOCAL], 6);
+            let h = encabezadoCosmico(6, "Verdadero o Falso", "Marca V si la traducción es correcta o F si es incorrecta.");
+            h += `<div class="hoja-seccion"><div class="vf-lista">`;
+            sel.forEach((p, i) => {
+                const bien = Math.random() < 0.5;
+                let poqMostrada = p.poq;
+                if (!bien) {
+                    poqMostrada = p.poq.replace(/(take'|nu|a|ki|ka|w|aw|r|k)/, "xx");
+                }
+                h += `<div class="vf-item">
+                    <span class="emoji-vf">${p.emoji}</span>
+                    <div class="texto-vf">${i+1}. <strong>${p.es}</strong> = <span class="poq">${poqMostrada}</span></div>
+                    <div class="cajas"><div class="caja-v">V</div><div class="caja-f">F</div></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pieCosmico(6);
+        }
+
+        /* HOJA 7 — Une palabras con vocal */
+        function hoja7() {
+            const sel = tomar(POSESIVOS_VOCAL, 5);
+            const der = revolver([...sel]);
+            let h = encabezadoCosmico(7, "Posesivos con Vocal", "Une cada prefijo con su significado antes de vocal.");
+            h += `<div class="hoja-seccion"><h3>🌌 Une los prefijos</h3>
+            <div class="empareja-grid">
+                <div class="empareja-col">
+                    ${sel.map((p, i) => `<div class="empareja-item"><span class="num-circulo">${i+1}</span><span class="emoji-i">${p.emoji}</span><span class="poq">${p.poq}</span></div>`).join("")}
+                </div>
+                <div class="empareja-col">
+                    ${der.map((p, i) => `<div class="empareja-item derecha"><span class="num-circulo">${String.fromCharCode(65+i)}</span><span>${p.es}</span></div>`).join("")}
+                </div>
+            </div></div>`;
+            return h + pieCosmico(7);
+        }
+
+        /* HOJA 8 — Ordena la frase plural */
+        function hoja8() {
+            const sel = tomar(VOCAB_COSMICO, 5);
+            let h = encabezadoCosmico(8, "Ordena la Frase", "Reordena las palabras para formar la frase correcta. Recuerda: take' + Posesivo + Sustantivo.");
+            sel.forEach((p, i) => {
+                const partes = p.poq.split(" ");
+                const desorden = revolver([...partes]);
+                h += `<div class="hoja-pregunta">
+                    <span class="num">${i+1}</span>
+                    <span class="emoji-p">${p.emoji}</span>
+                    <strong>${p.es}</strong>
+                    <div style="width:100%; margin-top:4px; color:#4C1D95;">Palabras: <em>${desorden.join(" · ")}</em></div>
+                    <div class="hoja-linea"></div>
+                </div>`;
+            });
+            return h + pieCosmico(8);
+        }
+
+        /* HOJA 9 — Dibuja la frase */
+        function hoja9() {
+            const sel = tomar([...VOCAB_COSMICO, ...VOCAB_VOCAL], 4);
+            let h = encabezadoCosmico(9, "Dibuja la Frase", "Lee la frase en Poqomam y dibújala en el recuadro. Luego escribe su significado.");
+            h += `<div class="hoja-seccion"><div class="contar-grid">`;
+            sel.forEach((p, i) => {
+                h += `<div class="contar-item">
+                    <div class="nombre-c">${i+1}. <span class="poq">${p.poq}</span></div>
+                    <div class="caja-dibujo"></div>
+                    <div style="margin-top:6px; font-size:12px; font-weight:700;">Significa:</div>
+                    <div class="hoja-linea" style="margin-left:0;"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pieCosmico(9);
+        }
+
+        /* HOJA 10 — Gran repaso final */
+        function hoja10() {
+            const sel = tomar([...VOCAB_COSMICO, ...VOCAB_VOCAL], 6);
+            let h = encabezadoCosmico(10, "Gran Misión Final", "Completa las 3 misiones espaciales. ¡Tú puedes, astronauta!");
+            h += `<div class="hoja-seccion"><h3>1️⃣ Traduce al Poqomam</h3>`;
+            sel.slice(0, 2).forEach((p, i) => {
+                h += `<div class="hoja-pregunta"><span class="num">${i+1}</span><span class="emoji-p">${p.emoji}</span><strong>${p.es}</strong><div class="hoja-linea"></div></div>`;
+            });
+            h += `</div><div class="hoja-seccion"><h3>2️⃣ Traduce al Español</h3>`;
+            sel.slice(2, 4).forEach((p, i) => {
+                h += `<div class="hoja-pregunta"><span class="num">${i+3}</span><span class="emoji-p">${p.emoji}</span><span class="poq">${p.poq}</span><div class="hoja-linea"></div></div>`;
+            });
+            h += `</div><div class="hoja-seccion"><h3>3️⃣ Escribe el prefijo o posesivo</h3>`;
+            sel.slice(4, 6).forEach((p, i) => {
+                h += `<div class="hoja-pregunta"><span class="num">${i+5}</span><span class="emoji-p">${p.emoji}</span><strong>______ ${p.poq.replace(/(take'|nu|a|ki|ka|w|aw|r|k|aw-ta)\s?/, "")}</strong> <em>(${p.es})</em><div class="hoja-linea"></div></div>`;
+            });
+            h += `</div>`;
+            return h + pieCosmico(10);
+        }
+
+        const generadoresHojas = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+        const titulosHojas = {
+            1: "Une el Posesivo",
+            2: "Traduce la Frase Plural",
+            3: "Elige el Posesivo",
+            4: "Sopa Estelar",
+            5: "Posesivo con Vocal",
+            6: "Verdadero o Falso",
+            7: "Une Prefijos con Vocal",
+            8: "Ordena la Frase",
+            9: "Dibuja la Frase",
+            10: "Gran Misión Final"
+        };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `<h3>🚀 Hoja ${i} · ${titulosHojas[i]} ✨</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll"><div class="hoja-carta" id="hojaCarta${i}">${generadoresHojas[i]()}</div></div>`;
+                cont.appendChild(wrapper);
+            }
+            document.getElementById("modalPDFs").style.display = "flex";
+        }
+
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_Poqomam_Cosmica.pdf";
+            const opciones = {
+                margin: 0,
+                filename: nombre,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' },
+                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opciones).from(el).save();
+        }
+
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const ventana = window.open('', '', 'width=900,height=1200');
+            ventana.document.write('<html><head><title>Hoja ' + n + '</title>');
+            ventana.document.write('<style>body{margin:0;} ' + Array.from(document.styleSheets).map(s => { try { return Array.from(s.cssRules).map(r => r.cssText).join(''); } catch(e){ return ''; } }).join('') + '</style>');
+            ventana.document.write('</head><body>' + el.outerHTML + '</body></html>');
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); ventana.close(); }, 400);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-game') || e.target.closest('.world-card') || e.target.closest('.mascot-box') || e.target.closest('.btn-audio') || e.target.closest('.btn-pdf') || e.target.closest('.btn-print') || e.target.closest('.modal-pdf-container')) return;
+            confetti({ particleCount: 15, spread: 40, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }, colors: ['#FFD166', '#06D6A0', '#FF477E'] });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1227 @@
+﻿﻿﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 Estudio de Cine Poqomam - Frases con Adverbios 🍿</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Alfa+Slab+One&family=Baloo+2:wght@700;800&family=Fredoka:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root { --cinema-black: #0a0a0a; --cinema-dark: #1a1a1a; --cinema-red: #d90429; --cinema-red-dark: #8b0016; --cinema-gold: #ffd60a; --cinema-gold-dark: #b45309; --cinema-cream: #fef3c7; --cinema-silver: #cbd5e1; --cinema-purple: #7209b7; --cinema-blue: #118ab2; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { overflow-x: hidden; }
+        body { font-family: 'Baloo 2', 'Fredoka', sans-serif; background: var(--cinema-black); background-image: radial-gradient(ellipse at 20% 0%, rgba(255, 214, 10, 0.25) 0%, transparent 40%), radial-gradient(ellipse at 80% 0%, rgba(217, 4, 41, 0.25) 0%, transparent 40%), radial-gradient(ellipse at 50% 100%, rgba(114, 9, 183, 0.2) 0%, transparent 50%), linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%); min-height: 100vh; color: #fff; display: flex; flex-direction: column; align-items: center; padding: 30px 20px; position: relative; overflow-x: hidden; }
+        body::before { content: "★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★"; position: fixed; top: 0; left: 0; width: 100%; height: 40px; background: linear-gradient(180deg, var(--cinema-red) 0%, var(--cinema-red-dark) 100%); color: var(--cinema-gold); font-size: 1rem; letter-spacing: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8); z-index: 100; }
+        body::after { content: ""; position: fixed; bottom: 0; left: 0; width: 100%; height: 30px; background: repeating-linear-gradient(90deg, #000 0px, #000 15px, #333 15px, #333 20px, #000 20px, #000 35px, #333 35px, #333 40px); z-index: 100; }
+        .cinema-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .spotlight { position: absolute; top: -50%; width: 300px; height: 150%; background: linear-gradient(180deg, rgba(255, 214, 10, 0.25) 0%, transparent 100%); filter: blur(20px); animation: spotlightSweep 10s infinite ease-in-out; }
+        .spotlight-1 { left: 10%; } .spotlight-2 { left: 45%; animation-delay: 3s; background: linear-gradient(180deg, rgba(217, 4, 41, 0.25) 0%, transparent 100%); } .spotlight-3 { left: 75%; animation-delay: 6s; }
+        @keyframes spotlightSweep { 0%, 100% { opacity: 0.5; transform: rotate(-20deg); } 50% { opacity: 1; transform: rotate(20deg); } }
+        .camera { position: absolute; font-size: 3.5rem; filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.8)); animation: cameraPan 6s infinite ease-in-out; z-index: 1; opacity: 0.35; }
+        @keyframes cameraPan { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+        .star-cinema { position: absolute; font-size: 1.5rem; color: var(--cinema-gold); animation: starFall linear infinite; opacity: 0.7; }
+        @keyframes starFall { 0% { transform: translateY(-50px) rotate(0deg); opacity: 0; } 10% { opacity: 0.8; } 90% { opacity: 0.8; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+        .cinema-particle { position: fixed; pointer-events: none; font-size: 1.5rem; z-index: 9999; animation: particleFly 1.3s forwards ease-out; }
+        @keyframes particleFly { 0% { opacity: 1; } 100% { opacity: 0; transform: scale(0.2) translateY(-80px) rotate(360deg); } }
+        .container { width: 100%; max-width: 1000px; z-index: 5; position: relative; display: flex; flex-direction: column; gap: 35px; align-items: center; padding-top: 20px; }
+        .cinema-header { position: relative; background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%); border: 6px solid var(--cinema-gold); border-radius: 15px; padding: 30px 45px; width: 100%; box-shadow: 0 0 0 4px var(--cinema-red), 0 0 0 8px var(--cinema-dark), 0 20px 40px rgba(0, 0, 0, 0.9); display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: center; }
+        .cinema-header::before, .cinema-header::after { content: "💡 💡 💡 💡 💡"; position: absolute; font-size: 0.8rem; letter-spacing: 8px; }
+        .cinema-header::before { top: 5px; left: 50%; transform: translateX(-50%); }
+        .cinema-header::after { bottom: 5px; left: 50%; transform: translateX(-50%); }
+        .header-content h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: 4px; color: var(--cinema-gold); text-shadow: 3px 3px 0 var(--cinema-red-dark), -1px -1px 0 #000; }
+        .header-content p { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(--cinema-cream); letter-spacing: 6px; margin-top: 8px; text-transform: uppercase; }
+        .header-mascot { font-size: 5rem; cursor: pointer; animation: mascotBounce 3s infinite ease-in-out; transition: transform 0.3s; }
+        .header-mascot:hover { transform: scale(1.25) rotate(-12deg); }
+        @keyframes mascotBounce { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-15px) rotate(5deg); } }
+        .posters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; width: 100%; padding: 15px; }
+        .poster-card { position: relative; padding: 50px 25px 40px; text-align: center; cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: #fff; background: linear-gradient(180deg, #1a1a1a 0%, #2a2a2a 100%); border: 4px solid var(--cinema-gold); border-radius: 8px; box-shadow: 0 0 0 3px var(--cinema-red), 0 0 0 6px var(--cinema-dark), 0 15px 30px rgba(0, 0, 0, 0.8); }
+        .poster-card::before { content: "★ ★ ★ ★ ★ ★ ★ ★"; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); color: var(--cinema-gold); font-size: 0.7rem; letter-spacing: 6px; }
+        .poster-card:nth-child(1) { background: linear-gradient(180deg, #2a1a1a 0%, #4a1a1a 100%); }
+        .poster-card:nth-child(2) { background: linear-gradient(180deg, #1a2a1a 0%, #1a4a2a 100%); }
+        .poster-card:nth-child(3) { background: linear-gradient(180deg, #1a1a2a 0%, #2a1a4a 100%); }
+        .poster-card:nth-child(4) { background: linear-gradient(180deg, #2a1a2a 0%, #4a1a4a 100%); }
+        .poster-card:nth-child(5) { background: linear-gradient(180deg, #1a1a1a 0%, #4a1a4a 100%); }
+        .poster-card:hover { transform: translateY(-15px) scale(1.05) rotate(1.5deg); box-shadow: 0 0 0 3px var(--cinema-red), 0 0 0 6px var(--cinema-dark), 0 25px 50px rgba(0, 0, 0, 0.9), 0 0 60px var(--cinema-gold); }
+        .poster-icon { font-size: 4rem; margin-bottom: 15px; display: inline-block; }
+        .poster-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 2px; color: var(--cinema-gold); margin-bottom: 8px; }
+        .poster-card p { font-family: 'Baloo 2', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--cinema-cream); background: rgba(0, 0, 0, 0.5); padding: 5px 14px; border-radius: 15px; display: inline-block; border: 2px solid var(--cinema-gold); }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-content { position: relative; background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%); border: 6px solid var(--cinema-gold); border-radius: 15px; padding: 55px 45px 45px; width: 95%; max-width: 95%; max-height: 92vh; overflow-y: auto; color: #fff; box-shadow: 0 0 0 4px var(--cinema-red), 0 0 0 8px var(--cinema-dark), 0 30px 70px rgba(0, 0, 0, 0.9); text-align: left; }
+        .modal-content::before { content: "★ ★ ★ ★ ★ ★ ★ ★ ★ ★"; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); color: var(--cinema-gold); font-size: 1rem; letter-spacing: 10px; }
+        .close-btn { position: absolute; top: 15px; right: 15px; background: var(--cinema-red); border: 3px solid var(--cinema-gold); color: var(--cinema-gold); font-size: 1.4rem; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 0 var(--cinema-red-dark); z-index: 5; font-weight: 800; }
+        .close-btn:hover { background: #ef233c; transform: translateY(-3px) rotate(90deg); }
+        .modal-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--cinema-gold); text-align: center; margin-bottom: 30px; letter-spacing: 4px; padding: 15px 30px; background: linear-gradient(180deg, var(--cinema-red), var(--cinema-red-dark)); border: 3px solid var(--cinema-gold); border-radius: 8px; display: inline-block; position: relative; left: 50%; transform: translateX(-50%); box-shadow: 0 5px 0 #4a000d; }
+        .info-panel { background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%); border: 3px solid var(--cinema-gold); border-radius: 8px; padding: 22px 25px; font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px; color: #fef3c7; font-weight: 600; box-shadow: 0 5px 0 var(--cinema-gold-dark); }
+        .btn-cinema { width: 100%; background: linear-gradient(180deg, var(--cinema-red) 0%, var(--cinema-red-dark) 100%); color: var(--cinema-gold); border: 4px solid var(--cinema-gold); border-radius: 10px; padding: 18px; font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 4px; cursor: pointer; margin-top: 20px; box-shadow: 0 8px 0 #4a000d; transition: all 0.2s; }
+        .btn-cinema:hover { transform: translateY(-4px); box-shadow: 0 12px 0 #4a000d; }
+        .custom-input, .custom-select { width: 100%; padding: 15px 20px; border-radius: 8px; border: 3px solid var(--cinema-gold); background: linear-gradient(180deg, #1a1a1a, #0a0a0a); color: #fff; font-size: 1.05rem; font-weight: 700; font-family: 'Baloo 2', sans-serif; margin-top: 8px; outline: none; }
+        .question-box { background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%); padding: 20px 22px 20px 65px; border-radius: 8px; margin-bottom: 15px; border: 3px solid var(--cinema-gold); box-shadow: 0 5px 0 var(--cinema-gold-dark); position: relative; }
+        .question-box::before { content: "★"; position: absolute; top: 50%; left: 15px; transform: translateY(-50%); width: 40px; height: 40px; background: radial-gradient(circle at 30% 30%, var(--cinema-gold), var(--cinema-gold-dark)); color: var(--cinema-red-dark); border: 2px solid var(--cinema-gold-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .question-box p { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+
+        /* ============================================================ */
+        /* 🎬 HOJAS DE EJERCICIOS PDF - ESTILO CINE RETRO               */
+        /* ============================================================ */
+        .modal-pdf-container { max-width: 95% !important; background: #0a0a0a !important; border-color: #FFD60A !important; }
+        .hojas-lista { display: flex; flex-direction: column; gap: 24px; }
+        .hoja-wrapper {
+            background: linear-gradient(180deg, #1a1a1a, #0a0a0a);
+            border: 5px solid #FFD60A;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 0 0 4px #D90429, 0 0 0 8px #1a1a1a, 0 15px 30px rgba(0,0,0,0.9), 0 0 40px rgba(255,214,10,0.3);
+            position: relative;
+        }
+        .hoja-wrapper::before { content: "★ ★ ★ ★ ★ ★ ★ ★"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #0a0a0a; padding: 0 12px; color: #FFD60A; font-size: 14px; letter-spacing: 6px; }
+        .hoja-wrapper h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            color: #FFD60A;
+            margin-bottom: 14px;
+            text-align: center;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 0 #8B0016, 0 0 20px rgba(255,214,10,0.6);
+        }
+        .hoja-acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+        .btn-pdf, .btn-print {
+            padding: 10px 20px; border: 3px solid #FFD60A;
+            border-radius: 8px; font-weight: 800; font-size: 13px;
+            cursor: pointer; transition: .2s ease;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+        }
+        .btn-pdf { background: linear-gradient(180deg, #D90429, #8B0016); color: #FFD60A; }
+        .btn-print { background: linear-gradient(180deg, #FFD60A, #B45309); color: #1a1a1a; }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); box-shadow: 0 5px 12px rgba(255,214,10,0.5); }
+        .hoja-scroll { overflow-x: auto; background: #0a0a0a; border-radius: 8px; padding: 14px; border: 3px solid #D90429; }
+
+        .hoja-carta {
+            width: 21.59cm; min-height: 27.94cm;
+            background: #1a1a1a;
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(255,214,10,0.10), transparent 40%),
+                radial-gradient(circle at 90% 20%, rgba(217,4,41,0.10), transparent 40%),
+                radial-gradient(circle at 50% 95%, rgba(114,9,183,0.10), transparent 40%);
+            color: #fff;
+            padding: 1cm 1cm;
+            margin: 0 auto;
+            font-family: 'Baloo 2', sans-serif;
+            box-sizing: border-box;
+            border: 6px solid #FFD60A;
+            border-radius: 12px;
+            position: relative;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+        .hoja-carta::before {
+            content: "★ ★ ★ ★ ★ ★ ★ ★ ★ ★";
+            position: absolute;
+            top: 6px; left: 50%;
+            transform: translateX(-50%);
+            color: #FFD60A;
+            font-size: 12px;
+            letter-spacing: 8px;
+        }
+
+        .hoja-carta .hoja-header {
+            background: linear-gradient(135deg, #D90429, #8B0016);
+            border: 4px solid #FFD60A;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 18px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            box-shadow: 0 5px 0 #4A000D, 0 0 30px rgba(255,214,10,0.4);
+        }
+        .hoja-carta .hoja-header::before {
+            content: "🎬 🎥 🍿 🎞️ 🎬";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a1a1a;
+            padding: 0 12px;
+            font-size: 14px;
+            letter-spacing: 4px;
+        }
+        .hoja-carta .hoja-header h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 26px;
+            color: #FFD60A;
+            margin: 6px 0 4px;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 0 #4A000D, 0 0 20px rgba(255,214,10,0.6);
+        }
+        .hoja-carta .hoja-header .subtitulo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            color: #FEF3C7;
+            margin-top: 4px;
+            letter-spacing: 3px;
+        }
+        .hoja-carta .hoja-datos {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            font-size: 12px; color: #FFD60A; font-weight: 700;
+            margin-top: 10px; gap: 8px;
+            font-family: 'Baloo 2', sans-serif;
+            border-top: 1px dashed #FFD60A;
+            padding-top: 6px;
+        }
+        .hoja-carta .hoja-datos .linea {
+            display: inline-block;
+            border-bottom: 2px solid #FFD60A;
+            min-width: 100px;
+            margin-left: 4px;
+            height: 14px;
+        }
+        .hoja-carta .hoja-instruccion {
+            background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+            border-left: 6px solid #FFD60A;
+            border-right: 6px solid #FFD60A;
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-size: 14px;
+            color: #FEF3C7;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: 'Baloo 2', sans-serif;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .hoja-carta .hoja-instruccion::before { content: "🎬 "; color: #FFD60A; }
+        .hoja-carta .hoja-instruccion::after { content: " 🎬"; color: #FFD60A; }
+
+        .hoja-carta .hoja-seccion { margin-bottom: 18px; }
+        .hoja-carta .hoja-seccion h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 18px;
+            color: #1a1a1a;
+            background: linear-gradient(180deg, #FFD60A, #B45309);
+            border: 3px solid #FFD60A;
+            padding: 8px 18px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 14px;
+            letter-spacing: 3px;
+            box-shadow: 0 4px 0 #4A000D;
+        }
+
+        .hoja-carta .hoja-pregunta {
+            font-size: 15px;
+            margin-bottom: 14px;
+            padding: 14px 16px;
+            background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+            border: 3px solid #FFD60A;
+            border-left: 8px solid #D90429;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-family: 'Baloo 2', sans-serif;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .hoja-carta .hoja-pregunta .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: radial-gradient(circle at 30% 30%, #FFD60A, #B45309);
+            color: #1a1a1a;
+            width: 34px; height: 34px;
+            text-align: center; border-radius: 50%;
+            font-weight: 900; font-size: 16px; flex-shrink: 0;
+            font-family: 'Bebas Neue', sans-serif;
+            border: 2px solid #FFD60A;
+            box-shadow: 0 3px 0 #4A000D;
+        }
+        .hoja-carta .hoja-pregunta .emoji-p { font-size: 26px; flex-shrink: 0; }
+        .hoja-carta .hoja-pregunta strong { color: #FFD60A; font-size: 16px; font-weight: 800; }
+        .hoja-carta .hoja-pregunta .poq {
+            font-family: 'Special Elite', monospace;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 700;
+            background: rgba(217,4,41,0.4);
+            padding: 2px 10px;
+            border-radius: 6px;
+            border: 2px dashed #FFD60A;
+        }
+        .hoja-carta .hoja-linea {
+            border-bottom: 2px dotted #FFD60A;
+            height: 30px;
+            margin: 6px 0 6px 40px;
+        }
+
+        /* Escena de cine (Ordenar palabras) */
+        .escena-box {
+            background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+            border: 3px solid #FFD60A;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .escena-box .claqueta-titulo {
+            background: linear-gradient(135deg, #D90429, #8B0016);
+            color: #FFD60A;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 15px;
+            letter-spacing: 2px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 10px;
+            border: 2px solid #FFD60A;
+        }
+        .escena-box .guion-esp {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 14px;
+            color: #FEF3C7;
+            margin-bottom: 10px;
+        }
+        .escena-box .piezas-palabras {
+            background: #0a0a0a;
+            border: 2px dashed #FFD60A;
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .escena-box .piezas-palabras span {
+            background: linear-gradient(180deg, #FFD60A, #B45309);
+            color: #1a1a1a;
+            border: 2px solid #FFD60A;
+            border-radius: 6px;
+            padding: 6px 14px;
+            font-family: 'Special Elite', monospace;
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .escena-box .linea-guion {
+            border-bottom: 2px dotted #FFD60A;
+            height: 30px;
+        }
+
+        /* Boleto de cine */
+        .boleto-item {
+            background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+            border: 3px dashed #FFD60A;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .boleto-item::before,
+        .boleto-item::after {
+            content: "✂️";
+            position: absolute;
+            font-size: 18px;
+            color: #FFD60A;
+        }
+        .boleto-item::before { left: -12px; top: 50%; transform: translateY(-50%); }
+        .boleto-item::after { right: -12px; top: 50%; transform: translateY(-50%); }
+        .boleto-item .numboleto {
+            background: radial-gradient(circle at 30% 30%, #FFD60A, #B45309);
+            color: #1a1a1a;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 3px solid #FFD60A;
+            box-shadow: 0 3px 0 #4A000D;
+        }
+        .boleto-item .boleto-info { flex: 1; }
+        .boleto-item .boleto-frase {
+            font-family: 'Special Elite', monospace;
+            font-size: 17px;
+            color: #FFD60A;
+            margin-bottom: 6px;
+            background: rgba(217,4,41,0.2);
+            padding: 4px 10px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .boleto-item .boleto-linea {
+            border-bottom: 2px dotted #FFD60A;
+            height: 26px;
+            margin-top: 6px;
+        }
+
+        /* Claqueta de roles */
+        .claqueta-tabla {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+        .claqueta-tabla th {
+            background: linear-gradient(180deg, #D90429, #8B0016);
+            color: #FFD60A;
+            padding: 10px;
+            font-size: 14px;
+            border-radius: 8px;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+            border: 2px solid #FFD60A;
+        }
+        .claqueta-tabla td {
+            background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+            border: 2px solid #FFD60A;
+            padding: 10px;
+            font-size: 14px;
+            color: #fff;
+            font-family: 'Special Elite', monospace;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .claqueta-tabla td.escribir {
+            color: #B45309;
+        }
+
+        /* Storyboard */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .story-item {
+            background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+            border: 3px solid #FFD60A;
+            border-radius: 10px;
+            padding: 12px;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .story-item .story-frase {
+            font-family: 'Special Elite', monospace;
+            color: #FFD60A;
+            font-size: 15px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .story-item .story-marco {
+            background: #0a0a0a;
+            border: 2px dashed #FFD60A;
+            border-radius: 8px;
+            height: 100px;
+            margin-bottom: 8px;
+            position: relative;
+        }
+        .story-item .story-marco::before {
+            content: "🎬";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+            opacity: 0.3;
+        }
+        .story-item .story-linea {
+            border-bottom: 2px dotted #FFD60A;
+            height: 24px;
+        }
+
+        /* Estrella de cine */
+        .estrella-pregunta {
+            background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+            border: 3px solid #FFD60A;
+            border-left: 8px solid #D90429;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .estrella-pregunta .pregunta-esp {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 14px;
+            color: #FEF3C7;
+            margin-bottom: 10px;
+        }
+        .estrella-pregunta .opciones-e {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .estrella-pregunta .opciones-e span {
+            background: linear-gradient(180deg, #FFD60A, #B45309);
+            color: #1a1a1a;
+            border: 2px solid #FFD60A;
+            border-radius: 6px;
+            padding: 6px 14px;
+            font-family: 'Special Elite', monospace;
+            font-size: 14px;
+            font-weight: 800;
+        }
+        .estrella-pregunta .linea-e {
+            border-bottom: 2px dotted #FFD60A;
+            height: 26px;
+        }
+
+        /* Guion incompleto */
+        .guion-box {
+            background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+            border: 3px solid #FFD60A;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+            font-family: 'Special Elite', monospace;
+            font-size: 15px;
+            line-height: 2.2;
+            color: #FEF3C7;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .guion-box .hueco {
+            display: inline-block;
+            border-bottom: 2px solid #FFD60A;
+            min-width: 100px;
+            height: 18px;
+            vertical-align: bottom;
+            margin: 0 4px;
+        }
+        .guion-banco {
+            background: #0a0a0a;
+            border: 3px dashed #FFD60A;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .guion-banco strong {
+            font-family: 'Bebas Neue', sans-serif;
+            color: #FFD60A;
+            font-size: 14px;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .guion-banco span {
+            display: inline-block;
+            background: linear-gradient(180deg, #FFD60A, #B45309);
+            color: #1a1a1a;
+            border: 2px solid #FFD60A;
+            border-radius: 6px;
+            padding: 5px 12px;
+            margin: 3px;
+            font-family: 'Special Elite', monospace;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        /* Casting */
+        .casting-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+        }
+        .casting-col { display: flex; flex-direction: column; gap: 10px; }
+        .casting-item {
+            background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+            border: 3px solid #FFD60A;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-family: 'Special Elite', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            color: #FFD60A;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 3px 0 #B45309;
+        }
+        .casting-item .num-c {
+            background: radial-gradient(circle at 30% 30%, #FFD60A, #B45309);
+            color: #1a1a1a;
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+            font-family: 'Bebas Neue', sans-serif;
+            border: 2px solid #FFD60A;
+        }
+        .casting-item.destino {
+            background: linear-gradient(180deg, #D90429, #8B0016);
+            color: #FFD60A;
+        }
+
+        /* Director de cine */
+        .director-box {
+            background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+            border: 3px solid #FFD60A;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .director-box .director-titulo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            color: #FFD60A;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .director-box .director-pista {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 13px;
+            color: #FEF3C7;
+            margin-bottom: 8px;
+        }
+        .director-box .director-linea {
+            border-bottom: 2px dotted #FFD60A;
+            height: 26px;
+            margin-bottom: 6px;
+        }
+
+        /* Crítica de cine */
+        .critica-box {
+            background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+            border: 3px solid #FFD60A;
+            border-left: 8px solid #D90429;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .critica-box .critica-frase {
+            font-family: 'Special Elite', monospace;
+            font-size: 16px;
+            color: #FFD60A;
+            background: rgba(217,4,41,0.2);
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            display: block;
+            text-align: center;
+        }
+        .critica-box .critica-pregunta {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 13px;
+            color: #FEF3C7;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .critica-box .critica-linea {
+            border-bottom: 2px dotted #FFD60A;
+            height: 24px;
+            margin-bottom: 6px;
+        }
+
+        /* Maratón */
+        .maraton-cine {
+            background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+            border: 3px solid #FFD60A;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 0 #B45309;
+        }
+        .maraton-cine .titulo-mar {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            color: #FFD60A;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 10px;
+            border-bottom: 2px dashed #FFD60A;
+            padding-bottom: 6px;
+        }
+        .maraton-cine .pregunta-mar {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 13px;
+            color: #FEF3C7;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .maraton-cine .linea-mar {
+            border-bottom: 2px dotted #FFD60A;
+            height: 26px;
+            margin-bottom: 6px;
+        }
+        .maraton-cine .opciones-mar {
+            background: #0a0a0a;
+            border: 2px dashed #FFD60A;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .maraton-cine .opciones-mar span {
+            display: inline-block;
+            background: linear-gradient(180deg, #FFD60A, #B45309);
+            color: #1a1a1a;
+            border: 2px solid #FFD60A;
+            border-radius: 6px;
+            padding: 4px 12px;
+            margin: 3px;
+            font-family: 'Special Elite', monospace;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .maraton-cine table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 6px;
+        }
+        .maraton-cine table td {
+            background: linear-gradient(180deg, #1a1a1a, #0a0a0a);
+            border: 2px solid #FFD60A;
+            padding: 8px;
+            font-family: 'Special Elite', monospace;
+            font-size: 13px;
+            color: #FFD60A;
+            border-radius: 6px;
+        }
+        .maraton-cine table td.titulo-td {
+            background: linear-gradient(180deg, #D90429, #8B0016);
+            color: #FFD60A;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .hoja-carta .hoja-pie {
+            margin-top: 22px;
+            border-top: 3px double #FFD60A;
+            padding-top: 10px;
+            font-size: 12px;
+            color: #FFD60A;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 4px;
+        }
+        .hoja-carta .hoja-pie::before { content: "🎬 "; color: #FFD60A; }
+        .hoja-carta .hoja-pie::after { content: " 🍿"; color: #FFD60A; }
+
+        @media (max-width: 550px) { .cinema-header { flex-direction: column; padding: 25px 20px; } .header-mascot { font-size: 3.5rem; } .header-content h1 { font-size: 1.3rem; } .posters-grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
+        @media (max-width: 400px) { .posters-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 15px; right: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 12px 22px; text-decoration: none; border-radius: 12px; font-family: Arial, sans-serif; font-weight: bold; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 20px rgba(255,87,34,0.6); border: 3px solid white; display: flex; align-items: center; gap: 6px;">
+        ⬅ 🏠 MENÚ PRINCIPAL
+    </a>
+
+    <div class="cinema-bg">
+        <div class="spotlight spotlight-1"></div>
+        <div class="spotlight spotlight-2"></div>
+        <div class="spotlight spotlight-3"></div>
+        <div class="camera" style="top: 15%; left: 4%;">🎥</div>
+        <div class="camera" style="top: 30%; right: 4%; animation-delay: 1.5s;">📽️</div>
+        <div class="camera" style="bottom: 20%; left: 6%; animation-delay: 3s;">🎬</div>
+    </div>
+
+    <div class="container">
+        <header class="cinema-header">
+            <div class="header-content">
+                <h1>🎬 FRASES CON ADVERBIOS 🎬</h1>
+                <p>— 🎥 Estudio de Cine Poqomam 🍿 —</p>
+            </div>
+            <div class="header-mascot" onclick="lanzarConfeti()" title="¡Tócame!">🍿</div>
+        </header>
+
+        <div class="posters-grid">
+            <div class="poster-card" onclick="abrirModal('mConcepto')">
+                <div class="poster-icon">📖</div>
+                <h3>📖 Conceptos</h3>
+                <p>🎬 Continuemos aprendiendo ✨</p>
+            </div>
+            <div class="poster-card" onclick="abrirModal('mSabias')">
+                <div class="poster-icon">🦉</div>
+                <h3>🦉 ¿Sabías qué?</h3>
+                <p>🎯 Más de un adverbio ✨</p>
+            </div>
+            <div class="poster-card" onclick="abrirModal('mEjemplo')">
+                <div class="poster-icon">🎞️</div>
+                <h3>🎞️ Ejemplo</h3>
+                <p>🔍 Frases completas ✨</p>
+            </div>
+            <div class="poster-card" onclick="abrirModal('mEvaluacion')">
+                <div class="poster-icon">🏆</div>
+                <h3>🏆 Evaluación</h3>
+                <p>📝 10 preguntas de casting ✨</p>
+            </div>
+            <div class="poster-card" onclick="abrirModalPDFs()">
+                <div class="poster-icon">🎬</div>
+                <h3>🎬 Hojas de Cine</h3>
+                <p>🖨️ 10 hojas PDF tamaño carta ✨</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="mConcepto" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mConcepto')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">📖 ¡Continuemos Aprendiendo! ✨</div></div>
+            <div class="info-panel" style="text-align: center;">
+                <p style="font-size: 4rem;">🎬📖✨</p>
+                <p style="font-size: 1.15rem;">🌟 Hemos conocido los adverbios y la <strong>regla general de escritura</strong> en Poqomam 🇬🇹</p>
+                <p style="font-size: 1.15rem; margin-top: 10px;">🎬 Ahora construiremos <strong>frases incluyéndolos</strong> ✨</p>
+            </div>
+            <button class="btn-cinema" onclick="cerrarModal('mConcepto')">🎥 ¡Entendido! ✨</button>
+        </div>
+    </div>
+
+    <div id="mSabias" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mSabias')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🦉 ¿Sabías qué...? 🤔</div></div>
+            <div class="info-panel" style="text-align: center;">
+                <p style="font-size: 4rem;">🦉💡🎬</p>
+                <p style="font-size: 1.3rem;">🌟 En Poqomam, una frase puede llevar <strong style="color: var(--cinema-gold); font-size: 1.5rem;">más de 1 adverbio</strong> 🎯</p>
+            </div>
+            <div class="info-panel" style="text-align: center;">
+                <p style="font-size: 1.5rem; color: #FFD60A; font-family: 'Bebas Neue'; letter-spacing: 2px;">🍿 Ejemplo: "turee' naq..." (hoy ahora...) 🍿</p>
+            </div>
+            <button class="btn-cinema" onclick="cerrarModal('mSabias')">⭐ ¡Qué interesante! ✨</button>
+        </div>
+    </div>
+
+    <div id="mEjemplo" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mEjemplo')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🎞️ Ejemplos en Cartelera ✨</div></div>
+            <div class="info-panel" style="text-align: center;">
+                <p style="font-size: 4rem;">🎬🎞️🌟</p>
+                <p style="font-family: 'Bebas Neue'; letter-spacing: 2px; color: #FFD60A; font-size: 1.3rem;">🎥 Frases completas con adverbios ✨</p>
+            </div>
+            <div class="info-panel">
+                <p style="font-size: 1.3rem; color: #FFD60A; font-family: 'Bebas Neue'; letter-spacing: 2px; text-align: center;">✨ "Hoy iré hacia la capital" ✨</p>
+                <p style="font-family: 'Special Elite'; font-size: 1.6rem; color: #fff; text-align: center; padding: 12px; background: rgba(217,4,41,0.3); border-radius: 8px; margin: 12px 0;">turee' n wuaje pam armit</p>
+                <p style="text-align: center; color: #FEF3C7; font-size: 0.95rem;">⏰ turee' (adv) + ⚡ n wuaje (verbo) + 🔗 pam (prep) + 🏷️ armit (sust)</p>
+            </div>
+            <div class="info-panel">
+                <p style="font-size: 1.3rem; color: #FFD60A; font-family: 'Bebas Neue'; letter-spacing: 2px; text-align: center;">✨ "Ayer fui al mercado" ✨</p>
+                <p style="font-family: 'Special Elite'; font-size: 1.6rem; color: #fff; text-align: center; padding: 12px; background: rgba(217,4,41,0.3); border-radius: 8px; margin: 12px 0;">ew xinb'e pa k'ayib'al</p>
+                <p style="text-align: center; color: #FEF3C7; font-size: 0.95rem;">⏰ ew (adv) + ⚡ xinb'e (verbo) + 🔗 pa (prep) + 🏷️ k'ayib'al (sust)</p>
+            </div>
+            <button class="btn-cinema" onclick="cerrarModal('mEjemplo')">🌟 ¡Excelente! ✨</button>
+        </div>
+    </div>
+
+    <div id="mEvaluacion" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mEvaluacion')">&times;</button>
+            <div style="text-align: center;"><div class="modal-title">🏆 Evaluación de Frases ✨</div></div>
+            <div style="margin-bottom: 20px;">
+                <label style="font-weight: 800; color: #FFD60A; font-size: 1.1rem;">✏️ Nombre del Estudiante:</label>
+                <input type="text" id="txtNombre" class="custom-input" placeholder="✍️ Escribe tu nombre completo...">
+            </div>
+            <div class="question-box"><p>1️⃣ En la frase "turee' n wuaje pam armit", ¿qué función cumple "turee'"?</p><select id="p1" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">⏰ Adverbio</option><option value="no">🏷️ Sustantivo</option></select></div>
+            <div class="question-box"><p>2️⃣ ¿Una oración en Poqomam puede llevar más de 1 adverbio?</p><select id="p2" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">✅ Sí, es posible</option><option value="no">❌ No, jamás</option></select></div>
+            <div class="question-box"><p>3️⃣ ¿Qué parte de la frase es la palabra "armit"?</p><select id="p3" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">🏷️ Sustantivo (capital)</option><option value="no">⚡ Verbo</option></select></div>
+            <div class="question-box"><p>4️⃣ En la frase del ejemplo, ¿qué función cumple "pam"?</p><select id="p4" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">🔗 Preposición</option><option value="no">⏰ Adverbio</option></select></div>
+            <div class="question-box"><p>5️⃣ Traduzca al español: "turee' n wuaje pam armit"</p><select id="p5" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">📅 Hoy iré hacia la capital</option><option value="no">📆 Ayer fui a la casa</option></select></div>
+            <div class="question-box"><p>6️⃣ ¿Qué función cumple "n wuaje" en la frase del ejemplo?</p><select id="p6" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">⚡ Verbo</option><option value="no">🔗 Preposición</option></select></div>
+            <div class="question-box"><p>7️⃣ ¿Cuál es la traducción de "turee'" al español?</p><select id="p7" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">📅 Hoy</option><option value="no">📆 Ayer</option></select></div>
+            <div class="question-box"><p>8️⃣ ¿Cuál es el orden correcto según la regla gramatical?</p><select id="p8" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">⏰ Adverbio + ⚡ Verbo + 🔗 Preposición + 🏷️ Sustantivo</option><option value="no">🏷️ Sustantivo + ⚡ Verbo + 🎨 Adjetivo</option></select></div>
+            <div class="question-box"><p>9️⃣ ¿Qué significa "armit" en español?</p><select id="p9" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">🏛️ Capital</option><option value="no">🏠 Casa</option></select></div>
+            <div class="question-box"><p>🔟 ¿Cuál es la traducción de "pam" en la frase del ejemplo?</p><select id="p10" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">➡️ Hacia / a</option><option value="no">⬅️ Desde</option></select></div>
+            <button class="btn-cinema" onclick="guardar()">🌟 Enviar Respuestas ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL HOJAS DE CINE PDF -->
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-content modal-pdf-container">
+            <button class="close-btn" onclick="cerrarModal('modalPDFs')">&times;</button>
+            <div class="modal-title" style="color: #FFD60A;">🎬 Hojas de Cine Poqomam 🍿</div>
+            <p style="font-size: 1.15rem; color: #FEF3C7; font-weight: 700; margin-bottom: 20px; text-align: center; font-family: 'Baloo 2', sans-serif;">
+                📚 10 hojas con actividades <strong>NUEVAS</strong> con estilo de <strong>cine y cartelera de película</strong>.<br>
+                ✏️ Cada hoja se puede descargar en PDF o imprimir en tamaño carta vertical.
+            </p>
+            <div class="hojas-lista" id="hojasLista"></div>
+            <button class="btn-cinema" style="margin-top:20px;" onclick="cerrarModal('modalPDFs')">✖️ Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        const cinemaEmojis = ['🎬', '🎥', '📽️', '🎞️', '🍿', '⭐', '🌟', '🏆', '✨', '🎭'];
+        let lastTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTime < 90) return;
+            lastTime = now;
+            const p = document.createElement('div');
+            p.className = 'cinema-particle';
+            p.textContent = cinemaEmojis[Math.floor(Math.random() * cinemaEmojis.length)];
+            p.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+            p.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+            p.style.fontSize = (Math.random() * 12 + 14) + 'px';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1300);
+        });
+        function generarEstrellas() {
+            const bg = document.querySelector('.cinema-bg');
+            for (let i = 0; i < 15; i++) {
+                const s = document.createElement('div');
+                s.className = 'star-cinema';
+                s.textContent = '★';
+                s.style.left = Math.random() * 100 + '%';
+                s.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                s.style.animationDelay = (Math.random() * 12) + 's';
+                s.style.fontSize = (Math.random() * 15 + 12) + 'px';
+                bg.appendChild(s);
+            }
+        }
+        generarEstrellas();
+        function abrirModal(id) { document.getElementById(id).style.display = 'flex'; if (id !== 'modalPDFs') { confetti({ particleCount: 50, spread: 80, origin: { y: 0.3 }, colors: ['#ffd60a', '#d90429', '#7209b7', '#118ab2'] }); } }
+        function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
+        function lanzarConfeti() { confetti({ particleCount: 120, spread: 100, origin: { y: 0.6 }, colors: ['#ffd60a', '#d90429', '#7209b7', '#118ab2', '#fef3c7'] }); }
+        async function guardar() {
+            const alumno = document.getElementById('txtNombre').value.trim();
+            if (!alumno) { alert('⚠️ Escribe tu nombre. ✏️'); return; }
+            let aciertos = 0, resueltas = 0;
+            for (let i = 1; i <= 10; i++) {
+                const el = document.getElementById(`p${i}`);
+                if (el) {
+                    const sel = el.value;
+                    if (sel !== "") resueltas++;
+                    if (sel === "ok") aciertos++;
+                }
+            }
+            const punteo = Math.round((aciertos / 10) * 100);
+            try {
+                const res = await fetch('/api/frasesadverbios', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombreEstudiante: alumno, punteoTotal: punteo, preguntasResueltas: resueltas }) });
+                if (res.ok) {
+                    lanzarConfeti();
+                    setTimeout(() => {
+                        alert(`🏆✨ ¡¡EXCELENTE ${alumno.toUpperCase()}!! 🎬🍿\n\n⭐ Punteo final: ${punteo}/100\n✅ Acertaste ${aciertos} de 10. 🎯`);
+                        cerrarModal('mEvaluacion');
+                        window.location.reload();
+                    }, 800);
+                } else { alert('⚠️ Error al guardar.'); }
+            } catch (e) { console.error(e); alert('📡 Problema de conexión.'); }
+        }
+
+        /* ============================================================ */
+        /* 🎬 HOJAS DE EJERCICIOS PDF - ESTILO CINE RETRO               */
+        /* ============================================================ */
+
+        const FRASES_CINE = [
+            { poq:"turee' n wuaje pam armit", esp:"Hoy iré hacia la capital", adv:"turee'", verbo:"n wuaje", prep:"pam", sust:"armit", e:"🏛️" },
+            { poq:"ew xinb'e pa k'ayib'al", esp:"Ayer fui al mercado", adv:"ew", verbo:"xinb'e", prep:"pa", sust:"k'ayib'al", e:"🛒" },
+            { poq:"naq nink'ul lajo'", esp:"Ahora estudio aquí", adv:"naq", verbo:"nink'ul", prep:"", sust:"lajo'", e:"📚" },
+            { poq:"akal xooq' najt", esp:"Mañana lloverá lejos", adv:"akal", verbo:"xooq'", prep:"", sust:"najt", e:"🌧️" },
+            { poq:"turee' ninb'e pa wachoch", esp:"Hoy voy a mi casa", adv:"turee'", verbo:"ninb'e", prep:"pa", sust:"wachoch", e:"🏠" },
+            { poq:"ew xinb'e pa k'ayib'al", esp:"Ayer fui al mercado", adv:"ew", verbo:"xinb'e", prep:"pa", sust:"k'ayib'al", e:"🛍️" },
+            { poq:"naq xinb'e pa nem k'ayib'al", esp:"Ahora fui al mercado grande", adv:"naq", verbo:"xinb'e", prep:"pa", sust:"nem k'ayib'al", e:"🏪" },
+            { poq:"lajo' nink'ul", esp:"Aquí estudio", adv:"lajo'", verbo:"nink'ul", prep:"", sust:"", e:"📍" },
+            { poq:"najt xbe", esp:"Se fue lejos", adv:"najt", verbo:"xbe", prep:"", sust:"", e:"🛣️" },
+            { poq:"akal ninb'e", esp:"Mañana voy", adv:"akal", verbo:"ninb'e", prep:"", sust:"", e:"🌅" }
+        ];
+
+        function revolver(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+        function tomar(arr, n) { return revolver(arr).slice(0, n); }
+
+        function encabezado(numero, titulo, instruccion) {
+            return `
+            <div class="hoja-header">
+                <h1>🎬 Poqomam en Cine 🍿</h1>
+                <div class="subtitulo">Toma ${numero} · ${titulo}</div>
+                <div class="hoja-datos">
+                    <span>🎥 Director: <span class="linea"></span></span>
+                    <span>📅 Fecha: <span class="linea"></span></span>
+                    <span>⭐ Punteo: <span class="linea"></span></span>
+                </div>
+            </div>
+            <div class="hoja-instruccion">${instruccion}</div>`;
+        }
+        function pie(n) { return `<div class="hoja-pie">Estudio Cine Poqomam · Toma ${n} de 10 · 🎬 ¡Acción! 🍿</div>`; }
+
+        /* HOJA 1 — 🎬 ESCENA DE CINE (ORDENAR) */
+        function hoja1() {
+            const sel = tomar(FRASES_CINE.filter(f => f.adv && f.verbo), 5);
+            let h = encabezado(1, "Escena de Cine 🎬", "Ordena las palabras para formar la frase correcta. Escribe el guion final en la línea.");
+            h += `<div class="hoja-seccion"><h3>🎬 ¡Ordena la escena!</h3>`;
+            sel.forEach((f, i) => {
+                const palabras = f.poq.split(" ").filter(x => x.trim());
+                const desorden = revolver([...palabras]);
+                h += `<div class="escena-box">
+                    <span class="claqueta-titulo">🎬 ESCENA ${i+1} · TOMA ${i+1}</span>
+                    <div class="guion-esp">🇪🇸 Escena: <strong>${f.esp}</strong></div>
+                    <div class="piezas-palabras">${desorden.map(p => `<span>${p}</span>`).join("")}</div>
+                    <div style="font-size:13px; color:#FFD60A; margin-bottom:6px; font-family:'Baloo 2';">✏️ Escribe el guion correcto:</div>
+                    <div class="linea-guion"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(1);
+        }
+
+        /* HOJA 2 — 🎟️ BOLETO DE CINE (TRADUCCIÓN) */
+        function hoja2() {
+            const sel = tomar(FRASES_CINE, 6);
+            let h = encabezado(2, "Boleto de Cine 🎟️", "Traduce la frase al español y escríbela en tu boleto.");
+            h += `<div class="hoja-seccion"><h3>🎟️ ¡Traduce tu boleto!</h3>`;
+            sel.forEach((f, i) => {
+                h += `<div class="boleto-item">
+                    <div class="numboleto">${i+1}</div>
+                    <div class="boleto-info">
+                        <span class="boleto-frase">🎬 ${f.poq}</span>
+                        <div style="font-size:13px; color:#FEF3C7; font-family:'Baloo 2';">✏️ Escribe el significado en español:</div>
+                        <div class="boleto-linea"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(2);
+        }
+
+        /* HOJA 3 — 🎥 CLAQUETA DE ROLES */
+        function hoja3() {
+            const frasesLargas = tomar(FRASES_CINE.filter(f => f.prep), 3);
+            let h = encabezado(3, "Claqueta de Roles 🎥", "Escribe cada palabra de la frase en la columna correspondiente según su rol gramatical.");
+            h += `<div class="hoja-seccion"><h3>🎥 ¡Completa la claqueta!</h3>`;
+            frasesLargas.forEach((f, i) => {
+                h += `<div class="escena-box">
+                    <span class="claqueta-titulo">🎬 FRASE ${i+1}: "${f.poq}"</span>
+                    <div class="guion-esp">🇪🇸 Significado: <strong>${f.esp}</strong></div>
+                </div>
+                <table class="claqueta-tabla">
+                    <thead><tr><th>⏰ Adverbio</th><th>⚡ Verbo</th><th>🔗 Preposición</th><th>🏷️ Sustantivo</th></tr></thead>
+                    <tbody><tr>
+                        <td class="escribir">_______</td>
+                        <td class="escribir">_______</td>
+                        <td class="escribir">_______</td>
+                        <td class="escribir">_______</td>
+                    </tr></tbody>
+                </table><br>`;
+            });
+            return h + `</div>` + pie(3);
+        }
+
+        /* HOJA 4 — 🎞️ STORYBOARD */
+        function hoja4() {
+            const sel = tomar(FRASES_CINE, 4);
+            let h = encabezado(4, "Storyboard 🎞️", "Dibuja cada escena según la frase y escribe su significado.");
+            h += `<div class="hoja-seccion"><h3>🎞️ Dibuja cada escena</h3>
+            <div class="story-grid">`;
+            sel.forEach((f, i) => {
+                h += `<div class="story-item">
+                    <div class="story-frase">🎬 ${f.poq}</div>
+                    <div class="story-marco"></div>
+                    <div style="font-size:12px; color:#FEF3C7; margin-bottom:6px; font-family:'Baloo 2';">✏️ Significado:</div>
+                    <div class="story-linea"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(4);
+        }
+
+        /* HOJA 5 — ⭐ ESTRELLA DE CINE */
+        function hoja5() {
+            const frases = [
+                { esp:"Hoy iré hacia la capital 🏛️", opciones:["turee'", "ew", "akal"], correcta:"turee'" },
+                { esp:"Ayer fui al mercado 🛒", opciones:["turee'", "ew", "naq"], correcta:"ew" },
+                { esp:"Ahora estudio aquí 📚", opciones:["lajo'", "najt", "naq"], correcta:"naq" },
+                { esp:"Mañana lloverá lejos 🌧️", opciones:["akal", "turee'", "ew"], correcta:"akal" },
+                { esp:"Hoy voy a mi casa 🏠", opciones:["turee'", "ew", "naq"], correcta:"turee'" },
+                { esp:"Aquí estudio 📍", opciones:["lajo'", "najt", "are'"], correcta:"lajo'" }
+            ];
+            let h = encabezado(5, "Estrella de Cine ⭐", "Elige el adverbio correcto para cada frase y escríbelo en la línea.");
+            h += `<div class="hoja-seccion"><h3>⭐ ¡Elige el adverbio!</h3>`;
+            frases.forEach((f, i) => {
+                h += `<div class="estrella-pregunta">
+                    <div class="pregunta-esp"><strong>${i+1}.</strong> ${f.esp}</div>
+                    <div class="opciones-e">${f.opciones.map(o => `<span>🎬 ${o}</span>`).join("")}</div>
+                    <div style="font-size:13px; color:#FFD60A; font-family:'Baloo 2'; margin-bottom:4px;">✏️ Escribe el adverbio correcto:</div>
+                    <div class="linea-e"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(5);
+        }
+
+        /* HOJA 6 — 🎭 GUION INCOMPLETO */
+        function hoja6() {
+            let h = encabezado(6, "Guion Incompleto 🎭", "Completa el guion con las palabras del banco de adverbios.");
+            h += `<div class="hoja-seccion"><h3>🎭 El gran estreno</h3>
+            <div class="guion-banco">
+                <strong>📽️ BANCO DE ADVERBIOS:</strong>
+                <span>turee'</span> <span>ew</span> <span>naq</span> <span>akal</span> <span>lajo'</span> <span>najt</span>
+            </div>
+            <div class="guion-box">
+                <strong>🎬 ESCENA 1:</strong><br>
+                — Director, <span class="hueco"></span> vamos a filmar la escena principal.<br><br>
+                <strong>🎬 ESCENA 2:</strong><br>
+                — Pero <span class="hueco"></span> ya la habíamos filmado. ¡Está en la caja!<br><br>
+                <strong>🎬 ESCENA 3:</strong><br>
+                — Entonces la filmaremos <span class="hueco"></span>, muy lejos de aquí.<br><br>
+                <strong>🎬 ESCENA 4:</strong><br>
+                — ¿Y el actor? ¿Dónde está?<br>
+                — Está <span class="hueco"></span>, en el camerino.<br><br>
+                <strong>🎬 ESCENA 5:</strong><br>
+                — Perfecto. <span class="hueco"></span> comenzamos con la siguiente toma.<br><br>
+                <strong>🎬 ESCENA 6:</strong><br>
+                — Y <span class="hueco"></span> terminaremos el rodaje. ¡Acción!
+            </div></div>`;
+            return h + pie(6);
+        }
+
+        /* HOJA 7 — 🍿 CASTING DE FRASES */
+        function hoja7() {
+            const sel = tomar(FRASES_CINE, 6);
+            const der = revolver([...sel]);
+            let h = encabezado(7, "Casting de Frases 🍿", "Une cada frase en Poqomam con su significado en español.");
+            h += `<div class="hoja-seccion"><h3>🍿 ¡Une las frases!</h3>
+            <div class="casting-grid">
+                <div class="casting-col">
+                    ${sel.map((f, i) => `<div class="casting-item"><span class="num-c">${i+1}</span>🎬 ${f.poq}</div>`).join("")}
+                </div>
+                <div class="casting-col">
+                    ${der.map((f, i) => `<div class="casting-item destino"><span class="num-c">${String.fromCharCode(65+i)}</span>${f.esp}</div>`).join("")}
+                </div>
+            </div></div>`;
+            return h + pie(7);
+        }
+
+        /* HOJA 8 — 🎪 DIRECTOR DE CINE */
+        function hoja8() {
+            const adverbios = ["turee'", "ew", "naq", "akal", "lajo'", "najt"];
+            let h = encabezado(8, "Director de Cine 🎪", "Inventa una frase nueva usando el adverbio indicado. ¡Sé creativo!");
+            h += `<div class="hoja-seccion"><h3>🎪 ¡Dirige tu propia frase!</h3>`;
+            adverbios.forEach((adv, i) => {
+                h += `<div class="director-box">
+                    <span class="director-titulo">🎬 FRASE ${i+1} · Adverbio: ${adv}</span>
+                    <div class="director-pista">✏️ Inventa una frase usando este adverbio:</div>
+                    <div class="director-linea"></div>
+                    <div class="director-pista" style="margin-top:6px;">✏️ Escribe su significado en español:</div>
+                    <div class="director-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(8);
+        }
+
+        /* HOJA 9 — 📽️ CRÍTICA DE CINE */
+        function hoja9() {
+            const frasesCriticar = tomar(FRASES_CINE.filter(f => f.prep), 3);
+            let h = encabezado(9, "Crítica de Cine 📽️", "Analiza cada frase y responde las preguntas como un buen crítico de cine.");
+            h += `<div class="hoja-seccion"><h3>📽️ Analiza las frases</h3>`;
+            frasesCriticar.forEach((f, i) => {
+                h += `<div class="critica-box">
+                    <span class="critica-frase">🎬 ${f.poq}</span>
+                    <div class="critica-pregunta">1️⃣ ¿Cuál es el adverbio de la frase?</div>
+                    <div class="critica-linea"></div>
+                    <div class="critica-pregunta">2️⃣ ¿Cuál es el verbo?</div>
+                    <div class="critica-linea"></div>
+                    <div class="critica-pregunta">3️⃣ ¿Cuál es el significado en español?</div>
+                    <div class="critica-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(9);
+        }
+
+        /* HOJA 10 — 🏆 MARATÓN DE CINE */
+        function hoja10() {
+            const sel = tomar(FRASES_CINE, 4);
+            let h = encabezado(10, "¡Maratón de Cine! 🏆", "Completa las 4 pruebas del maratón. ¡Tú puedes, gran director!");
+            h += `<div class="hoja-seccion">`;
+            h += `<div class="maraton-cine">
+                <span class="titulo-mar">🎬 Prueba 1 · Ordena la frase</span>
+                <div class="pregunta-mar">Ordena las palabras para formar la frase "Hoy voy a mi casa":</div>
+                <div class="opciones-mar">
+                    <span>pa</span> <span>ninb'e</span> <span>turee'</span> <span>wachoch</span>
+                </div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-cine">
+                <span class="titulo-mar">🎬 Prueba 2 · Traduce al Poqomam</span>
+                <div class="pregunta-mar">Traduce: "Mañana lloverá lejos 🌧️"</div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-cine">
+                <span class="titulo-mar">🎬 Prueba 3 · Completa la tabla</span>
+                <div class="pregunta-mar">Escribe cada elemento de la frase "${sel[0].poq}" en su lugar:</div>
+                <table>
+                    <tr><td class="titulo-td">⏰ Adverbio</td><td></td></tr>
+                    <tr><td class="titulo-td">⚡ Verbo</td><td></td></tr>
+                    <tr><td class="titulo-td">🔗 Preposición</td><td></td></tr>
+                    <tr><td class="titulo-td">🏷️ Sustantivo</td><td></td></tr>
+                </table>
+            </div>`;
+            h += `<div class="maraton-cine">
+                <span class="titulo-mar">🎬 Prueba 4 · Frase final</span>
+                <div class="pregunta-mar">Escribe una frase completa en Poqomam con 2 adverbios diferentes:</div>
+                <div class="linea-mar"></div>
+                <div class="linea-mar"></div>
+                <div style="font-size:12px; color:#FFD60A; font-family:'Baloo 2'; font-weight:700; margin-top:8px;">✏️ Adverbios que usaste: _______________________________</div>
+            </div>`;
+            h += `</div>`;
+            return h + pie(10);
+        }
+
+        const gen = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+        const titulos = {
+            1: "Escena de Cine",
+            2: "Boleto de Cine",
+            3: "Claqueta de Roles",
+            4: "Storyboard",
+            5: "Estrella de Cine",
+            6: "Guion Incompleto",
+            7: "Casting de Frases",
+            8: "Director de Cine",
+            9: "Crítica de Cine",
+            10: "¡Maratón de Cine!"
+        };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `<h3>🎬 Toma ${i} · ${titulos[i]} 🍿</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll"><div class="hoja-carta" id="hojaCarta${i}">${gen[i]()}</div></div>`;
+                cont.appendChild(wrapper);
+            }
+            document.getElementById("modalPDFs").style.display = "flex";
+        }
+
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_Poqomam_Cine.pdf";
+            const opciones = {
+                margin: 0, filename: nombre,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#1a1a1a' },
+                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opciones).from(el).save();
+        }
+
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const ventana = window.open('', '', 'width=900,height=1200');
+            ventana.document.write('<html><head><title>Hoja ' + n + '</title>');
+            ventana.document.write('<style>body{margin:0;} ' + Array.from(document.styleSheets).map(s => { try { return Array.from(s.cssRules).map(r => r.cssText).join(''); } catch(e){ return ''; } }).join('') + '</style>');
+            ventana.document.write('</head><body>' + el.outerHTML + '</body></html>');
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); ventana.close(); }, 400);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-cinema') || e.target.closest('.poster-card') || e.target.closest('.header-mascot') || e.target.closest('select') || e.target.closest('.close-btn') || e.target.closest('input') || e.target.closest('.btn-pdf') || e.target.closest('.btn-print') || e.target.closest('.modal-pdf-container')) return;
+            confetti({ particleCount: 12, spread: 45, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }, colors: ['#ffd60a', '#d90429', '#7209b7'] });
+        });
+    </script>
+</body>
+</html>

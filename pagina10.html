@@ -1,0 +1,1218 @@
+﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖼️ Museo del Arte Poqomam - Adverbios 🦉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Cinzel:wght@700;900&family=Baloo+2:wght@700;800&family=Fredoka:wght@500;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root { --wall-dark: #2a1f3d; --wall-mid: #3d2d52; --wall-light: #513a6b; --gold: #d4af37; --gold-dark: #a8891f; --gold-light: #f0d76c; --velvet-red: #8b1538; --velvet-dark: #5c0d24; --marble: #f5f0e6; --marble-dark: #d4c9b0; --spotlight: #fff5c2; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { overflow-x: hidden; }
+        body { font-family: 'Baloo 2', 'Fredoka', sans-serif; background-color: var(--wall-mid); background-image: repeating-linear-gradient(45deg, transparent 0px, transparent 30px, rgba(212, 175, 55, 0.08) 30px, rgba(212, 175, 55, 0.08) 32px), repeating-linear-gradient(-45deg, transparent 0px, transparent 30px, rgba(212, 175, 55, 0.08) 30px, rgba(212, 175, 55, 0.08) 32px), radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.15) 0%, transparent 60%), linear-gradient(180deg, var(--wall-dark) 0%, var(--wall-mid) 40%, var(--wall-light) 100%); min-height: 100vh; color: #f5f0e6; display: flex; flex-direction: column; align-items: center; padding: 30px 20px; position: relative; overflow-x: hidden; }
+        body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 30px; background: linear-gradient(180deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.4); z-index: 100; }
+        body::after { content: ""; position: fixed; bottom: 0; left: 0; width: 100%; height: 40px; background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%); box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.5); z-index: 100; }
+        .museum-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .museum-light { position: absolute; top: 30px; width: 250px; height: 400px; background: linear-gradient(180deg, rgba(255, 245, 194, 0.25) 0%, transparent 90%); filter: blur(20px); animation: lightFlicker 4s infinite ease-in-out; }
+        .light-1 { left: 10%; } .light-2 { left: 45%; animation-delay: 1.3s; } .light-3 { left: 75%; animation-delay: 2.6s; }
+        @keyframes lightFlicker { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        .statue { position: absolute; font-size: 4rem; opacity: 0.35; filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.6)); z-index: 1; }
+        .small-frame { position: absolute; width: 60px; height: 80px; border: 5px solid var(--gold); border-radius: 3px; background: linear-gradient(135deg, #4a3728 0%, #6b5240 100%); box-shadow: 0 0 0 3px var(--gold-dark), 0 8px 15px rgba(0, 0, 0, 0.6); opacity: 0.5; }
+        .museum-particle { position: fixed; pointer-events: none; font-size: 1.4rem; z-index: 9999; animation: goldFly 1.3s forwards ease-out; }
+        @keyframes goldFly { 0% { opacity: 1; } 100% { opacity: 0; transform: scale(0.2) translateY(-80px) rotate(360deg); } }
+        .container { width: 100%; max-width: 1000px; z-index: 5; position: relative; display: flex; flex-direction: column; gap: 35px; align-items: center; padding-top: 20px; }
+        .museum-header { position: relative; background: linear-gradient(135deg, var(--velvet-red) 0%, var(--velvet-dark) 100%); border: 8px solid var(--gold); border-radius: 5px; padding: 30px 45px; width: 100%; box-shadow: 0 0 0 4px var(--gold-dark), 0 0 0 8px #1a0f24, 0 20px 40px rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: center; }
+        .museum-header::before, .museum-header::after { content: "❦"; position: absolute; font-size: 2rem; color: var(--gold); }
+        .museum-header::before { top: 5px; left: 15px; } .museum-header::after { bottom: 5px; right: 15px; }
+        .header-content h1 { font-family: 'Yeseva One', serif; font-size: clamp(1.6rem, 3.5vw, 2.5rem); letter-spacing: 3px; color: var(--gold-light); text-shadow: 2px 2px 0 #000, 4px 4px 12px rgba(0, 0, 0, 0.8); }
+        .header-content p { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--gold); letter-spacing: 4px; margin-top: 10px; text-transform: uppercase; }
+        .header-mascot { font-size: 5rem; cursor: pointer; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.6)); animation: mascotBounce 3s infinite ease-in-out; transition: transform 0.3s; }
+        .header-mascot:hover { transform: scale(1.25) rotate(-12deg); }
+        @keyframes mascotBounce { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-15px) rotate(5deg); } }
+        .frames-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 35px; width: 100%; padding: 20px; }
+        .frame-card { position: relative; padding: 50px 25px 40px; text-align: center; cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: #1e293b; background: var(--marble); border: 8px solid var(--gold); border-radius: 3px; box-shadow: 0 0 0 4px var(--gold-dark), 0 0 0 8px #1a0f24, 0 15px 30px rgba(0, 0, 0, 0.5); }
+        .frame-card::after { content: ""; position: absolute; top: -40px; left: 50%; transform: translateX(-50%); width: 8px; height: 40px; background: linear-gradient(180deg, transparent 0%, #666 50%, #888 100%); z-index: 1; }
+        .frame-1 { background: linear-gradient(135deg, #fef3c7 0%, #fcd34d 100%); }
+        .frame-2 { background: linear-gradient(135deg, #fce7f3 0%, #f9a8d4 100%); }
+        .frame-3 { background: linear-gradient(135deg, #cffafe 0%, #67e8f9 100%); }
+        .frame-4 { background: linear-gradient(135deg, #dcfce7 0%, #86efac 100%); }
+        .frame-5 { background: linear-gradient(135deg, #ede9fe 0%, #c4b5fd 100%); }
+        .frame-card:hover { transform: translateY(-15px) scale(1.05) rotate(1deg); box-shadow: 0 0 0 4px var(--gold-dark), 0 0 0 8px #1a0f24, 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 60px var(--gold); }
+        .frame-icon { font-size: 4rem; margin-bottom: 15px; display: inline-block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25)); }
+        .frame-card h3 { font-family: 'Yeseva One', serif; font-size: 1.35rem; letter-spacing: 1px; color: #4a1d5c; margin-bottom: 8px; }
+        .frame-card p { font-family: 'Baloo 2', sans-serif; font-size: 0.95rem; font-weight: 700; color: #6b4c7a; background: rgba(255, 255, 255, 0.5); padding: 5px 14px; border-radius: 15px; display: inline-block; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(10, 5, 20, 0.92); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-content { position: relative; background: linear-gradient(180deg, var(--marble) 0%, var(--marble-dark) 100%); border: 10px solid var(--gold); border-radius: 5px; padding: 55px 45px 45px; width: 95%; max-width: 95%; max-height: 92vh; overflow-y: auto; color: #1e293b; box-shadow: 0 0 0 5px var(--gold-dark), 0 0 0 10px #1a0f24, 0 30px 70px rgba(0, 0, 0, 0.8); animation: galleryOpen 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align: left; }
+        .modal-content::before { content: "❦ ❦ ❦ ❦"; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); color: var(--gold-dark); font-size: 1.2rem; letter-spacing: 8px; }
+        @keyframes galleryOpen { 0% { transform: scale(0.5) rotate(-5deg); opacity: 0; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+        .close-btn { position: absolute; top: 15px; right: 15px; background: var(--velvet-red); border: 3px solid var(--gold); color: var(--gold-light); font-size: 1.4rem; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 0 var(--velvet-dark); z-index: 5; font-weight: 800; }
+        .close-btn:hover { background: #a91c48; transform: translateY(-3px) rotate(90deg); }
+        .modal-title { font-family: 'Yeseva One', serif; font-size: clamp(1.4rem, 3vw, 2rem); color: var(--velvet-red); text-align: center; margin-bottom: 30px; letter-spacing: 2px; padding: 15px 30px; background: linear-gradient(180deg, #fff8e1, #ffe9a8); border: 3px solid var(--gold); border-radius: 3px; display: inline-block; position: relative; left: 50%; transform: translateX(-50%); box-shadow: 0 5px 0 var(--gold-dark); }
+        .info-plaque { background: linear-gradient(180deg, #fff8e1 0%, #fef3c7 100%); border: 3px solid var(--gold); border-radius: 3px; padding: 20px 25px; font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px; color: #3d2d52; font-weight: 600; box-shadow: 0 5px 0 var(--gold-dark); position: relative; }
+        .info-plaque strong { color: var(--velvet-red); }
+        .btn-museum { width: 100%; background: linear-gradient(180deg, #a91c48 0%, #5c0d24 100%); color: var(--gold-light); border: 4px solid var(--gold); border-radius: 5px; padding: 18px; font-family: 'Yeseva One', serif; font-size: 1.25rem; letter-spacing: 3px; cursor: pointer; margin-top: 20px; box-shadow: 0 0 0 3px var(--gold-dark), 0 8px 0 #2a0511; transition: all 0.2s; }
+        .btn-museum:hover { transform: translateY(-4px); box-shadow: 0 0 0 3px var(--gold-dark), 0 12px 0 #2a0511, 0 0 40px var(--gold); }
+        .custom-input, .custom-select { width: 100%; padding: 15px 20px; border-radius: 3px; border: 3px solid var(--gold-dark); background: linear-gradient(180deg, #fffbea, #fef3c7); color: #3d2d52; font-size: 1.1rem; font-weight: 700; font-family: 'Baloo 2', sans-serif; margin-top: 8px; outline: none; box-shadow: 0 4px 0 var(--gold-dark); }
+        .question-box { background: linear-gradient(180deg, #fffbea, #fef3c7); padding: 20px 22px 20px 60px; border-radius: 4px; margin-bottom: 15px; border: 3px solid var(--gold-dark); box-shadow: 0 5px 0 var(--gold-dark); position: relative; }
+        .question-box::before { content: "❓"; position: absolute; top: 50%; left: 15px; transform: translateY(-50%); width: 35px; height: 35px; background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold), var(--gold-dark)); color: #4a1d5c; border: 2px solid var(--gold-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+        .question-box p { font-size: 1.1rem; font-weight: 700; color: #3d2d52; margin-bottom: 8px; }
+
+        /* ============================================================ */
+        /* 🖼️ HOJAS DE EJERCICIOS PDF - ESTILO MUSEO / GALERÍA          */
+        /* ============================================================ */
+        .modal-pdf-container { max-width: 95% !important; background: #1a0f24 !important; border-color: #D4AF37 !important; }
+        .hojas-lista { display: flex; flex-direction: column; gap: 24px; }
+        .hoja-wrapper {
+            background: linear-gradient(180deg, #2a1f3d, #1a0f24);
+            border: 5px solid #D4AF37;
+            border-radius: 6px;
+            padding: 18px;
+            box-shadow: 0 0 0 4px #A8891F, 0 0 0 8px #0a0510, 0 15px 30px rgba(0,0,0,0.6);
+            position: relative;
+        }
+        .hoja-wrapper h3 {
+            font-family: 'Yeseva One', serif;
+            font-size: 20px;
+            color: #F0D76C;
+            margin-bottom: 14px;
+            text-align: center;
+            letter-spacing: 3px;
+            text-shadow: 1px 1px 0 #000, 0 0 15px rgba(212,175,55,0.6);
+            padding: 10px;
+            background: linear-gradient(180deg, #8B1538, #5C0D24);
+            border: 2px solid #D4AF37;
+            border-radius: 4px;
+        }
+        .hoja-acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+        .btn-pdf, .btn-print {
+            padding: 10px 20px; border: 2px solid #D4AF37;
+            border-radius: 4px; font-weight: 800; font-size: 13px;
+            cursor: pointer; transition: .2s ease;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px; text-transform: uppercase;
+        }
+        .btn-pdf { background: linear-gradient(180deg, #8B1538, #5C0D24); color: #F0D76C; }
+        .btn-print { background: linear-gradient(180deg, #A8891F, #6B5610); color: #F0D76C; }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); box-shadow: 0 5px 12px rgba(212,175,55,0.5); }
+        .hoja-scroll { overflow-x: auto; background: #0a0510; border-radius: 4px; padding: 14px; border: 2px solid #A8891F; }
+
+        .hoja-carta {
+            width: 21.59cm; min-height: 27.94cm;
+            background: #F5F0E6;
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(212,175,55,0.12), transparent 40%),
+                radial-gradient(circle at 90% 20%, rgba(139,21,56,0.08), transparent 40%),
+                radial-gradient(circle at 50% 95%, rgba(212,175,55,0.10), transparent 40%);
+            color: #1a1a1a;
+            padding: 1cm 1cm;
+            margin: 0 auto;
+            font-family: 'IM Fell English', 'Baloo 2', serif;
+            box-sizing: border-box;
+            border: 8px solid #D4AF37;
+            outline: 3px solid #A8891F;
+            outline-offset: -8px;
+            border-radius: 4px;
+            position: relative;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+        .hoja-carta::before {
+            content: "❦";
+            position: absolute;
+            top: 5px; left: 8px;
+            font-size: 24px;
+            color: #8B1538;
+        }
+        .hoja-carta::after {
+            content: "❦";
+            position: absolute;
+            bottom: 5px; right: 8px;
+            font-size: 24px;
+            color: #8B1538;
+        }
+
+        .hoja-carta .hoja-header {
+            background: linear-gradient(180deg, #FFF8E1, #FFE9A8);
+            border: 3px double #8B1538;
+            border-radius: 4px;
+            padding: 14px;
+            margin-bottom: 18px;
+            text-align: center;
+            color: #4A1D5C;
+            position: relative;
+            box-shadow: 0 4px 0 #A8891F;
+        }
+        .hoja-carta .hoja-header::before {
+            content: "❦ ❦ ❦";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #F5F0E6;
+            padding: 0 12px;
+            color: #D4AF37;
+            font-size: 14px;
+            letter-spacing: 8px;
+        }
+        .hoja-carta .hoja-header h1 {
+            font-family: 'Yeseva One', serif;
+            font-size: 24px;
+            color: #8B1538;
+            margin: 6px 0 4px;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 0 #fff;
+        }
+        .hoja-carta .hoja-header .subtitulo {
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            color: #6B4C7A;
+            margin-top: 4px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .hoja-carta .hoja-datos {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            font-size: 12px; color: #4A1D5C; font-weight: 700;
+            margin-top: 10px; gap: 8px;
+            font-family: 'Baloo 2', sans-serif;
+            border-top: 1px dashed #8B1538;
+            padding-top: 6px;
+        }
+        .hoja-carta .hoja-datos .linea {
+            display: inline-block;
+            border-bottom: 1.5px solid #8B1538;
+            min-width: 100px;
+            margin-left: 4px;
+            height: 14px;
+        }
+        .hoja-carta .hoja-instruccion {
+            background: linear-gradient(180deg, #FFF8E1, #FEF3C7);
+            border-left: 5px solid #8B1538;
+            border-right: 5px solid #8B1538;
+            border-radius: 4px;
+            padding: 12px 18px;
+            font-size: 13.5px;
+            color: #3D2D52;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            box-shadow: 0 3px 0 #A8891F;
+            position: relative;
+        }
+        .hoja-carta .hoja-instruccion::before { content: "❦ "; color: #D4AF37; font-size: 16px; }
+        .hoja-carta .hoja-instruccion::after { content: " ❦"; color: #D4AF37; font-size: 16px; }
+
+        .hoja-carta .hoja-seccion { margin-bottom: 18px; }
+        .hoja-carta .hoja-seccion h3 {
+            font-family: 'Yeseva One', serif;
+            font-size: 15px;
+            color: #FFF8E1;
+            background: linear-gradient(180deg, #8B1538, #5C0D24);
+            border: 2px solid #D4AF37;
+            padding: 7px 16px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-bottom: 14px;
+            letter-spacing: 2px;
+            box-shadow: 0 3px 0 #2a0511;
+        }
+
+        .hoja-carta .hoja-pregunta {
+            font-size: 14px;
+            margin-bottom: 12px;
+            padding: 12px 14px;
+            background: linear-gradient(180deg, #FFFDF5, #FFF8E1);
+            border: 2px solid #A8891F;
+            border-left: 6px solid #8B1538;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-family: 'Baloo 2', sans-serif;
+            box-shadow: 0 3px 0 #D4C9B0;
+        }
+        .hoja-carta .hoja-pregunta .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: radial-gradient(circle at 30% 30%, #F0D76C, #D4AF37, #A8891F); 
+            color: #5C0D24;
+            width: 30px; height: 30px; line-height: 30px;
+            text-align: center; border-radius: 50%;
+            font-weight: 900; font-size: 14px; flex-shrink: 0;
+            font-family: 'Yeseva One', serif;
+            box-shadow: 0 2px 0 #6B5610;
+            border: 2px solid #A8891F;
+        }
+        .hoja-carta .hoja-pregunta .emoji-p { font-size: 26px; flex-shrink: 0; }
+        .hoja-carta .hoja-pregunta strong { color: #8B1538; font-size: 15px; font-weight: 800; }
+        .hoja-carta .hoja-pregunta .poq {
+            font-family: 'Yeseva One', serif;
+            color: #5C0D24;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .hoja-carta .hoja-linea {
+            border-bottom: 1.5px dotted #8B1538;
+            height: 28px;
+            margin: 6px 0 6px 36px;
+        }
+
+        /* Marco dorado (Enmarca el adverbio) */
+        .enmarca-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .enmarca-item {
+            background: #FFFDF5;
+            border: 3px solid #A8891F;
+            border-radius: 4px;
+            padding: 12px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 0 #D4C9B0, inset 0 0 15px rgba(212,175,55,0.15);
+        }
+        .enmarca-item::before {
+            content: "🖼️";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #F5F0E6;
+            padding: 0 6px;
+            font-size: 16px;
+        }
+        .enmarca-item .adverbio-m {
+            font-family: 'Yeseva One', serif;
+            font-size: 18px;
+            color: #8B1538;
+            margin-bottom: 6px;
+            display: block;
+            margin-top: 6px;
+        }
+        .enmarca-item .espanol-m {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            color: #6B4C7A;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .enmarca-item .significado-linea {
+            border-bottom: 1.5px solid #D4AF37;
+            height: 22px;
+            margin: 6px 0;
+        }
+
+        /* Sala de museo (Clasificar) */
+        .sala-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .sala-item {
+            background: linear-gradient(180deg, #FFFDF5, #FFF3C4);
+            border: 3px solid #A8891F;
+            border-radius: 4px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 4px 0 #D4C9B0;
+        }
+        .sala-item .titulo-s {
+            font-family: 'Yeseva One', serif;
+            font-size: 14px;
+            color: #FFF8E1;
+            background: linear-gradient(180deg, #8B1538, #5C0D24);
+            padding: 5px 10px;
+            border-radius: 3px;
+            display: block;
+            margin-bottom: 10px;
+            border: 2px solid #D4AF37;
+            letter-spacing: 1px;
+        }
+        .sala-item .caja-s {
+            background: #FFFDF5;
+            border: 2px dashed #A8891F;
+            border-radius: 3px;
+            min-height: 80px;
+            padding: 8px;
+        }
+        .sala-banco {
+            background: linear-gradient(180deg, #FFF8E1, #FFE9A8);
+            border: 3px solid #8B1538;
+            border-radius: 4px;
+            padding: 12px;
+            margin-bottom: 14px;
+            text-align: center;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #4A1D5C;
+            box-shadow: 0 4px 0 #A8891F;
+        }
+        .sala-banco span {
+            display: inline-block;
+            background: #FFFDF5;
+            border: 2px solid #D4AF37;
+            border-radius: 3px;
+            padding: 4px 10px;
+            margin: 3px;
+            font-family: 'Yeseva One', serif;
+            color: #8B1538;
+        }
+
+        /* Detective del museo */
+        .detective-item {
+            background: linear-gradient(180deg, #FFFDF5, #FFF8E1);
+            border: 2px solid #A8891F;
+            border-left: 6px solid #8B1538;
+            border-radius: 3px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            font-family: 'IM Fell English', serif;
+        }
+        .detective-item .frase-d {
+            font-size: 15px;
+            color: #4A1D5C;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        .detective-item .opciones-d {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .detective-item .opciones-d span {
+            background: #FFFDF5;
+            border: 2px solid #D4AF37;
+            border-radius: 3px;
+            padding: 4px 10px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            color: #6B4C7A;
+        }
+        .detective-item .respuesta-d {
+            border-bottom: 1.5px dotted #8B1538;
+            height: 24px;
+        }
+
+        /* Preguntas del búho */
+        .buho-pregunta {
+            background: linear-gradient(180deg, #FFFDF5, #FFF3C4);
+            border: 3px solid #A8891F;
+            border-radius: 4px;
+            padding: 14px;
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 60px;
+            box-shadow: 0 4px 0 #D4C9B0;
+        }
+        .buho-pregunta::before {
+            content: "🦉";
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            transform: translateY(-50%);
+            font-size: 30px;
+        }
+        .buho-pregunta .texto-b {
+            font-family: 'IM Fell English', serif;
+            font-size: 15px;
+            color: #4A1D5C;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        .buho-pregunta .respuesta-b {
+            border-bottom: 1.5px dotted #8B1538;
+            height: 26px;
+        }
+
+        /* Inventa la escena */
+        .escena-box {
+            background: linear-gradient(180deg, #FFFDF5, #FFF8E1);
+            border: 3px solid #A8891F;
+            border-radius: 4px;
+            padding: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 0 #D4C9B0;
+        }
+        .escena-box .titulo-e {
+            font-family: 'Yeseva One', serif;
+            font-size: 14px;
+            color: #8B1538;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .escena-box .marco-dibujo {
+            border: 3px double #D4AF37;
+            background: #FFFDF5;
+            border-radius: 3px;
+            height: 130px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .escena-box .marco-dibujo::before {
+            content: "🖼️";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+            opacity: 0.3;
+        }
+        .escena-box .descripcion-e {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 13px;
+            color: #6B4C7A;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .escena-box .linea-e {
+            border-bottom: 1.5px dotted #8B1538;
+            height: 24px;
+            margin-bottom: 6px;
+        }
+
+        /* Une el adverbio con su tipo */
+        .une-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .une-col { display: flex; flex-direction: column; gap: 10px; }
+        .une-item {
+            background: #FFFDF5;
+            border: 2px solid #D4AF37;
+            border-radius: 3px;
+            padding: 10px 12px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            color: #4A1D5C;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 0 #D4C9B0;
+        }
+        .une-item .num-u {
+            background: radial-gradient(circle at 30% 30%, #F0D76C, #D4AF37, #A8891F);
+            color: #5C0D24;
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+            font-family: 'Yeseva One', serif;
+            border: 2px solid #A8891F;
+        }
+        .une-item.destino {
+            background: linear-gradient(180deg, #FFF3C4, #FFE9A8);
+            border-color: #8B1538;
+            color: #5C0D24;
+        }
+        .une-item.destino .num-u {
+            background: radial-gradient(circle at 30% 30%, #FFD1DC, #8B1538, #5C0D24);
+            color: #FFF8E1;
+            border-color: #5C0D24;
+        }
+
+        /* Cuento del museo */
+        .cuento-box {
+            background: linear-gradient(180deg, #FFFDF5, #FFF8E1);
+            border: 3px solid #A8891F;
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 14px;
+            font-family: 'IM Fell English', serif;
+            font-size: 15px;
+            line-height: 2;
+            color: #4A1D5C;
+            box-shadow: 0 4px 0 #D4C9B0;
+        }
+        .cuento-box u {
+            text-decoration-color: #8B1538;
+            text-decoration-thickness: 2px;
+        }
+        .cuento-box .hueco-c {
+            display: inline-block;
+            border-bottom: 1.5px solid #8B1538;
+            min-width: 90px;
+            height: 16px;
+            vertical-align: bottom;
+            margin: 0 4px;
+        }
+        .cuento-banco {
+            background: linear-gradient(180deg, #FFF8E1, #FFE9A8);
+            border: 3px dashed #8B1538;
+            border-radius: 4px;
+            padding: 12px;
+            text-align: center;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 14px;
+            color: #4A1D5C;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .cuento-banco span {
+            display: inline-block;
+            background: #FFFDF5;
+            border: 2px solid #D4AF37;
+            border-radius: 3px;
+            padding: 4px 10px;
+            margin: 3px;
+            font-family: 'Yeseva One', serif;
+            color: #8B1538;
+        }
+
+        /* Ficha del museo */
+        .ficha-museo {
+            background: linear-gradient(180deg, #FFFDF5, #FFF8E1);
+            border: 4px double #8B1538;
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 0 #A8891F;
+        }
+        .ficha-museo .ficha-titulo {
+            font-family: 'Yeseva One', serif;
+            font-size: 18px;
+            color: #8B1538;
+            text-align: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #D4AF37;
+        }
+        .ficha-museo .campo-f {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #4A1D5C;
+        }
+        .ficha-museo .campo-f .emoji-f { font-size: 22px; }
+        .ficha-museo .campo-f .linea-f {
+            flex: 1;
+            border-bottom: 1.5px dotted #8B1538;
+            height: 22px;
+        }
+
+        /* Maratón */
+        .maraton-box {
+            background: linear-gradient(180deg, #FFFDF5, #FFF8E1);
+            border: 3px solid #A8891F;
+            border-radius: 4px;
+            padding: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 0 #D4C9B0;
+        }
+        .maraton-box .titulo-maraton {
+            font-family: 'Yeseva One', serif;
+            font-size: 15px;
+            color: #5C0D24;
+            display: block;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #D4AF37;
+            padding-bottom: 6px;
+        }
+        .maraton-box .pregunta-ma {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 13px;
+            color: #6B4C7A;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .maraton-box .linea-ma {
+            border-bottom: 1.5px dotted #8B1538;
+            height: 26px;
+            margin-bottom: 6px;
+        }
+        .maraton-box table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+        .maraton-box table td {
+            border: 2px solid #A8891F;
+            padding: 8px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 13px;
+            color: #4A1D5C;
+            font-weight: 700;
+        }
+        .maraton-box table td.titulo-td {
+            background: linear-gradient(180deg, #8B1538, #5C0D24);
+            color: #FFF8E1;
+            font-family: 'Yeseva One', serif;
+            text-align: center;
+        }
+
+        .hoja-carta .hoja-pie {
+            margin-top: 22px;
+            border-top: 3px double #8B1538;
+            padding-top: 10px;
+            font-size: 12px;
+            color: #8B1538;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'Yeseva One', serif;
+            letter-spacing: 3px;
+        }
+        .hoja-carta .hoja-pie::before { content: "❦ "; color: #D4AF37; }
+        .hoja-carta .hoja-pie::after { content: " ❦"; color: #D4AF37; }
+
+        @media(max-width:900px) { .hoja-carta { width: 100%; min-height: auto; padding: 14px; } }
+        @media (max-width: 550px) { .museum-header { flex-direction: column; padding: 25px 20px; } .header-mascot { font-size: 3.5rem; } .header-content h1 { font-size: 1.5rem; } .frames-grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
+        @media (max-width: 400px) { .frames-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 15px; right: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 12px 22px; text-decoration: none; border-radius: 12px; font-family: Arial, sans-serif; font-weight: bold; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 20px rgba(255,87,34,0.6); border: 3px solid white; display: flex; align-items: center; gap: 6px;">
+        ⬅ 🏠 MENÚ PRINCIPAL
+    </a>
+
+    <div class="museum-bg">
+        <div class="museum-light light-1"></div>
+        <div class="museum-light light-2"></div>
+        <div class="museum-light light-3"></div>
+        <div class="small-frame" style="top: 20%; left: 5%;"></div>
+        <div class="small-frame" style="top: 60%; right: 8%;"></div>
+        <div class="small-frame" style="bottom: 15%; left: 12%;"></div>
+        <div class="statue" style="top: 30%; right: 4%;">🏛️</div>
+        <div class="statue" style="top: 70%; left: 3%;">🗿</div>
+        <div class="statue" style="bottom: 25%; right: 15%;">🏺</div>
+    </div>
+
+    <div class="container">
+        <header class="museum-header">
+            <div class="header-content">
+                <h1>🖼️ ADVERBIOS EN POQOMAM 🦉</h1>
+                <p>— 🏛️ Museo de Arte Maya 🎨 —</p>
+            </div>
+            <div class="header-mascot" onclick="lanzarConfeti()" title="¡Tócame!">🦉</div>
+        </header>
+
+        <div class="frames-grid">
+            <div class="frame-card frame-1" onclick="abrirModal('mVocabulario')">
+                <div class="frame-icon">📖</div>
+                <h3>📖 Vocabulario</h3>
+                <p>🎨 15 adverbios en Poqomam ✨</p>
+            </div>
+            <div class="frame-card frame-2" onclick="abrirModal('mSabias')">
+                <div class="frame-icon">🦉</div>
+                <h3>🦉 ¿Sabías qué...?</h3>
+                <p>💡 Datos importantes ✨</p>
+            </div>
+            <div class="frame-card frame-3" onclick="abrirModal('mReglas')">
+                <div class="frame-icon">📜</div>
+                <h3>📜 Regla Gramatical</h3>
+                <p>📐 Orden de la oración ✨</p>
+            </div>
+            <div class="frame-card frame-4" onclick="abrirModal('mEvaluacion')">
+                <div class="frame-icon">🎯</div>
+                <h3>🎯 Evaluación</h3>
+                <p>🏆 Ponte a prueba (10 preguntas) 📝</p>
+            </div>
+            <div class="frame-card frame-5" onclick="abrirModalPDFs()">
+                <div class="frame-icon">🖼️</div>
+                <h3>🖼️ Hojas del Museo</h3>
+                <p>🖨️ 10 hojas PDF tamaño carta ✨</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VOCABULARIO -->
+    <div id="mVocabulario" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mVocabulario')">&times;</button>
+            <div style="text-align: center;">
+                <div class="modal-title">📖 Adverbios en Poqomam ✨</div>
+            </div>
+            <div class="info-plaque" style="text-align: center;">
+                <p style="font-size: 4rem;">🏛️📖✨</p>
+                <p style="font-family: 'IM Fell English', serif; font-style: italic;">✨ Repasemos los adverbios en idioma Poqomam 🇬🇹 ✨</p>
+            </div>
+            <div class="vocab-grid">
+                <div class="vocab-plaque"><span>📅 hoy</span> <span>➔</span> <span>turee'</span></div>
+                <div class="vocab-plaque"><span>🌅 mañana</span> <span>➔</span> <span>akal</span></div>
+                <div class="vocab-plaque"><span>📍 aquí</span> <span>➔</span> <span>lajo'</span></div>
+                <div class="vocab-plaque"><span>👉 ahí</span> <span>➔</span> <span>are'</span></div>
+                <div class="vocab-plaque"><span>🛣️ allá</span> <span>➔</span> <span>ahlo'</span></div>
+                <div class="vocab-plaque"><span>📆 ayer</span> <span>➔</span> <span>ew</span></div>
+                <div class="vocab-plaque"><span>⏭️ pasado mañana</span> <span>➔</span> <span>pam ku'ajar</span></div>
+                <div class="vocab-plaque"><span>⏩ a continuación</span> <span>➔</span> <span>ru'na</span></div>
+                <div class="vocab-plaque"><span>🤏 cerca</span> <span>➔</span> <span>ko najt</span></div>
+                <div class="vocab-plaque"><span>🛤️ lejos</span> <span>➔</span> <span>najt</span></div>
+                <div class="vocab-plaque"><span>🌄 temprano</span> <span>➔</span> <span>jonere</span></div>
+                <div class="vocab-plaque"><span>🌅 amanecer</span> <span>➔</span> <span>paqeq</span></div>
+                <div class="vocab-plaque"><span>🌙 tarde</span> <span>➔</span> <span>makel</span></div>
+                <div class="vocab-plaque"><span>⏰ ahora</span> <span>➔</span> <span>naq</span></div>
+                <div class="vocab-plaque"><span>➕ también</span> <span>➔</span> <span>ja'ar</span></div>
+            </div>
+            <button class="btn-museum" onclick="cerrarModal('mVocabulario')">✨ ¡Entendido! ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL SABÍAS QUÉ -->
+    <div id="mSabias" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mSabias')">&times;</button>
+            <div style="text-align: center;">
+                <div class="modal-title">🦉 ¿Sabías qué...? 🤔</div>
+            </div>
+            <div class="info-plaque" style="border-left: 8px solid #D4AF37;">
+                <p style="font-size: 1.15rem; margin-bottom: 15px;">1️⃣ ✨ Algunos adverbios están compuestos por otros adverbios para dar <strong>significado y coherencia</strong> a la oración 🎯</p>
+                <p style="font-size: 1.15rem;">2️⃣ 🌍 Otros adverbios cambian su significado según el <strong>lugar o ambiente</strong> 💡</p>
+            </div>
+            <button class="btn-museum" onclick="cerrarModal('mSabias')">🎨 ¡Qué interesante! ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL REGLAS -->
+    <div id="mReglas" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mReglas')">&times;</button>
+            <div style="text-align: center;">
+                <div class="modal-title">📜 Regla Gramatical ✨</div>
+            </div>
+            <div class="info-plaque" style="background: linear-gradient(180deg, #8B1538, #5C0D24); color: #F0D76C; border-color: #D4AF37;">
+                <strong style="color: #F0D76C;">📌 Utilizaremos preposiciones, ejemplo:</strong>
+                <p style="color: #F0D76C; font-family: 'IM Fell English', serif;">🤝 a, ante, bajo, cabe, con, contra, de, desde, en, entre, hacia, hasta, para, por, según, sin, so, sobre, tras.</p>
+            </div>
+            <div class="info-plaque">
+                <p style="font-family: 'Yeseva One', serif; color: #8B1538; font-size: 1.2rem; margin-bottom: 15px; text-align: center;">⭐ 📐 Orden de la oración 📐 ⭐</p>
+                <ol style="padding-left: 25px; font-family: 'Baloo 2', sans-serif; font-size: 1rem; line-height: 2; color: #3D2D52; font-weight: 700;">
+                    <li>✍️ Escribir el adverbio</li>
+                    <li>👤 Escribir el pronombre (se sustituye por el verbo)</li>
+                    <li>⚡ Escribir el verbo</li>
+                    <li>🔗 Escribir la preposición</li>
+                    <li>🎨 Escribir el adjetivo</li>
+                    <li>🏷️ Escribir el sustantivo</li>
+                </ol>
+            </div>
+            <button class="btn-museum" onclick="cerrarModal('mReglas')">📝 ¡Muy claro! ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL EVALUACIÓN -->
+    <div id="mEvaluacion" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mEvaluacion')">&times;</button>
+            <div style="text-align: center;">
+                <div class="modal-title">🎯 Evaluación de Adverbios ✨</div>
+            </div>
+            <div class="info-plaque" style="text-align: center; margin-bottom: 20px;">
+                <p style="font-size: 3.5rem;">🎯📝🏆</p>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="font-weight: 800; color: #3d2d52; font-size: 1.1rem;">✏️ Nombre del Estudiante:</label>
+                <input type="text" id="txtNombre" class="custom-input" placeholder="✍️ Escribe tu nombre completo...">
+            </div>
+            <div class="question-box"><p>1️⃣ 🤔 ¿Cómo se dice "hoy" 📅 en poqomam?</p><select id="p1" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">📅 turee'</option><option value="no">🌅 akal</option></select></div>
+            <div class="question-box"><p>2️⃣ 🤔 ¿Cómo se traduce "akal" 🌅?</p><select id="p2" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">🌅 mañana</option><option value="no">📆 ayer</option></select></div>
+            <div class="question-box"><p>3️⃣ 🤔 ¿Cuál es el significado de "lajo'" 📍?</p><select id="p3" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">📍 aquí</option><option value="no">🛣️ allá</option></select></div>
+            <div class="question-box"><p>4️⃣ 🤔 ¿Cómo se dice "ayer" 📆 en poqomam?</p><select id="p4" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">📆 ew</option><option value="no">⏰ naq</option></select></div>
+            <div class="question-box"><p>5️⃣ 🤔 ¿Qué significa "najt" 🛤️?</p><select id="p5" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">🛤️ lejos</option><option value="no">🤏 cerca</option></select></div>
+            <div class="question-box"><p>6️⃣ 🤔 ¿Cuál es la traducción de "tarde" 🌙?</p><select id="p6" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">🌙 makel</option><option value="no">🌄 jonere</option></select></div>
+            <div class="question-box"><p>7️⃣ 🤔 ¿Cómo se dice "ahora" ⏰ en poqomam?</p><select id="p7" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">⏰ naq</option><option value="no">👉 are'</option></select></div>
+            <div class="question-box"><p>8️⃣ 🤔 ¿Qué significa "ja'ar" ➕?</p><select id="p8" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">➕ también</option><option value="no">⏩ a continuación</option></select></div>
+            <div class="question-box"><p>9️⃣ 🤔 Según la regla, ¿cuál es el primer elemento?</p><select id="p9" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">✍️ El adverbio</option><option value="no">👤 El pronombre</option></select></div>
+            <div class="question-box"><p>🔟 🤔 Según la regla, ¿cuál es el último elemento?</p><select id="p10" class="custom-select"><option value="">-- Selecciona --</option><option value="ok">🏷️ El sustantivo</option><option value="no">🎨 El adjetivo</option></select></div>
+            <button class="btn-museum" onclick="guardar()">🌟 Enviar Respuestas ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL HOJAS DEL MUSEO PDF -->
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-content modal-pdf-container">
+            <button class="close-btn" onclick="cerrarModal('modalPDFs')">&times;</button>
+            <div class="modal-title" style="color: #F0D76C;">🖼️ Hojas del Museo Poqomam 🦉</div>
+            <p style="font-size: 1.15rem; color: #F0D76C; font-weight: 700; margin-bottom: 20px; text-align: center; font-family: 'IM Fell English', serif; font-style: italic;">
+                📚 10 hojas con actividades <strong>NUEVAS</strong> con estilo de <strong>museo y galería de arte</strong>.<br>
+                ✏️ Cada hoja se puede descargar en PDF o imprimir en tamaño carta vertical.
+            </p>
+            <div class="hojas-lista" id="hojasLista"></div>
+            <button class="btn-museum" style="margin-top:20px;" onclick="cerrarModal('modalPDFs')">✖️ Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        const goldEmojis = ['✨', '⭐', '🌟', '💫', '🖼️', '🎨', '🏛️', '❦', '📜', '🦉'];
+        let lastTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTime < 90) return;
+            lastTime = now;
+            const p = document.createElement('div');
+            p.className = 'museum-particle';
+            p.textContent = goldEmojis[Math.floor(Math.random() * goldEmojis.length)];
+            p.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+            p.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+            p.style.fontSize = (Math.random() * 12 + 14) + 'px';
+            p.style.color = '#d4af37';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1300);
+        });
+        function abrirModal(id) { document.getElementById(id).style.display = 'flex'; if (id !== 'modalPDFs') { confetti({ particleCount: 50, spread: 80, origin: { y: 0.3 }, colors: ['#d4af37', '#a8891f', '#f0d76c', '#8b1538'] }); } }
+        function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
+        function lanzarConfeti() { confetti({ particleCount: 120, spread: 100, origin: { y: 0.6 }, colors: ['#d4af37', '#a8891f', '#f0d76c', '#8b1538', '#5c0d24'] }); }
+        async function guardar() {
+            const txtNombreEl = document.getElementById('txtNombre');
+            const alumno = txtNombreEl ? txtNombreEl.value.trim() : "";
+            if (!alumno) {
+                alert('⚠️ Por favor escribe tu nombre. ✏️');
+                return;
+            }
+            let aciertos = 0, resueltas = 0;
+            for (let i = 1; i <= 10; i++) {
+                const el = document.getElementById(`p${i}`);
+                if (el) {
+                    const sel = el.value;
+                    if (sel !== "") resueltas++;
+                    if (sel === "ok") aciertos++;
+                }
+            }
+            const punteo = Math.round((aciertos / 10) * 100);
+            try {
+                const res = await fetch('/api/adverbiospoqomam', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombreEstudiante: alumno, punteoTotal: punteo, preguntasResueltas: resueltas }) });
+                if (res.ok) {
+                    lanzarConfeti();
+                    setTimeout(() => {
+                        alert(`🏆✨ ¡¡EXCELENTE ${alumno.toUpperCase()}!! 🎨🦉\n\n⭐ Punteo final: ${punteo}/100\n✅ Acertaste ${aciertos} de 10. 🎯`);
+                        cerrarModal('mEvaluacion');
+                        window.location.reload();
+                    }, 800);
+                } else { alert('⚠️ Error al guardar.'); }
+            } catch (e) { console.error(e); alert('📡 Problema de conexión.'); }
+        }
+
+        /* ============================================================ */
+        /* 🖼️ HOJAS DE EJERCICIOS PDF - ESTILO MUSEO                    */
+        /* ============================================================ */
+
+        const ADVERBIOS = [
+            { poq:"turee'", es:"hoy", e:"📅" },
+            { poq:"akal", es:"mañana", e:"🌅" },
+            { poq:"lajo'", es:"aquí", e:"📍" },
+            { poq:"are'", es:"ahí", e:"👉" },
+            { poq:"ahlo'", es:"allá", e:"🛣️" },
+            { poq:"ew", es:"ayer", e:"📆" },
+            { poq:"pam ku'ajar", es:"pasado mañana", e:"⏭️" },
+            { poq:"ru'na", es:"a continuación", e:"⏩" },
+            { poq:"ko najt", es:"cerca", e:"🤏" },
+            { poq:"najt", es:"lejos", e:"🛤️" },
+            { poq:"jonere", es:"temprano", e:"🌄" },
+            { poq:"paqeq", es:"amanecer", e:"🌅" },
+            { poq:"makel", es:"tarde", e:"🌙" },
+            { poq:"naq", es:"ahora", e:"⏰" },
+            { poq:"ja'ar", es:"también", e:"➕" }
+        ];
+
+        function revolver(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+        function tomar(arr, n) { return revolver(arr).slice(0, n); }
+
+        function encabezado(numero, titulo, instruccion) {
+            return `
+            <div class="hoja-header">
+                <h1>🖼️ Museo Poqomam 🦉</h1>
+                <div class="subtitulo">Sala ${numero} · ${titulo}</div>
+                <div class="hoja-datos">
+                    <span>🦉 Visitante: <span class="linea"></span></span>
+                    <span>📅 Fecha: <span class="linea"></span></span>
+                    <span>⭐ Punteo: <span class="linea"></span></span>
+                </div>
+            </div>
+            <div class="hoja-instruccion">${instruccion}</div>`;
+        }
+        function pie(n) { return `<div class="hoja-pie">Museo Poqomam · Sala ${n} de 10 · 🦉 ¡Sigue explorando! 🖼️</div>`; }
+
+        /* HOJA 1 — 🖼️ ENMARCA EL ADVERBIO */
+        function hoja1() {
+            const sel = tomar(ADVERBIOS, 8);
+            let h = encabezado(1, "Enmarca el Adverbio 🖼️", "Escribe el significado en español de cada adverbio Poqomam dentro del marco dorado.");
+            h += `<div class="hoja-seccion"><h3>🖼️ Enmarca el significado</h3>
+            <div class="enmarca-grid">`;
+            sel.forEach((p, i) => {
+                h += `<div class="enmarca-item">
+                    <span class="adverbio-m">${i+1}. ${p.e} ${p.poq}</span>
+                    <span class="espanol-m">✏️ Escribe el significado en español:</span>
+                    <div class="significado-linea"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(1);
+        }
+
+        /* HOJA 2 — 📜 TRADUCE AL POQOMAM */
+        function hoja2() {
+            const sel = tomar(ADVERBIOS, 8);
+            let h = encabezado(2, "Traduce al Poqomam 📜", "Traduce cada adverbio del español al Poqomam y escríbelo en la placa de bronce.");
+            h += `<div class="hoja-seccion"><h3>📜 Traduce al Poqomam</h3>`;
+            sel.forEach((p, i) => {
+                h += `<div class="hoja-pregunta">
+                    <span class="num">${i+1}</span>
+                    <span class="emoji-p">${p.e}</span>
+                    <div style="flex:1;">
+                        <strong>${p.es}</strong>
+                        <div style="font-size:13px; color:#8B1538; margin-top:6px; font-family:'Baloo 2';">✏️ Escribe en Poqomam:</div>
+                    </div>
+                    <div class="hoja-linea" style="width:100%;"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(2);
+        }
+
+        /* HOJA 3 — 🏛️ SALA DE MUSEO */
+        function hoja3() {
+            const salas = [
+                {nombre: "⏰ Tiempo", filtro: (a) => ["turee'", "akal", "ew", "pam ku'ajar", "jonere", "paqeq", "makel", "naq"].includes(a.poq)},
+                {nombre: "📍 Lugar", filtro: (a) => ["lajo'", "are'", "ahlo'", "ko najt", "najt"].includes(a.poq)},
+                {nombre: "⏩ Orden", filtro: (a) => ["ru'na"].includes(a.poq)},
+                {nombre: "➕ Otros", filtro: (a) => ["ja'ar"].includes(a.poq)}
+            ];
+            const todasLasOpciones = revolver([...ADVERBIOS]).slice(0, 10);
+            let h = encabezado(3, "Sala de Museo 🏛️", "Escribe cada adverbio en la sala del museo que le corresponde. ¡Usa el banco de palabras!");
+            h += `<div class="hoja-seccion"><h3>🏛️ Clasifica en las salas</h3>
+            <div class="sala-banco">
+                <strong>📦 Banco de palabras:</strong><br>
+                ${todasLasOpciones.map(a => `<span>${a.poq}</span>`).join("")}
+            </div>
+            <div class="sala-grid">`;
+            salas.forEach(s => {
+                h += `<div class="sala-item">
+                    <span class="titulo-s">${s.nombre}</span>
+                    <div class="caja-s"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(3);
+        }
+
+        /* HOJA 4 — 🔍 DETECTIVE DEL MUSEO */
+        function hoja4() {
+            const frases = [
+                { esp:"Hoy voy a mi casa 🏠", opciones:["turee'", "akal", "ew"], correcta:"turee'" },
+                { esp:"Aquí está el libro 📚", opciones:["najt", "lajo'", "are'"], correcta:"lajo'" },
+                { esp:"Ayer fui al mercado 🛒", opciones:["ew", "naq", "akal"], correcta:"ew" },
+                { esp:"Mi casa está lejos 🏠", opciones:["ko najt", "najt", "ahlo'"], correcta:"najt" },
+                { esp:"Ahora voy a estudiar 📖", opciones:["jonere", "naq", "makel"], correcta:"naq" },
+                { esp:"Se fue tarde 🌙", opciones:["makel", "paqeq", "turee'"], correcta:"makel" }
+            ];
+            let h = encabezado(4, "Detective del Museo 🔍", "Lee la frase en español y elige entre las opciones el adverbio correcto en Poqomam. Escribe tu respuesta en la línea.");
+            h += `<div class="hoja-seccion"><h3>🔍 Encuentra el adverbio correcto</h3>`;
+            frases.forEach((f, i) => {
+                h += `<div class="detective-item">
+                    <div class="frase-d"><strong>${i+1}.</strong> ${f.esp}</div>
+                    <div class="opciones-d">
+                        ${f.opciones.map(o => `<span>🔸 ${o}</span>`).join("")}
+                    </div>
+                    <div style="font-size:12px; color:#8B1538; font-family:'Baloo 2'; font-weight:700; margin-bottom:6px;">✏️ Escribe el adverbio correcto:</div>
+                    <div class="respuesta-d"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(4);
+        }
+
+        /* HOJA 5 — 🦉 PREGUNTAS DEL BÚHO */
+        function hoja5() {
+            const preguntas = [
+                { p:"🦉 ¿Cómo se dice 'hoy' en Poqomam?", tipo:"Tiempo" },
+                { p:"🦉 ¿Cómo se dice 'aquí' en Poqomam?", tipo:"Lugar" },
+                { p:"🦉 ¿Cómo se dice 'ayer' en Poqomam?", tipo:"Tiempo" },
+                { p:"🦉 ¿Cómo se dice 'lejos' en Poqomam?", tipo:"Lugar" },
+                { p:"🦉 ¿Cómo se dice 'ahora' en Poqomam?", tipo:"Tiempo" },
+                { p:"🦉 ¿Cómo se dice 'tarde' en Poqomam?", tipo:"Tiempo" },
+                { p:"🦉 ¿Cómo se dice 'también' en Poqomam?", tipo:"Otros" },
+                { p:"🦉 ¿Cómo se dice 'temprano' en Poqomam?", tipo:"Tiempo" }
+            ];
+            let h = encabezado(5, "Preguntas del Búho 🦉", "El búho guardián del museo te hace preguntas. Responde cada una escribiendo el adverbio en Poqomam.");
+            h += `<div class="hoja-seccion"><h3>🦉 Responde al búho</h3>`;
+            preguntas.forEach((q, i) => {
+                h += `<div class="buho-pregunta">
+                    <div class="texto-b"><strong>${i+1}.</strong> ${q.p}</div>
+                    <div style="font-size:12px; color:#8B1538; font-family:'Baloo 2'; font-weight:700; margin-bottom:6px;">✏️ Tipo: ${q.tipo} | Respuesta:</div>
+                    <div class="respuesta-b"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(5);
+        }
+
+        /* HOJA 6 — 🎨 INVENTA LA ESCENA */
+        function hoja6() {
+            const adverbiosEscena = ["turee'", "lajo'", "najt", "naq"];
+            let h = encabezado(6, "Inventa la Escena del Museo 🎨", "Dibuja una escena del museo usando el adverbio indicado y describe lo que pasa.");
+            h += `<div class="hoja-seccion"><h3>🎨 Crea tu escena</h3>`;
+            adverbiosEscena.forEach((adv, i) => {
+                h += `<div class="escena-box">
+                    <span class="titulo-e">${i+1}. Usa el adverbio: ${adv}</span>
+                    <div class="marco-dibujo"></div>
+                    <div class="descripcion-e">✏️ Describe la escena usando "${adv}":</div>
+                    <div class="linea-e"></div>
+                    <div class="linea-e"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(6);
+        }
+
+        /* HOJA 7 — 💎 UNE EL ADVERBIO CON SU TIPO */
+        function hoja7() {
+            const sel = tomar(ADVERBIOS, 8);
+            const tipos = revolver([
+                "⏰ Tiempo", "📍 Lugar", "⏰ Tiempo", "📍 Lugar",
+                "⏰ Tiempo", "📍 Lugar", "➕ Otros", "⏰ Tiempo"
+            ]);
+            let h = encabezado(7, "Une el Adverbio con su Tipo 💎", "Traza una línea desde cada adverbio hasta el tipo que le corresponde.");
+            h += `<div class="hoja-seccion"><h3>💎 Une con una línea</h3>
+            <div class="une-grid">
+                <div class="une-col">
+                    ${sel.map((p, i) => `<div class="une-item"><span class="num-u">${i+1}</span>${p.e} ${p.poq}</div>`).join("")}
+                </div>
+                <div class="une-col">
+                    ${tipos.map((t, i) => `<div class="une-item destino"><span class="num-u">${String.fromCharCode(65+i)}</span>${t}</div>`).join("")}
+                </div>
+            </div></div>`;
+            return h + pie(7);
+        }
+
+        /* HOJA 8 — 📖 CUENTO DEL MUSEO */
+        function hoja8() {
+            let h = encabezado(8, "Cuento del Museo 📖", "Completa el cuento con los adverbios del banco de palabras.");
+            h += `<div class="hoja-seccion"><h3>📖 El misterio del museo</h3>
+            <div class="cuento-banco">
+                <strong>📚 Banco de adverbios:</strong><br>
+                <span>lajo'</span> <span>turee'</span> <span>ew</span> <span>najt</span> <span>naq</span> <span>makel</span>
+            </div>
+            <div class="cuento-box">
+                Había una vez un búho guardián en el museo Poqomam. <span class="hueco-c"></span>, cuando llegó el primer visitante, dijo: "¡Bienvenido!".<br><br>
+                <span class="hueco-c"></span> por la mañana, el búho abrió todas las salas.<br><br>
+                Un niño llegó y preguntó: "¿Dónde está el cuadro más famoso?" El búho respondió: "Está <span class="hueco-c"></span>, muy cerca de ti."<br><br>
+                El niño fue <span class="hueco-c"></span> hacia el cuadro, pero era muy tarde: <span class="hueco-c"></span> ya habían cerrado la sala.<br><br>
+                "¡Ven <span class="hueco-c"></span>!", dijo el búho. Y el niño volvió al día siguiente muy temprano.
+            </div></div>`;
+            return h + pie(8);
+        }
+
+        /* HOJA 9 — 🏆 FICHA DEL MUSEO */
+        function hoja9() {
+            const sel = tomar(ADVERBIOS, 4);
+            let h = encabezado(9, "Ficha del Museo 🏆", "Completa las fichas museográficas con la información de cada adverbio.");
+            h += `<div class="hoja-seccion"><h3>🏆 Fichas museográficas</h3>`;
+            sel.forEach((p, i) => {
+                h += `<div class="ficha-museo">
+                    <div class="ficha-titulo">🖼️ Ficha ${i+1} · ${p.e} ${p.poq}</div>
+                    <div class="campo-f"><span class="emoji-f">🏷️</span><strong>Adverbio:</strong><span class="linea-f"></span></div>
+                    <div class="campo-f"><span class="emoji-f">🇪🇸</span><strong>Significado:</strong><span class="linea-f"></span></div>
+                    <div class="campo-f"><span class="emoji-f">📂</span><strong>Tipo:</strong><span class="linea-f"></span></div>
+                    <div class="campo-f"><span class="emoji-f">✏️</span><strong>Frase con la palabra:</strong><span class="linea-f"></span></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(9);
+        }
+
+        /* HOJA 10 — 👑 MARATÓN DEL MUSEO */
+        function hoja10() {
+            const sel = tomar(ADVERBIOS, 4);
+            let h = encabezado(10, "¡Maratón del Museo! 👑", "Completa las 4 pruebas del maratón. ¡Tú puedes, pequeño explorador!");
+            h += `<div class="hoja-seccion">`;
+            h += `<div class="maraton-box">
+                <span class="titulo-maraton">🏁 Prueba 1 · Traduce al español</span>
+                ${sel.slice(0,2).map((p, i) => `<div class="pregunta-ma">${i+1}. ${p.e} ${p.poq} = </div><div class="linea-ma"></div>`).join("")}
+            </div>`;
+            h += `<div class="maraton-box">
+                <span class="titulo-maraton">🏁 Prueba 2 · Traduce al Poqomam</span>
+                ${sel.slice(2,4).map((p, i) => `<div class="pregunta-ma">${i+3}. ${p.es} = </div><div class="linea-ma"></div>`).join("")}
+            </div>`;
+            h += `<div class="maraton-box">
+                <span class="titulo-maraton">🏁 Prueba 3 · Completa la tabla</span>
+                <div class="pregunta-ma">Escribe un adverbio de cada tipo:</div>
+                <table>
+                    <tr><td class="titulo-td">⏰ Tiempo</td><td></td></tr>
+                    <tr><td class="titulo-td">📍 Lugar</td><td></td></tr>
+                    <tr><td class="titulo-td">⏩ Orden</td><td></td></tr>
+                </table>
+            </div>`;
+            h += `<div class="maraton-box">
+                <span class="titulo-maraton">🏁 Prueba 4 · Frase final</span>
+                <div class="pregunta-ma">Escribe una frase completa en Poqomam usando 2 adverbios diferentes:</div>
+                <div class="linea-ma"></div>
+                <div class="linea-ma" style="margin-top:6px;"></div>
+                <div style="font-size:12px; color:#8B1538; font-family:'Baloo 2'; font-weight:700; margin-top:8px;">✏️ Adverbios que usaste: _______________________________</div>
+            </div>`;
+            h += `</div>`;
+            return h + pie(10);
+        }
+
+        const gen = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+        const titulos = {
+            1: "Enmarca el Adverbio",
+            2: "Traduce al Poqomam",
+            3: "Sala de Museo",
+            4: "Detective del Museo",
+            5: "Preguntas del Búho",
+            6: "Inventa la Escena",
+            7: "Une con su Tipo",
+            8: "Cuento del Museo",
+            9: "Ficha del Museo",
+            10: "¡Maratón del Museo!"
+        };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `<h3>🖼️ Sala ${i} · ${titulos[i]} 🦉</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll"><div class="hoja-carta" id="hojaCarta${i}">${gen[i]()}</div></div>`;
+                cont.appendChild(wrapper);
+            }
+            document.getElementById("modalPDFs").style.display = "flex";
+        }
+
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_Poqomam_Museo.pdf";
+            const opciones = {
+                margin: 0, filename: nombre,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#F5F0E6' },
+                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opciones).from(el).save();
+        }
+
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const ventana = window.open('', '', 'width=900,height=1200');
+            ventana.document.write('<html><head><title>Hoja ' + n + '</title>');
+            ventana.document.write('<style>body{margin:0;} ' + Array.from(document.styleSheets).map(s => { try { return Array.from(s.cssRules).map(r => r.cssText).join(''); } catch(e){ return ''; } }).join('') + '</style>');
+            ventana.document.write('</head><body>' + el.outerHTML + '</body></html>');
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); ventana.close(); }, 400);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-museum') || e.target.closest('.frame-card') || e.target.closest('.header-mascot') || e.target.closest('select') || e.target.closest('.close-btn') || e.target.closest('input') || e.target.closest('.btn-pdf') || e.target.closest('.btn-print') || e.target.closest('.modal-pdf-container')) return;
+            confetti({ particleCount: 12, spread: 45, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }, colors: ['#d4af37', '#a8891f', '#f0d76c'] });
+        });
+    </script>
+</body>
+</html>

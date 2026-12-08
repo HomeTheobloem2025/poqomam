@@ -1,0 +1,1240 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌴 Aventura en la Selva Poqomam - Lección 4 🐒</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Baloo+2:wght@600;800&family=Comic+Neue:wght@700&family=Fredoka:wght@600;700&family=Exo+2:wght@700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root { --sky-top: #7dd3fc; --sky-mid: #38bdf8; --sky-bottom: #22d3ee; --jungle-dark: #166534; --jungle-mid: #15803d; --jungle-light: #4ade80; --leaf: #22c55e; --banana: #fde047; --sun: #fbbf24; --wood: #92400e; --wood-dark: #78350f; --flower-pink: #f472b6; --flower-purple: #c084fc; --coconut: #7c2d12; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Baloo 2', 'Comic Neue', cursive, sans-serif; }
+        html, body { overflow-x: hidden; }
+        body { background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 30%, var(--sky-bottom) 55%, var(--jungle-light) 75%, var(--jungle-mid) 100%); min-height: 100vh; color: #fff; display: flex; flex-direction: column; align-items: center; padding: 20px; position: relative; overflow-x: hidden; }
+        .jungle-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .sun { position: absolute; top: -60px; right: -60px; width: 220px; height: 220px; background: radial-gradient(circle, #fef08a 0%, var(--sun) 40%, #f59e0b 70%, transparent 85%); border-radius: 50%; box-shadow: 0 0 80px var(--sun), 0 0 150px #fde047; animation: sunPulse 4s infinite ease-in-out; }
+        .sun::after { content: ""; position: absolute; inset: -40px; background: conic-gradient(from 0deg, transparent 0deg, rgba(253,224,71,0.5) 15deg, transparent 30deg, transparent 45deg, rgba(253,224,71,0.5) 60deg, transparent 75deg, transparent 90deg, rgba(253,224,71,0.5) 105deg, transparent 120deg, transparent 135deg, rgba(253,224,71,0.5) 150deg, transparent 165deg, transparent 180deg, rgba(253,224,71,0.5) 195deg, transparent 210deg, transparent 225deg, rgba(253,224,71,0.5) 240deg, transparent 255deg, transparent 270deg, rgba(253,224,71,0.5) 285deg, transparent 300deg, transparent 315deg, rgba(253,224,71,0.5) 330deg, transparent 345deg); border-radius: 50%; animation: rotateRays 20s infinite linear; }
+        @keyframes sunPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        @keyframes rotateRays { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .tcloud { position: absolute; background: rgba(255,255,255,0.85); border-radius: 100px; filter: blur(0.5px); animation: cloudDrift linear infinite; box-shadow: 0 5px 15px rgba(255,255,255,0.4); }
+        .tcloud::before, .tcloud::after { content: ''; position: absolute; background: inherit; border-radius: 50%; }
+        .tcloud::before { width: 60%; height: 130%; top: -50%; left: 8%; }
+        .tcloud::after { width: 55%; height: 120%; top: -40%; right: 8%; }
+        .tcloud-1 { width: 200px; height: 60px; top: 8%; left: -250px; animation-duration: 60s; }
+        .tcloud-2 { width: 140px; height: 45px; top: 18%; left: -180px; animation-duration: 80s; animation-delay: 10s; }
+        .tcloud-3 { width: 260px; height: 75px; top: 3%; left: -320px; animation-duration: 70s; animation-delay: 25s; }
+        @keyframes cloudDrift { 0% { transform: translateX(0); } 100% { transform: translateX(calc(100vw + 400px)); } }
+        .palm { position: absolute; font-size: 8rem; opacity: 0.9; filter: drop-shadow(0 8px 12px rgba(0,0,0,0.35)); animation: palmSway 6s infinite ease-in-out; transform-origin: bottom center; }
+        .palm-tl { top: -30px; left: -40px; transform: rotate(-30deg); animation-delay: 0s; }
+        .palm-tr { top: -30px; right: -40px; transform: rotate(30deg) scaleX(-1); animation-delay: 1.5s; }
+        .palm-bl { bottom: -50px; left: -60px; transform: rotate(20deg); animation-delay: 0.8s; font-size: 10rem; }
+        .palm-br { bottom: -50px; right: -60px; transform: rotate(-20deg) scaleX(-1); animation-delay: 2.2s; font-size: 10rem; }
+        @keyframes palmSway { 0%, 100% { transform: rotate(var(--rot, 0deg)) skewX(0deg); } 50% { transform: rotate(calc(var(--rot, 0deg) + 6deg)) skewX(3deg); } }
+        .butterfly { position: absolute; font-size: 2.5rem; animation: flutter linear infinite; z-index: 2; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.25)); }
+        @keyframes flutter { 0% { transform: translate(0, 0) rotate(-10deg) scale(1); } 25% { transform: translate(30vw, -20px) rotate(10deg) scale(1.15); } 50% { transform: translate(50vw, 40px) rotate(-15deg) scale(0.9); } 75% { transform: translate(75vw, -30px) rotate(15deg) scale(1.1); } 100% { transform: translate(100vw, 10px) rotate(0deg) scale(1); } }
+        .jungle-animal { position: absolute; font-size: 3rem; animation: hop 3s infinite ease-in-out; filter: drop-shadow(0 6px 5px rgba(0,0,0,0.35)); z-index: 1; pointer-events: none; }
+        @keyframes hop { 0%, 100% { transform: translateY(0) rotate(0deg); } 30% { transform: translateY(-25px) rotate(-8deg); } 60% { transform: translateY(-15px) rotate(8deg); } }
+        .falling-leaf { position: absolute; font-size: 1.5rem; animation: fallDown linear infinite; opacity: 0.85; }
+        @keyframes fallDown { 0% { transform: translateY(-50px) rotate(0deg); opacity: 0; } 10% { opacity: 0.9; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+        .dew { position: absolute; width: 6px; height: 6px; background: radial-gradient(circle at 30% 30%, #fff, #bae6fd); border-radius: 50%; box-shadow: 0 0 8px #7dd3fc; animation: shineDew 3s infinite; }
+        @keyframes shineDew { 0%, 100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 1; transform: scale(1.4); } }
+        .leaf-particle { position: fixed; pointer-events: none; font-size: 1.4rem; z-index: 9999; animation: leafFade 1.2s forwards ease-out; }
+        @keyframes leafFade { 0% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); } 100% { opacity: 0; transform: scale(0.3) rotate(720deg) translateY(60px); } }
+        .container { width: 100%; max-width: 950px; z-index: 3; position: relative; }
+        .leaf-header { position: relative; background: linear-gradient(135deg, #16a34a 0%, #22c55e 40%, #4ade80 100%); border-radius: 180px 30px 180px 30px; padding: 30px 40px; margin-bottom: 45px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 18px 0px rgba(0, 0, 0, 0.35), 0 0 0 8px #ffffff, 0 0 0 14px #166534, 0 20px 40px rgba(0, 0, 0, 0.4); animation: leafWave 4s infinite ease-in-out, dropIn 1s ease; overflow: hidden; }
+        .leaf-header::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient( 90deg, transparent 0px, transparent 60px, rgba(22, 101, 52, 0.25) 60px, rgba(22, 101, 52, 0.25) 63px ); pointer-events: none; border-radius: inherit; }
+        .leaf-header::after { content: "🍃🍃🍃"; position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); font-size: 1rem; letter-spacing: 20px; opacity: 0.9; animation: leafSpin 3s infinite; }
+        @keyframes leafSpin { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.1); } }
+        @keyframes leafWave { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
+        @keyframes dropIn { 0% { transform: translateY(-80px) rotate(-8deg); opacity: 0; } 60% { transform: translateY(10px) rotate(2deg); opacity: 1; } 100% { transform: translateY(0) rotate(0deg); opacity: 1; } }
+        .header-title h1 { font-family: 'Chewy', cursive; font-size: 2.8rem; letter-spacing: 2px; color: #fff; text-shadow: 3px 3px 0 #166534, -2px -2px 0 #166534, 5px 5px 0 rgba(0,0,0,0.3), 0 0 25px rgba(253, 224, 71, 0.9); animation: titleBounce 2s infinite alternate; }
+        @keyframes titleBounce { 0% { transform: scale(1) rotate(-1deg); } 100% { transform: scale(1.03) rotate(1deg); } }
+        .header-title p { font-size: 1.2rem; background: #fde047; color: #166534; padding: 8px 20px; border-radius: 25px; display: inline-block; margin-top: 10px; font-weight: 800; box-shadow: 0 5px 0 #ca8a04; border: 3px solid #fff; animation: badgeWiggle 3s infinite ease-in-out; }
+        @keyframes badgeWiggle { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+        .monkey-mascot { font-size: 5rem; cursor: pointer; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.5)); animation: monkeySwing 2.5s infinite ease-in-out; transition: transform 0.3s; transform-origin: top center; }
+        .monkey-mascot:hover { transform: scale(1.25) rotate(-15deg); }
+        .monkey-mascot:active { transform: scale(0.9); }
+        @keyframes monkeySwing { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; padding: 0 10px; }
+        .fruit-card { position: relative; border-radius: 50% 50% 45% 45% / 55% 55% 45% 45%; padding: 40px 22px 30px; text-align: center; cursor: pointer; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 15px 0px rgba(0, 0, 0, 0.3), inset -10px -15px 30px rgba(0, 0, 0, 0.15), inset 10px 10px 25px rgba(255, 255, 255, 0.35); animation: fruitBounce 3s infinite ease-in-out; border: 6px solid #ffffff; }
+        .fruit-card:nth-child(1) { animation-delay: 0s; }
+        .fruit-card:nth-child(2) { animation-delay: 0.5s; }
+        .fruit-card:nth-child(3) { animation-delay: 1s; }
+        .fruit-card:nth-child(4) { animation-delay: 1.5s; }
+        .fruit-card:nth-child(5) { animation-delay: 2s; }
+        .fruit-card:nth-child(6) { animation-delay: 2.5s; }
+        @keyframes fruitBounce { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(-1deg); } }
+        .fruit-card::before { content: "🌿"; position: absolute; top: -22px; left: 50%; transform: translateX(-50%) rotate(-15deg); font-size: 2.2rem; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.3)); animation: stemSway 3s infinite ease-in-out; }
+        @keyframes stemSway { 0%, 100% { transform: translateX(-50%) rotate(-15deg); } 50% { transform: translateX(-50%) rotate(10deg); } }
+        .fruit-card::after { content: ""; position: absolute; top: 20%; left: 15%; width: 40px; height: 40px; background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+        .fruit-1 { background: radial-gradient(circle at 30% 25%, #fde047 0%, #f59e0b 60%, #d97706 100%); }
+        .fruit-2 { background: radial-gradient(circle at 30% 25%, #a7f3d0 0%, #22c55e 60%, #15803d 100%); }
+        .fruit-3 { background: radial-gradient(circle at 30% 25%, #f9a8d4 0%, #ec4899 60%, #be185d 100%); }
+        .fruit-4 { background: radial-gradient(circle at 30% 25%, #c4b5fd 0%, #a855f7 60%, #7e22ce 100%); }
+        .fruit-5 { background: radial-gradient(circle at 30% 25%, #fed7aa 0%, #fb923c 60%, #c2410c 100%); }
+        .fruit-6 { background: radial-gradient(circle at 30% 25%, #38bdf8 0%, #0284c7 60%, #0369a1 100%); }
+        .fruit-card:hover { transform: translateY(-22px) scale(1.08) rotate(3deg); box-shadow: 0 28px 0px rgba(0, 0, 0, 0.3), 0 0 60px rgba(253, 224, 71, 0.9), inset -10px -15px 30px rgba(0, 0, 0, 0.15), inset 10px 10px 25px rgba(255, 255, 255, 0.5); }
+        .fruit-icon { font-size: 4.5rem; margin-bottom: 15px; display: inline-block; transition: transform 0.5s; filter: drop-shadow(0 8px 6px rgba(0,0,0,0.4)); animation: iconWiggle 2s infinite ease-in-out; }
+        @keyframes iconWiggle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+        .fruit-card:hover .fruit-icon { transform: rotate(25deg) scale(1.3); }
+        .fruit-card h3 { font-family: 'Chewy', cursive; font-size: 1.5rem; font-weight: 800; color: #fff; text-shadow: 3px 3px 0 rgba(0,0,0,0.5), 0 0 12px rgba(0,0,0,0.4); margin-bottom: 8px; letter-spacing: 1px; }
+        .fruit-card p { font-size: 1rem; background: rgba(255,255,255,0.85); color: #166534; padding: 5px 14px; border-radius: 15px; font-weight: 700; display: inline-block; box-shadow: 0 3px 0 rgba(0,0,0,0.2); border: 2px dashed #166534; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(20, 83, 45, 0.85); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 10px; }
+        .modal-content { background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%); border: 8px solid #78350f; border-radius: 40px; padding: 40px 35px; width: 95%; max-width: 95%; max-height: 92vh; overflow-y: auto; color: #422006; box-shadow: 0 28px 0px #451a03, 0 0 0 12px #fbbf24, 0 0 60px rgba(34, 197, 94, 0.8); animation: caveOpen 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); text-align: center; position: relative; }
+        .modal-content::before { content: "🌿"; position: absolute; top: -25px; left: 20px; font-size: 3rem; animation: leafRotate 4s infinite ease-in-out; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.4)); }
+        .modal-content::after { content: "🌿"; position: absolute; bottom: -25px; right: 20px; font-size: 3rem; animation: leafRotate 4s infinite ease-in-out reverse; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.4)); transform: scaleX(-1); }
+        @keyframes leafRotate { 0%, 100% { transform: rotate(-15deg); } 50% { transform: rotate(15deg); } }
+        @keyframes caveOpen { 0% { transform: scale(0.2) rotate(10deg); opacity: 0; border-radius: 50%; } 100% { transform: scale(1) rotate(0deg); opacity: 1; border-radius: 40px; } }
+        .modal-content h2 { font-family: 'Chewy', cursive; font-size: 2.2rem; color: #166534; text-shadow: 2px 2px 0 #fde047, 4px 4px 0 rgba(0,0,0,0.15); margin-bottom: 25px; letter-spacing: 1px; animation: titleWiggle 2s infinite alternate; }
+        @keyframes titleWiggle { 0% { transform: rotate(-1deg) scale(1); } 100% { transform: rotate(1deg) scale(1.03); } }
+        .styled-table { width: 100%; border-collapse: separate; border-spacing: 0 12px; margin: 20px 0; }
+        .styled-table th { background: linear-gradient(180deg, #166534, #14532d); color: #fde047; padding: 16px; font-size: 1.2rem; border-radius: 18px; font-family: 'Chewy', cursive; letter-spacing: 1px; text-shadow: 2px 2px 0 rgba(0,0,0,0.5); border: 3px solid #fde047; box-shadow: 0 5px 0 #451a03; }
+        .styled-table td { background: #fff; color: #422006; padding: 15px; font-size: 1.1rem; border-radius: 18px; font-weight: 700; border: 3px solid #22c55e; transition: all 0.25s; box-shadow: 0 4px 0 rgba(34, 197, 94, 0.4); }
+        .styled-table tr:hover td { background: #fef08a; transform: scale(1.02) rotate(-0.5deg); border-color: #f59e0b; box-shadow: 0 6px 0 #f59e0b; }
+        .word-highlight { color: #be185d; font-size: 1.25rem; font-weight: 800; text-shadow: 0 0 8px rgba(236, 72, 153, 0.5); background: linear-gradient(180deg, transparent 60%, #fbcfe8 60%); padding: 0 4px; border-radius: 4px; }
+        .btn-action { width: 100%; background: repeating-linear-gradient( 90deg, #92400e 0px, #92400e 8px, #a16207 8px, #a16207 16px ); color: #fef3c7; border: 5px solid #fbbf24; border-radius: 30px; padding: 18px; font-size: 1.4rem; font-weight: 800; font-family: 'Chewy', cursive; letter-spacing: 2px; cursor: pointer; margin-top: 15px; text-transform: uppercase; box-shadow: 0 12px 0px #451a03, 0 0 30px rgba(146, 64, 14, 0.7), inset 0 -8px 15px rgba(0,0,0,0.3), inset 0 8px 15px rgba(255,255,255,0.15); transition: all 0.15s; text-shadow: 2px 2px 0 rgba(0,0,0,0.5); position: relative; overflow: hidden; }
+        .btn-action::before { content: ""; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: left 0.6s; }
+        .btn-action:hover::before { left: 100%; }
+        .btn-action:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 18px 0px #451a03, 0 0 50px #fbbf24, inset 0 -8px 15px rgba(0,0,0,0.3), inset 0 8px 15px rgba(255,255,255,0.15); }
+        .btn-action:active { transform: translateY(6px); box-shadow: 0 6px 0px #451a03; }
+        .btn-action.danger { background: repeating-linear-gradient( 90deg, #991b1b 0px, #991b1b 8px, #b91c1c 8px, #b91c1c 16px ); border-color: #fca5a5; box-shadow: 0 12px 0px #450a0a, 0 0 30px rgba(220, 38, 38, 0.7), inset 0 -8px 15px rgba(0,0,0,0.3), inset 0 8px 15px rgba(255,255,255,0.15); }
+        .btn-action.danger:hover { box-shadow: 0 18px 0px #450a0a, 0 0 50px #ef4444, inset 0 -8px 15px rgba(0,0,0,0.3), inset 0 8px 15px rgba(255,255,255,0.15); }
+        .custom-input, .custom-select { width: 100%; padding: 20px; border-radius: 50px; border: 5px solid #78350f; background: linear-gradient(180deg, #fef3c7, #fde68a); color: #422006; font-size: 1.4rem; font-weight: 800; font-family: 'Baloo 2', sans-serif; margin: 20px 0; outline: none; text-align: center; box-shadow: inset 0 6px 12px rgba(120, 53, 15, 0.3), inset 0 -4px 8px rgba(255, 255, 255, 0.4), 0 8px 0 #a16207, 0 0 25px rgba(253, 224, 71, 0.5); transition: all 0.3s; }
+        .custom-input:focus, .custom-select:focus { border-color: #22c55e; box-shadow: inset 0 6px 12px rgba(34, 197, 94, 0.2), inset 0 -4px 8px rgba(255, 255, 255, 0.4), 0 8px 0 #166534, 0 0 40px #4ade80; transform: scale(1.02); }
+        .custom-select { text-align: left; cursor: pointer; font-size: 1.2rem; padding: 15px; border-width: 4px; }
+        .quiz-card { background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%); border: 4px solid #16a34a; border-radius: 30px; padding: 20px; margin-bottom: 18px; text-align: left; transition: all 0.3s; animation: cardGrow 0.5s ease backwards; position: relative; box-shadow: 0 8px 0 #166534, inset 0 4px 10px rgba(255,255,255,0.6); }
+        .quiz-card::before { content: "🌱"; position: absolute; top: -14px; left: 20px; font-size: 1.8rem; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3)); }
+        .quiz-card:nth-child(1) { animation-delay: 0.05s; } .quiz-card:nth-child(2) { animation-delay: 0.1s; } .quiz-card:nth-child(3) { animation-delay: 0.15s; } .quiz-card:nth-child(4) { animation-delay: 0.2s; } .quiz-card:nth-child(5) { animation-delay: 0.25s; } .quiz-card:nth-child(6) { animation-delay: 0.3s; } .quiz-card:nth-child(7) { animation-delay: 0.35s; } .quiz-card:nth-child(8) { animation-delay: 0.4s; } .quiz-card:nth-child(9) { animation-delay: 0.45s; } .quiz-card:nth-child(10) { animation-delay: 0.5s; }
+        @keyframes cardGrow { 0% { opacity: 0; transform: scale(0.7) rotate(-5deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+        .quiz-card:hover { background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%); border-color: #f59e0b; transform: scale(1.02) rotate(-0.5deg); box-shadow: 0 8px 0 #b45309, 0 0 30px rgba(253, 224, 71, 0.7); }
+        .quiz-card p { font-size: 1.3rem; margin-bottom: 12px; font-weight: 800; color: #166534; text-shadow: 1px 1px 0 rgba(255,255,255,0.8); }
+        .btn-audio { background: repeating-linear-gradient( 90deg, #92400e 0px, #92400e 6px, #a16207 6px, #a16207 12px ); color: #fff; border: 3px solid #fff; border-radius: 50%; width: 42px; height: 42px; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 0 #451a03; transition: all 0.2s; vertical-align: middle; }
+        .btn-audio:hover { transform: scale(1.15) rotate(-8deg); box-shadow: 0 6px 0 #451a03; }
+        .btn-audio:active { transform: scale(0.95); }
+        .modal-content::-webkit-scrollbar { width: 16px; }
+        .modal-content::-webkit-scrollbar-track { background: #166534; border-radius: 20px; }
+        .modal-content::-webkit-scrollbar-thumb { background: repeating-linear-gradient( 45deg, #fbbf24 0px, #fbbf24 6px, #f59e0b 6px, #f59e0b 12px ); border-radius: 20px; border: 3px solid #166534; }
+        @media (max-width: 768px) { .header-title h1 { font-size: 2rem; } .monkey-mascot { font-size: 4rem; } .modal-content { padding: 30px 22px; } .modal-content h2 { font-size: 1.8rem; } .btn-action { font-size: 1.15rem; padding: 15px; } .styled-table th, .styled-table td { font-size: 1rem; padding: 11px; } .sun { width: 150px; height: 150px; top: -40px; right: -40px; } .palm { font-size: 5rem; } }
+        @media (max-width: 550px) { .leaf-header { flex-direction: column; padding: 25px 20px; border-radius: 80px 20px 80px 20px; } .monkey-mascot { font-size: 3.5rem; } .header-title h1 { font-size: 1.6rem; } .header-title p { font-size: 0.95rem; padding: 6px 14px; } .grid-cards { grid-template-columns: 1fr 1fr; gap: 18px; } .fruit-card { padding: 30px 14px 22px; } .fruit-icon { font-size: 3.2rem; } .fruit-card h3 { font-size: 1.1rem; } .fruit-card p { font-size: 0.85rem; padding: 4px 10px; } .modal-content { padding: 25px 16px; border-width: 6px; border-radius: 30px; } .modal-content h2 { font-size: 1.4rem; } .btn-action { font-size: 1rem; padding: 13px; letter-spacing: 1px; } .custom-input, .custom-select { font-size: 1.1rem; padding: 14px; } .quiz-card p { font-size: 1.05rem; } }
+        @media (max-width: 400px) { .grid-cards { grid-template-columns: 1fr; } }
+        .frase-icono { font-size: 50px; display: block; margin-bottom: 5px; animation: iconWiggle 2s infinite; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3)); }
+
+        /* ============================================================ */
+        /* 🍃 HOJAS DE EJERCICIOS PDF - ESTILO SELVA Y RÍO TROPICAL    */
+        /* ============================================================ */
+        .modal-pdf-container { max-width: 95% !important; background: linear-gradient(180deg, #064e3b 0%, #022c22 100%) !important; border-color: #fde047 !important; color: #fff !important; }
+        .hojas-lista { display: flex; flex-direction: column; gap: 24px; }
+        .hoja-wrapper {
+            background: linear-gradient(145deg, #14532d, #064e3b);
+            border: 4px dashed #86efac;
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(34, 197, 94, 0.2);
+        }
+        .hoja-wrapper h3 {
+            font-family: 'Chewy', cursive;
+            font-size: 22px;
+            color: #fde047;
+            margin-bottom: 12px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #166534;
+        }
+        .hoja-acciones { display: flex; gap: 12px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+        .btn-pdf, .btn-print {
+            padding: 10px 22px; border: 3px solid #ffffff;
+            border-radius: 20px; font-weight: 800; font-size: 14px;
+            cursor: pointer; color: #ffffff; transition: .2s ease;
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 1px; text-transform: uppercase;
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            box-shadow: 0 5px 0 #052e16;
+        }
+        .btn-print { background: linear-gradient(135deg, #ea580c, #c2410c); box-shadow: 0 5px 0 #431407; }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); filter: brightness(1.1); }
+        .hoja-scroll { overflow-x: auto; background: #022c22; border-radius: 14px; padding: 14px; }
+
+        .hoja-carta {
+            width: 21.59cm; min-height: 27.94cm;
+            background: #ffffff;
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(74, 222, 128, 0.12), transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(253, 224, 71, 0.15), transparent 40%),
+                radial-gradient(circle, #86efac 1px, transparent 1.5px);
+            background-size: 100% 100%, 100% 100%, 40px 40px;
+            color: #14532d;
+            padding: 1cm 1cm;
+            margin: 0 auto;
+            font-family: 'Fredoka', Arial, sans-serif;
+            box-sizing: border-box;
+            border: 8px solid #16a34a;
+            border-radius: 12px;
+            position: relative;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+
+        .hoja-carta .hoja-header {
+            background: linear-gradient(135deg, #15803d, #166534);
+            border: 4px solid #fde047;
+            border-radius: 18px;
+            padding: 14px;
+            margin-bottom: 16px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            box-shadow: 0 6px 0 #052e16;
+        }
+        .hoja-carta .hoja-header::before {
+            content: "🌴 🍃 🐒 🍃 🌴";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fde047;
+            border-radius: 12px;
+            padding: 0 12px;
+            font-size: 12px;
+            color: #166534;
+            font-weight: bold;
+        }
+        .hoja-carta .hoja-header h1 {
+            font-family: 'Chewy', cursive;
+            font-size: 24px;
+            color: #fde047;
+            margin: 6px 0 2px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #052e16;
+        }
+        .hoja-carta .hoja-header .subtitulo {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 14px;
+            color: #ffffff;
+            margin-top: 2px;
+            font-weight: 600;
+        }
+        .hoja-carta .hoja-datos {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            font-size: 12px; color: #fde047; font-weight: 700;
+            margin-top: 10px; gap: 8px;
+            border-top: 2px dashed #4ade80;
+            padding-top: 8px;
+        }
+        .hoja-carta .hoja-datos .linea {
+            display: inline-block;
+            border-bottom: 2px solid #ffffff;
+            min-width: 100px;
+            margin-left: 4px;
+            height: 14px;
+        }
+        .hoja-carta .hoja-instruccion {
+            background: #fef9c3;
+            border-left: 6px solid #f59e0b;
+            border-right: 6px solid #f59e0b;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #78350f;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .hoja-carta .hoja-seccion { margin-bottom: 14px; }
+        .hoja-carta .hoja-seccion h3 {
+            font-family: 'Chewy', cursive;
+            font-size: 16px;
+            color: #ffffff;
+            background: #15803d;
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 0 #14532d;
+        }
+
+        .hoja-carta .hoja-pregunta {
+            font-size: 14px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            border-left: 5px solid #16a34a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .hoja-carta .hoja-pregunta .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: #16a34a; color: #ffffff;
+            width: 26px; height: 26px; border-radius: 50%;
+            font-weight: 800; font-size: 13px; flex-shrink: 0;
+        }
+        .hoja-carta .hoja-pregunta .emoji-p { font-size: 22px; flex-shrink: 0; }
+        .hoja-carta .hoja-pregunta strong { color: #166534; font-size: 15px; font-weight: 800; }
+        .hoja-carta .hoja-pregunta .poq {
+            font-family: 'Chewy', cursive;
+            color: #be185d;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+        .hoja-carta .hoja-opciones {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 8px; margin-top: 6px; width: 100%;
+        }
+        .hoja-carta .hoja-opciones label {
+            font-size: 13px; color: #14532d;
+            background: #ffffff; border: 2px solid #a7f3d0;
+            border-radius: 8px; padding: 6px 8px;
+            display: flex; align-items: center; gap: 8px;
+            font-weight: 700;
+        }
+        .hoja-carta .hoja-opciones input[type="radio"] { transform: scale(1.2); accent-color: #16a34a; }
+        .hoja-carta .hoja-linea {
+            border-bottom: 2px dotted #15803d;
+            height: 24px;
+            margin: 4px 0 4px 30px;
+        }
+        .hoja-carta .empareja-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px; }
+        .hoja-carta .empareja-col { display: flex; flex-direction: column; gap: 8px; }
+        .hoja-carta .empareja-item {
+            background: #fef9c3;
+            border: 2px solid #fde047;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex; align-items: center; gap: 8px;
+            color: #713f12;
+        }
+        .hoja-carta .empareja-item .num-circulo {
+            background: #15803d; color: #fde047;
+            width: 24px; height: 24px; line-height: 24px;
+            text-align: center; border-radius: 50%;
+            font-size: 12px; flex-shrink: 0;
+            font-weight: 800;
+        }
+        .hoja-carta .empareja-item .emoji-i { font-size: 20px; }
+        .hoja-carta .empareja-item.derecha { background: #dcfce7; border-color: #86efac; color: #14532d; }
+        .hoja-carta .empareja-item.derecha .num-circulo { background: #16a34a; color: #ffffff; }
+
+        .hoja-carta .sopa-grid {
+            display: grid; grid-template-columns: repeat(10, 1fr);
+            gap: 3px; max-width: 320px; margin: 0 auto;
+            border: 3px solid #16a34a; padding: 6px;
+            background: #f0fdf4; border-radius: 8px;
+        }
+        .hoja-carta .sopa-grid div {
+            aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 800;
+            border: 1px solid #bbf7d0;
+            background: #ffffff;
+            color: #166534; border-radius: 3px;
+            font-family: sans-serif;
+        }
+        .hoja-carta .sopa-palabras {
+            display: flex; flex-wrap: wrap; gap: 6px;
+            justify-content: center; margin-top: 12px;
+        }
+        .hoja-carta .sopa-palabras span {
+            background: #fde047; border: 2px solid #ca8a04;
+            padding: 4px 10px; border-radius: 12px;
+            color: #713f12; font-weight: 800; font-size: 12px;
+        }
+
+        .hoja-carta .vf-lista { display: flex; flex-direction: column; gap: 8px; }
+        .hoja-carta .vf-item {
+            display: flex; align-items: center; gap: 10px;
+            background: #f0fdf4; border: 2px solid #86efac;
+            border-radius: 8px; padding: 8px 10px;
+        }
+        .hoja-carta .vf-item .emoji-vf { font-size: 22px; }
+        .hoja-carta .vf-item .texto-vf { flex: 1; font-size: 13px; font-weight: 700; color: #14532d; }
+        .hoja-carta .vf-item .cajas { display: flex; gap: 6px; }
+        .hoja-carta .vf-item .caja-v, .hoja-carta .vf-item .caja-f {
+            width: 34px; height: 34px;
+            border: 2px solid #16a34a; border-radius: 6px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 800; background: #ffffff;
+            color: #15803d;
+        }
+
+        .hoja-carta .contar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .hoja-carta .contar-item {
+            background: #fef9c3; border: 2px solid #fde047;
+            border-radius: 8px; padding: 10px; text-align: center;
+        }
+        .hoja-carta .contar-item .emoji-c { font-size: 32px; margin-bottom: 4px; }
+        .hoja-carta .contar-item .nombre-c { font-size: 12px; font-weight: 700; color: #713f12; margin-bottom: 4px; }
+        .hoja-carta .contar-item .caja-dibujo {
+            border: 2px dashed #f59e0b; border-radius: 6px;
+            height: 60px; background: #ffffff;
+        }
+
+        .hoja-carta .hoja-pie {
+            margin-top: 14px;
+            border-top: 2px dashed #16a34a;
+            padding-top: 6px;
+            font-size: 11px;
+            color: #15803d;
+            text-align: center;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 15px; right: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 12px 22px; text-decoration: none; border-radius: 12px; font-family: Arial, sans-serif; font-weight: bold; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 20px rgba(255,87,34,0.6); border: 3px solid white; display: flex; align-items: center; gap: 6px;">
+        ⬅ 🏠 MENÚ PRINCIPAL
+    </a>
+
+    <div class="jungle-bg">
+        <div class="sun"></div>
+        <div class="tcloud tcloud-1"></div>
+        <div class="tcloud tcloud-2"></div>
+        <div class="tcloud tcloud-3"></div>
+        <div class="palm palm-tl">🌴</div>
+        <div class="palm palm-tr">🌴</div>
+        <div class="palm palm-bl">🌿</div>
+        <div class="palm palm-br">🌿</div>
+        <div class="jungle-animal" style="top: 20%; left: 3%; animation-delay: 0s;">🐒</div>
+        <div class="jungle-animal" style="top: 35%; right: 4%; animation-delay: 0.8s;">🦜</div>
+        <div class="jungle-animal" style="top: 55%; left: 2%; animation-delay: 1.6s;">🐸</div>
+        <div class="jungle-animal" style="top: 70%; right: 5%; animation-delay: 0.4s;">🦋</div>
+        <div class="jungle-animal" style="top: 85%; left: 4%; animation-delay: 2s;">🐢</div>
+        <div class="jungle-animal" style="top: 12%; left: 45%; animation-delay: 1.2s;">🐝</div>
+        <div class="jungle-animal" style="top: 90%; right: 40%; animation-delay: 2.4s;">🌻</div>
+    </div>
+
+    <div class="container">
+        <header class="leaf-header">
+            <div class="header-title">
+                <h1>🌴 Poqomam Lección 4 🐒</h1>
+                <p>✨ 🎯 Ejemplos de Posesivos y Adjetivos Posteriores ✨</p>
+            </div>
+            <div class="monkey-mascot" onclick="lanzarConfeti()" title="¡Tócame!">🐵</div>
+        </header>
+
+        <div class="grid-cards">
+            <div class="fruit-card fruit-1" onclick="abrirModal('m1')">
+                <div class="fruit-icon">🥑</div>
+                <h3>🥑 Posesivos Vocal</h3>
+                <p>📝 Ejemplos en Singular ✨</p>
+            </div>
+            <div class="fruit-card fruit-2" onclick="abrirModal('m2')">
+                <div class="fruit-icon">💡</div>
+                <h3>💡 ¿Sabías qué...?</h3>
+                <p>🎓 Consejo de uso ✨</p>
+            </div>
+            <div class="fruit-card fruit-3" onclick="abrirModal('m3')">
+                <div class="fruit-icon">📌</div>
+                <h3>📌 Posesivos Posteriores</h3>
+                <p>🔑 Mío, Tuyo, Suyo... ✨</p>
+            </div>
+            <div class="fruit-card fruit-5" onclick="abrirModal('mFrases')">
+                <div class="fruit-icon">🍍</div>
+                <h3>🍍 20 Frases Mágicas</h3>
+                <p>✨ Posesivo + Adjetivo + Sustantivo 🎯</p>
+            </div>
+            <div class="fruit-card fruit-4" onclick="abrirModal('mNombre')">
+                <div class="fruit-icon">🎯</div>
+                <h3>🎯 Evaluación</h3>
+                <p>🏆 Ponte a prueba ⚡</p>
+            </div>
+            <div class="fruit-card fruit-6" onclick="abrirModalPDFs()">
+                <div class="fruit-icon">📄</div>
+                <h3>📄 Hojas PDF</h3>
+                <p>🖨️ 10 Hojas de Ejercicios ✨</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="m1" class="modal-overlay">
+        <div class="modal-content">
+            <h2>🥑 Posesivos en singular (Vocal) ✨</h2>
+            <div style="background: #fff; border-radius: 25px; padding: 25px; border: 4px dashed #22c55e; box-shadow: inset 0 0 20px rgba(34,197,94,0.2), 0 6px 0 #166534; margin: 20px 0; text-align: left;">
+                <h4 style="color: #166534; text-align: center; margin-bottom: 15px;">📖 REPASO DE LA LECCIÓN ANTERIOR ✨</h4>
+                <p style="font-size: 1.2rem; line-height: 1.7; color: #422006; font-weight: 700;">🌟 En el <strong>juego anterior</strong> aprendimos sobre los <strong>Artículos Plurales (take')</strong> y los <strong>Posesivos con Vocal (w, aw, r, k)</strong>. ¡Ahora vamos a combinarlos con adjetivos y sustantivos! 🚀</p>
+            </div>
+            <table class="styled-table">
+                <thead><tr><th>🇪🇸 Español</th><th>🇬🇹 Poqomam</th></tr></thead>
+                <tbody>
+                    <tr><td>🐰 mi conejo</td><td class="word-highlight">nu imol</td></tr>
+                    <tr><td>🥑 tu aguacate</td><td class="word-highlight">a k'um</td></tr>
+                    <tr><td>🌽 su elote</td><td class="word-highlight">ru ajn</td></tr>
+                    <tr><td>🐝 nuestra abeja</td><td class="word-highlight">ka ajkaj</td></tr>
+                </tbody>
+            </table>
+            <button class="btn-action danger" onclick="cerrarModal('m1')">👍 ¡Entendido! ✨</button>
+        </div>
+    </div>
+
+    <div id="m2" class="modal-overlay">
+        <div class="modal-content">
+            <h2>💡 ¿Sabías qué...? 🤔</h2>
+            <div style="background: #fff; border-radius: 25px; padding: 25px; border: 4px dashed #22c55e; box-shadow: inset 0 0 20px rgba(34,197,94,0.2), 0 6px 0 #166534; margin: 20px 0;">
+                <p style="font-size: 1.3rem; line-height: 1.7; color: #422006; font-weight: 700;">
+                    🌿 También podemos utilizar los posesivos de consonantes en palabras con vocal 🔊 Es cuestión de comodidad y facilidad en el idioma maya poqomam 🇬🇹✨
+                </p>
+            </div>
+            <button class="btn-action danger" onclick="cerrarModal('m2')">🚀 ¡Genial! ✨</button>
+        </div>
+    </div>
+
+    <div id="m3" class="modal-overlay">
+        <div class="modal-content">
+            <h2>📌 Adjetivos Posesivos Posteriores 🔑</h2>
+            <table class="styled-table">
+                <thead><tr><th>🇪🇸 Español</th><th>🇬🇹 Poqomam</th></tr></thead>
+                <tbody>
+                    <tr><td>🔑 mío</td><td class="word-highlight">reh hen</td></tr>
+                    <tr><td>🔐 tuyo</td><td class="word-highlight">reh awe</td></tr>
+                    <tr><td>🗝️ suyo</td><td class="word-highlight">reh</td></tr>
+                    <tr><td>💼 nuestro/a</td><td class="word-highlight">reh ka</td></tr>
+                    <tr><td>👨‍‍👩‍👧 vuestro (ustedes)</td><td class="word-highlight">reh a-ta</td></tr>
+                </tbody>
+            </table>
+            <button class="btn-action danger" onclick="cerrarModal('m3')">✨ ¡Excelente! ✨</button>
+        </div>
+    </div>
+
+    <div id="mFrases" class="modal-overlay">
+        <div class="modal-content" style="border-color: #fb923c;">
+            <h2 style="color: #c2410c; text-shadow: 2px 2px 0 #fed7aa, 4px 4px 0 rgba(0,0,0,0.15);">🍍 ¡20 Frases Mágicas! ✨🎩</h2>
+            <div style="background: #fff; border-radius: 25px; padding: 20px; border: 4px dashed #fb923c; margin-bottom: 15px;">
+                <p style="font-size: 1.2rem; color: #422006; font-weight: 700;">🎯 Aprende frases con <strong>Posesivo + Adjetivo + Sustantivo</strong> ✨<br>🔊 ¡Haz clic en 🔊 para escuchar cada frase! 🎧</p>
+            </div>
+
+            <table class="styled-table">
+                <thead><tr><th>🇪🇸 Español</th><th>🇬🇹 Poqomam</th><th>🔊</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="frase-icono">🏠</span>mi casa grande</td><td class="word-highlight">nu nem paat</td><td><button class="btn-audio" onclick="hablar('nu nem paat')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🐶</span>tu perro bonito</td><td class="word-highlight">a moox tz'e'</td><td><button class="btn-audio" onclick="hablar('a moox tze')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🐱</span>su gato blanco</td><td class="word-highlight">ru saq miix</td><td><button class="btn-audio" onclick="hablar('ru saq miix')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🪑</span>nuestra mesa amarilla</td><td class="word-highlight">ka q'aan mes</td><td><button class="btn-audio" onclick="hablar('ka qaan mes')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🪑</span>vuestra silla roja</td><td class="word-highlight">a-ta qaaq b'ach</td><td><button class="btn-audio" onclick="hablar('awta qaaq bach')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">👁️</span>mi ojo bonito</td><td class="word-highlight">nu moox naq'ach</td><td><button class="btn-audio" onclick="hablar('nu moox naqach')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">👂</span>tu oreja grande</td><td class="word-highlight">a nem xiken</td><td><button class="btn-audio" onclick="hablar('a nem xiken')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">👄</span>su boca pequeña</td><td class="word-highlight">ru piit chii'</td><td><button class="btn-audio" onclick="hablar('ru piit chii')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">✋</span>nuestra mano limpia</td><td class="word-highlight">ka josq'il q'ab'</td><td><button class="btn-audio" onclick="hablar('ka josqil qab')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🧠</span>vuestra cabeza bonita</td><td class="word-highlight">a-ta moox jalom</td><td><button class="btn-audio" onclick="hablar('awta moox jalom')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">📖</span>mío (mi libro pequeño)</td><td class="word-highlight">reh hen nu piit juuj</td><td><button class="btn-audio" onclick="hablar('reh hen nu piit juuj')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">💧</span>tuyo (tu agua blanca)</td><td class="word-highlight">reh awe a saq haa'</td><td><button class="btn-audio" onclick="hablar('reh awe a saq haa')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🌳</span>suyo (su árbol alto)</td><td class="word-highlight">reh ru nem chee'</td><td><button class="btn-audio" onclick="hablar('reh ru nem chee')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🌸</span>nuestro (nuestra flor bonita)</td><td class="word-highlight">reh ka moox istz'ob'</td><td><button class="btn-audio" onclick="hablar('reh ka moox istzob')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🌬️</span>vuestro (vuestra aire blanco)</td><td class="word-highlight">reh a-ta saq tew</td><td><button class="btn-audio" onclick="hablar('reh awta saq tew')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🏠</span>mío (mi casa grande)</td><td class="word-highlight">reh hen nu nem paat</td><td><button class="btn-audio" onclick="hablar('reh hen nu nem paat')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🐶</span>tuyo (tu perro bonito)</td><td class="word-highlight">reh awe a moox tz'e'</td><td><button class="btn-audio" onclick="hablar('reh awe a moox tze')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🐱</span>suyo (su gato blanco)</td><td class="word-highlight">reh ru saq miix</td><td><button class="btn-audio" onclick="hablar('reh ru saq miix')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🪑</span>nuestro (nuestra mesa amarilla)</td><td class="word-highlight">reh ka q'aan mes</td><td><button class="btn-audio" onclick="hablar('reh ka qaan mes')">🔊</button></td></tr>
+                    <tr><td><span class="frase-icono">🪑</span>vuestro (vuestra silla roja)</td><td class="word-highlight">reh a-ta qaaq b'ach</td><td><button class="btn-audio" onclick="hablar('reh awta qaaq bach')">🔊</button></td></tr>
+                </tbody>
+            </table>
+
+            <button class="btn-action danger" onclick="cerrarModal('mFrases')">🎉 ¡Genial! ✨</button>
+        </div>
+    </div>
+
+    <div id="mNombre" class="modal-overlay">
+        <div class="modal-content">
+            <h2>🎮 📝 Registro de Alumno ✏️</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 10px; color: #422006; font-weight: 700;">✍️ Escribe tu nombre para comenzar 🎯:</p>
+            <input type="text" id="txtNombre" class="custom-input" placeholder="✏️ Tu nombre completo...">
+            <button class="btn-action" onclick="iniciarQuiz()">🚀 Iniciar Evaluación ✨</button>
+            <button class="btn-action danger" style="margin-top: 10px;" onclick="cerrarModal('mNombre')">✖️ Cancelar</button>
+        </div>
+    </div>
+
+    <div id="mQuiz" class="modal-overlay">
+        <div class="modal-content">
+            <h2>🏆 Evaluación Lección 4 ✨</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 20px; color: #422006; font-weight: 700;">👤 Estudiante: <strong id="lblEstudiante" style="color: #be185d; text-shadow: 0 0 8px rgba(236,72,153,0.5);"></strong></p>
+
+            <div class="quiz-card"><p>1️⃣ 🤔 ¿Cómo se dice "mi conejo" 🐰?</p><select id="p1" class="custom-select"><option value="">-- Selecciona --</option><option value="nu imol">nu imol</option><option value="a k'um">a k'um</option></select></div>
+            <div class="quiz-card"><p>2️⃣ 🤔 ¿Cómo se dice "tu aguacate" 🥑?</p><select id="p2" class="custom-select"><option value="">-- Selecciona --</option><option value="a k'um">a k'um</option><option value="ru ajn">ru ajn</option></select></div>
+            <div class="quiz-card"><p>3️⃣ 🤔 ¿Cómo se dice "su elote" 🌽?</p><select id="p3" class="custom-select"><option value="">-- Selecciona --</option><option value="ru ajn">ru ajn</option><option value="ka ajkaj">ka ajkaj</option></select></div>
+            <div class="quiz-card"><p>4️⃣ 🤔 ¿Cómo se dice "nuestra abeja" 🐝?</p><select id="p4" class="custom-select"><option value="">-- Selecciona --</option><option value="ka ajkaj">ka ajkaj</option><option value="nu imol">nu imol</option></select></div>
+            <div class="quiz-card"><p>5️⃣ 🤔 ¿Cómo se dice "mío" 🔑?</p><select id="p5" class="custom-select"><option value="">-- Selecciona --</option><option value="reh hen">reh hen</option><option value="reh awe">reh awe</option></select></div>
+            <div class="quiz-card"><p>6️⃣ 🤔 ¿Cómo se dice "tuyo" 🔐?</p><select id="p6" class="custom-select"><option value="">-- Selecciona --</option><option value="reh awe">reh awe</option><option value="reh">reh</option></select></div>
+            <div class="quiz-card"><p>7️⃣ 🤔 ¿Cómo se dice "suyo" 🗝️?</p><select id="p7" class="custom-select"><option value="">-- Selecciona --</option><option value="reh">reh</option><option value="reh ka">reh ka</option></select></div>
+            <div class="quiz-card"><p>8️⃣ 🤔 ¿Cómo se dice "nuestro/a" 💼?</p><select id="p8" class="custom-select"><option value="">-- Selecciona --</option><option value="reh ka">reh ka</option><option value="reh a-ta">reh a-ta</option></select></div>
+            <div class="quiz-card"><p>9️⃣ 🤔 ¿Cómo se dice "vuestro (ustedes)" 👨‍👩‍👧?</p><select id="p9" class="custom-select"><option value="">-- Selecciona --</option><option value="reh a-ta">reh a-ta</option><option value="reh hen">reh hen</option></select></div>
+            <div class="quiz-card"><p>🔟 🤔 ¿Se pueden usar posesivos de consonantes en palabras con vocal? 🔤</p><select id="p10" class="custom-select"><option value="">-- Selecciona --</option><option value="si">✅ Sí, por comodidad</option><option value="no">❌ No, jamás</option></select></div>
+
+            <button class="btn-action" onclick="guardar()">🌟 Enviar Respuestas ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE HOJAS DE EJERCICIOS PDF (IMPRIMIBLES) -->
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-content modal-pdf-container">
+            <h2>📜 HOJAS DE EJERCICIOS DESCARGABLES (PDF) 🖨️</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 20px; color: #fde047; font-weight: 700;">
+                🌴 10 Hojas únicas de ejercicios listas para imprimir (Tamaño Carta Vertical) ✨
+            </p>
+
+            <div class="hojas-lista">
+                <!-- HOJA 1 -->
+                <div class="hoja-wrapper">
+                    <h3>Hoja 1: Selección Múltiple - Posesivos Mágicos</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarPDF('hoja-pdf-1', 'Hoja_1_Posesivos.pdf')">📥 Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja('hoja-pdf-1')">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll">
+                        <div id="hoja-pdf-1" class="hoja-carta">
+                            <div class="hoja-header">
+                                <h1>🌱 Lección 4: Posesivos en Poqomam 🌱</h1>
+                                <div class="subtitulo">Hoja de Ejercicios #1 - Selección Múltiple</div>
+                                <div class="hoja-datos">
+                                    <span>Nombre: <span class="linea"></span></span>
+                                    <span>Fecha: <span class="linea"></span></span>
+                                    <span>Nota: <span class="linea" style="min-width:60px;"></span></span>
+                                </div>
+                            </div>
+                            <div class="hoja-instruccion">
+                                🎯 Lee cada enunciado y marca con un círculo o una X la opción correcta en idioma Poqomam.
+                            </div>
+                            <div class="hoja-seccion">
+                                <h3>🌿 Ejercicios de Opción Múltiple</h3>
+                                <div class="hoja-pregunta">
+                                    <span class="num">1</span><span class="emoji-p">🐰</span>
+                                    <div>¿Cómo se escribe <strong>"mi conejo"</strong> en Poqomam?</div>
+                                    <div class="hoja-opciones">
+                                        <label><input type="radio" name="h1_p1"> nu imol</label>
+                                        <label><input type="radio" name="h1_p1"> a k'um</label>
+                                    </div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">2</span><span class="emoji-p">🥑</span>
+                                    <div>¿Cómo se traduce <strong>"tu aguacate"</strong>?</div>
+                                    <div class="hoja-opciones">
+                                        <label><input type="radio" name="h1_p2"> ru ajn</label>
+                                        <label><input type="radio" name="h1_p2"> a k'um</label>
+                                    </div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">3</span><span class="emoji-p">🌽</span>
+                                    <div>Selecciona la traducción de <strong>"su elote"</strong>:</div>
+                                    <div class="hoja-opciones">
+                                        <label><input type="radio" name="h1_p3"> ru ajn</label>
+                                        <label><input type="radio" name="h1_p3"> ka ajkaj</label>
+                                    </div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">4</span><span class="emoji-p">🐝</span>
+                                    <div>¿Cuál significa <strong>"nuestra abeja"</strong>?</div>
+                                    <div class="hoja-opciones">
+                                        <label><input type="radio" name="h1_p4"> ka ajkaj</label>
+                                        <label><input type="radio" name="h1_p4"> nu imol</label>
+                                    </div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">5</span><span class="emoji-p">🔑</span>
+                                    <div>Traducción para el posesivo posterior <strong>"mío"</strong>:</div>
+                                    <div class="hoja-opciones">
+                                        <label><input type="radio" name="h1_p5"> reh hen</label>
+                                        <label><input type="radio" name="h1_p5"> reh awe</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hoja-pie">🇬🇹 Poqomam Selva Lección 4 • Hoja Descargable PDF • Tamaño Carta 📜</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOJA 2 -->
+                <div class="hoja-wrapper">
+                    <h3>Hoja 2: Unir con Líneas - La Selva de Palabras</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarPDF('hoja-pdf-2', 'Hoja_2_Unir.pdf')">📥 Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja('hoja-pdf-2')">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll">
+                        <div id="hoja-pdf-2" class="hoja-carta">
+                            <div class="hoja-header">
+                                <h1>🐒 Aventura Maya Poqomam 🦜</h1>
+                                <div class="subtitulo">Hoja de Ejercicios #2 - Unir con Líneas</div>
+                                <div class="hoja-datos">
+                                    <span>Alumno/a: <span class="linea"></span></span>
+                                    <span>Punteo: <span class="linea"></span></span>
+                                </div>
+                            </div>
+                            <div class="hoja-instruccion">
+                                🖍️ Une con una línea de color cada expresión en Español con su correspondiente traducción en Poqomam.
+                            </div>
+                            <div class="hoja-seccion">
+                                <h3>🔗 Empareja la Columna A con la Columna B</h3>
+                                <div class="empareja-grid">
+                                    <div class="empareja-col">
+                                        <div class="empareja-item"><span class="num-circulo">1</span> <span class="emoji-i">🏠</span> mi casa grande</div>
+                                        <div class="empareja-item"><span class="num-circulo">2</span> <span class="emoji-i">🐶</span> tu perro bonito</div>
+                                        <div class="empareja-item"><span class="num-circulo">3</span> <span class="emoji-i">🐱</span> su gato blanco</div>
+                                        <div class="empareja-item"><span class="num-circulo">4</span> <span class="emoji-i">🪑</span> nuestra mesa amarilla</div>
+                                        <div class="empareja-item"><span class="num-circulo">5</span> <span class="emoji-i">🪑</span> vuestra silla roja</div>
+                                    </div>
+                                    <div class="empareja-col">
+                                        <div class="empareja-item derecha"><span class="emoji-i">✨</span> ru saq miix</div>
+                                        <div class="empareja-item derecha"><span class="emoji-i">✨</span> nu nem paat</div>
+                                        <div class="empareja-item derecha"><span class="emoji-i">✨</span> a-ta qaaq b'ach</div>
+                                        <div class="empareja-item derecha"><span class="emoji-i">✨</span> a moox tz'e'</div>
+                                        <div class="empareja-item derecha"><span class="emoji-i">✨</span> ka q'aan mes</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hoja-pie">🇬🇹 Poqomam Selva Lección 4 • Hoja Descargable PDF • Tamaño Carta 📜</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOJA 3 -->
+                <div class="hoja-wrapper">
+                    <h3>Hoja 3: Traducción Escrita - Frases de la Naturaleza</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarPDF('hoja-pdf-3', 'Hoja_3_Traduccion.pdf')">📥 Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja('hoja-pdf-3')">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll">
+                        <div id="hoja-pdf-3" class="hoja-carta">
+                            <div class="hoja-header">
+                                <h1>🍃 Escritura Poqomam 🍃</h1>
+                                <div class="subtitulo">Hoja de Ejercicios #3 - Traducción Completa</div>
+                                <div class="hoja-datos">
+                                    <span>Estudiante: <span class="linea"></span></span>
+                                    <span>Grado: <span class="linea"></span></span>
+                                </div>
+                            </div>
+                            <div class="hoja-instruccion">
+                                ✏️ Escribe sobre la línea la traducción completa en idioma Poqomam para cada frase dada.
+                            </div>
+                            <div class="hoja-seccion">
+                                <h3>📝 Completa la Línea en Blanco</h3>
+                                <div class="hoja-pregunta">
+                                    <span class="num">1</span><span class="emoji-p">👁️</span>
+                                    <div><strong>mi ojo bonito:</strong></div>
+                                    <div style="width:100%;"><div class="hoja-linea"></div></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">2</span><span class="emoji-p">👂</span>
+                                    <div><strong>tu oreja grande:</strong></div>
+                                    <div style="width:100%;"><div class="hoja-linea"></div></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">3</span><span class="emoji-p">👄</span>
+                                    <div><strong>su boca pequeña:</strong></div>
+                                    <div style="width:100%;"><div class="hoja-linea"></div></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">4</span><span class="emoji-p">✋</span>
+                                    <div><strong>nuestra mano limpia:</strong></div>
+                                    <div style="width:100%;"><div class="hoja-linea"></div></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">5</span><span class="emoji-p">🧠</span>
+                                    <div><strong>vuestra cabeza bonita:</strong></div>
+                                    <div style="width:100%;"><div class="hoja-linea"></div></div>
+                                </div>
+                            </div>
+                            <div class="hoja-pie">🇬🇹 Poqomam Selva Lección 4 • Hoja Descargable PDF • Tamaño Carta 📜</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOJA 4 -->
+                <div class="hoja-wrapper">
+                    <h3>Hoja 4: Sopa de Letras - Vocabulario Selvático</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarPDF('hoja-pdf-4', 'Hoja_4_SopaDeLetras.pdf')">📥 Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja('hoja-pdf-4')">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll">
+                        <div id="hoja-pdf-4" class="hoja-carta">
+                            <div class="hoja-header">
+                                <h1>🔍 Buscador de Palabras Mayas 🕵️‍♂️</h1>
+                                <div class="subtitulo">Hoja de Ejercicios #4 - Sopa de Letras</div>
+                                <div class="hoja-datos">
+                                    <span>Nombre: <span class="linea"></span></span>
+                                    <span>Tiempo: <span class="linea"></span></span>
+                                </div>
+                            </div>
+                            <div class="hoja-instruccion">
+                                🔍 Encuentra y encierra las 5 palabras en Poqomam ocultas en la sopa de letras.
+                            </div>
+                            <div class="hoja-seccion">
+                                <div class="sopa-grid">
+                                    <div>I</div><div>M</div><div>O</div><div>L</div><div>A</div><div>J</div><div>N</div><div>K</div><div>U</div><div>M</div>
+                                    <div>N</div><div>U</div><div>K</div><div>P</div><div>A</div><div>A</div><div>T</div><div>R</div><div>E</div><div>H</div>
+                                    <div>A</div><div>J</div><div>K</div><div>A</div><div>J</div><div>X</div><div>I</div><div>K</div><div>E</div><div>N</div>
+                                    <div>P</div><div>I</div><div>I</div><div>T</div><div>M</div><div>O</div><div>O</div><div>X</div><div>S</div><div>A</div>
+                                    <div>R</div><div>U</div><div>A</div><div>J</div><div>N</div><div>C</div><div>H</div><div>I</div><div>I</div><div>L</div>
+                                </div>
+                                <div class="sopa-palabras">
+                                    <span>IMOL</span>
+                                    <span>AJN</span>
+                                    <span>AJKAJ</span>
+                                    <span>PAAT</span>
+                                    <span>MOOX</span>
+                                </div>
+                            </div>
+                            <div class="hoja-pie">🇬🇹 Poqomam Selva Lección 4 • Hoja Descargable PDF • Tamaño Carta 📜</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOJA 5 -->
+                <div class="hoja-wrapper">
+                    <h3>Hoja 5: Verdadero o Falso - Reto de Conocimiento</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarPDF('hoja-pdf-5', 'Hoja_5_VerdaderoFalso.pdf')">📥 Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja('hoja-pdf-5')">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll">
+                        <div id="hoja-pdf-5" class="hoja-carta">
+                            <div class="hoja-header">
+                                <h1>🤔 Desafío Verdadero o Falso 🧠</h1>
+                                <div class="subtitulo">Hoja de Ejercicios #5 - Evaluación de Conceptos</div>
+                                <div class="hoja-datos">
+                                    <span>Estudiante: <span class="linea"></span></span>
+                                    <span>Puntuación: <span class="linea"></span></span>
+                                </div>
+                            </div>
+                            <div class="hoja-instruccion">
+                                ✅ Marca con una X en la casilla "V" si el enunciado es Verdadero o en "F" si es Falso.
+                            </div>
+                            <div class="hoja-seccion">
+                                <div class="vf-lista">
+                                    <div class="vf-item">
+                                        <span class="emoji-vf">🔑</span>
+                                        <div class="texto-vf">1. "reh hen" significa "mío" en posesivo posterior.</div>
+                                        <div class="cajas"><div class="caja-v">V</div><div class="caja-f">F</div></div>
+                                    </div>
+                                    <div class="vf-item">
+                                        <span class="emoji-vf">🥑</span>
+                                        <div class="texto-vf">2. "a k'um" se traduce como "su elote".</div>
+                                        <div class="cajas"><div class="caja-v">V</div><div class="caja-f">F</div></div>
+                                    </div>
+                                    <div class="vf-item">
+                                        <span class="emoji-vf">🔐</span>
+                                        <div class="texto-vf">3. "reh awe" significa "tuyo".</div>
+                                        <div class="cajas"><div class="caja-v">V</div><div class="caja-f">F</div></div>
+                                    </div>
+                                    <div class="vf-item">
+                                        <span class="emoji-vf">🐝</span>
+                                        <div class="texto-vf">4. "ka ajkaj" quiere decir "nuestra abeja".</div>
+                                        <div class="cajas"><div class="caja-v">V</div><div class="caja-f">F</div></div>
+                                    </div>
+                                    <div class="vf-item">
+                                        <span class="emoji-vf">🔤</span>
+                                        <div class="texto-vf">5. Se pueden usar posesivos de consonantes en palabras con vocal.</div>
+                                        <div class="cajas"><div class="caja-v">V</div><div class="caja-f">F</div></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hoja-pie">🇬🇹 Poqomam Selva Lección 4 • Hoja Descargable PDF • Tamaño Carta 📜</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOJA 6 -->
+                <div class="hoja-wrapper">
+                    <h3>Hoja 6: Dibuja y Relaciona - Arte y Lengua</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarPDF('hoja-pdf-6', 'Hoja_6_Dibujo.pdf')">📥 Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja('hoja-pdf-6')">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll">
+                        <div id="hoja-pdf-6" class="hoja-carta">
+                            <div class="hoja-header">
+                                <h1>🎨 Dibuja en la Selva Poqomam 🖌️</h1>
+                                <div class="subtitulo">Hoja de Ejercicios #6 - Expresión Artística y Vocabulario</div>
+                                <div class="hoja-datos">
+                                    <span>Nombre: <span class="linea"></span></span>
+                                    <span>Fecha: <span class="linea"></span></span>
+                                </div>
+                            </div>
+                            <div class="hoja-instruccion">
+                                🎨 Dibuja dentro de cada recuadro el elemento que representa la frase en Poqomam.
+                            </div>
+                            <div class="hoja-seccion">
+                                <div class="contar-grid">
+                                    <div class="contar-item">
+                                        <div class="emoji-c">🐰</div>
+                                        <div class="nombre-c">nu imol (mi conejo)</div>
+                                        <div class="caja-dibujo"></div>
+                                    </div>
+                                    <div class="contar-item">
+                                        <div class="emoji-c">🥑</div>
+                                        <div class="nombre-c">a k'um (tu aguacate)</div>
+                                        <div class="caja-dibujo"></div>
+                                    </div>
+                                    <div class="contar-item">
+                                        <div class="emoji-c">🌽</div>
+                                        <div class="nombre-c">ru ajn (su elote)</div>
+                                        <div class="caja-dibujo"></div>
+                                    </div>
+                                    <div class="contar-item">
+                                        <div class="emoji-c">🐝</div>
+                                        <div class="nombre-c">ka ajkaj (nuestra abeja)</div>
+                                        <div class="caja-dibujo"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hoja-pie">🇬🇹 Poqomam Selva Lección 4 • Hoja Descargable PDF • Tamaño Carta 📜</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOJA 7 -->
+                <div class="hoja-wrapper">
+                    <h3>Hoja 7: Posesivos Posteriores - Práctica Guiada</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarPDF('hoja-pdf-7', 'Hoja_7_Posteriores.pdf')">📥 Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja('hoja-pdf-7')">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll">
+                        <div id="hoja-pdf-7" class="hoja-carta">
+                            <div class="hoja-header">
+                                <h1>🗝️ Adjetivos Posesivos Posteriores 🗝️</h1>
+                                <div class="subtitulo">Hoja de Ejercicios #7 - Práctica de Posesión</div>
+                                <div class="hoja-datos">
+                                    <span>Alumno: <span class="linea"></span></span>
+                                    <span>Nota: <span class="linea"></span></span>
+                                </div>
+                            </div>
+                            <div class="hoja-instruccion">
+                                ✍️ Escribe el término posterior correspondiente (reh hen, reh awe, reh, reh ka, reh a-ta) según el Español.
+                            </div>
+                            <div class="hoja-seccion">
+                                <div class="hoja-pregunta">
+                                    <span class="num">1</span><span class="emoji-p">🔑</span>
+                                    <div><strong>mío:</strong> <span class="poq">reh _________</span></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">2</span><span class="emoji-p">🔐</span>
+                                    <div><strong>tuyo:</strong> <span class="poq">reh _________</span></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">3</span><span class="emoji-p">🗝️</span>
+                                    <div><strong>suyo:</strong> <span class="poq">________</span></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">4</span><span class="emoji-p">💼</span>
+                                    <div><strong>nuestro/a:</strong> <span class="poq">reh _________</span></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">5</span><span class="emoji-p">👨‍👩‍👧</span>
+                                    <div><strong>vuestro (ustedes):</strong> <span class="poq">reh _________</span></div>
+                                </div>
+                            </div>
+                            <div class="hoja-pie">🇬🇹 Poqomam Selva Lección 4 • Hoja Descargable PDF • Tamaño Carta 📜</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOJA 8 -->
+                <div class="hoja-wrapper">
+                    <h3>Hoja 8: Frases Mágicas - Construcción de Oraciones</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarPDF('hoja-pdf-8', 'Hoja_8_Frases.pdf')">📥 Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja('hoja-pdf-8')">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll">
+                        <div id="hoja-pdf-8" class="hoja-carta">
+                            <div class="hoja-header">
+                                <h1>🍍 Construyendo Frases Mágicas 🎩</h1>
+                                <div class="subtitulo">Hoja de Ejercicios #8 - Posesivo + Adjetivo + Sustantivo</div>
+                                <div class="hoja-datos">
+                                    <span>Nombre: <span class="linea"></span></span>
+                                    <span>Fecha: <span class="linea"></span></span>
+                                </div>
+                            </div>
+                            <div class="hoja-instruccion">
+                                🧩 Completa la frase en Poqomam rellenando la palabra faltante en el espacio en blanco.
+                            </div>
+                            <div class="hoja-seccion">
+                                <div class="hoja-pregunta">
+                                    <span class="num">1</span><span class="emoji-p">📖</span>
+                                    <div>mío (mi libro pequeño): <strong>reh hen nu ________ juuj</strong></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">2</span><span class="emoji-p">💧</span>
+                                    <div>tuyo (tu agua blanca): <strong>reh awe a ________ haa'</strong></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">3</span><span class="emoji-p">🌳</span>
+                                    <div>suyo (su árbol alto): <strong>reh ru ________ chee'</strong></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">4</span><span class="emoji-p">🌸</span>
+                                    <div>nuestro (nuestra flor bonita): <strong>reh ka ________ istz'ob'</strong></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">5</span><span class="emoji-p">🌬️</span>
+                                    <div>vuestro (vuestra aire blanco): <strong>reh a-ta saq ________</strong></div>
+                                </div>
+                            </div>
+                            <div class="hoja-pie">🇬🇹 Poqomam Selva Lección 4 • Hoja Descargable PDF • Tamaño Carta 📜</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOJA 9 -->
+                <div class="hoja-wrapper">
+                    <h3>Hoja 9: Ordenar Palabras - Rompecabezas Gramatical</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarPDF('hoja-pdf-9', 'Hoja_9_Ordenar.pdf')">📥 Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja('hoja-pdf-9')">🖨️️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll">
+                        <div id="hoja-pdf-9" class="hoja-carta">
+                            <div class="hoja-header">
+                                <h1>🧩 Rompecabezas Poqomam 🧩</h1>
+                                <div class="subtitulo">Hoja de Ejercicios #9 - Ordenar Palabras</div>
+                                <div class="hoja-datos">
+                                    <span>Estudiante: <span class="linea"></span></span>
+                                    <span>Punteo: <span class="linea"></span></span>
+                                </div>
+                            </div>
+                            <div class="hoja-instruccion">
+                                🔀 Reordena las palabras desordenadas para formar la frase correcta en Poqomam.
+                            </div>
+                            <div class="hoja-seccion">
+                                <div class="hoja-pregunta">
+                                    <span class="num">1</span><span class="emoji-p">🏠</span>
+                                    <div>Desordenado: <strong>paat / nu / nem</strong></div>
+                                    <div style="width:100%;"><div class="hoja-linea"></div></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">2</span><span class="emoji-p">🐶</span>
+                                    <div>Desordenado: <strong>tz'e' / moox / a</strong></div>
+                                    <div style="width:100%;"><div class="hoja-linea"></div></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">3</span><span class="emoji-p">🐱</span>
+                                    <div>Desordenado: <strong>saq / ru / miix</strong></div>
+                                    <div style="width:100%;"><div class="hoja-linea"></div></div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">4</span><span class="emoji-p">🪑</span>
+                                    <div>Desordenado: <strong>mes / ka / q'aan</strong></div>
+                                    <div style="width:100%;"><div class="hoja-linea"></div></div>
+                                </div>
+                            </div>
+                            <div class="hoja-pie">🇬🇹 Poqomam Selva Lección 4 • Hoja Descargable PDF • Tamaño Carta 📜</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOJA 10 -->
+                <div class="hoja-wrapper">
+                    <h3>Hoja 10: Repaso General - Examen Diagnóstico</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarPDF('hoja-pdf-10', 'Hoja_10_RepasoGeneral.pdf')">📥 Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja('hoja-pdf-10')">🖨️️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll">
+                        <div id="hoja-pdf-10" class="hoja-carta">
+                            <div class="hoja-header">
+                                <h1>🏆 Gran Repaso Poqomam 🏆</h1>
+                                <div class="subtitulo">Hoja de Ejercicios #10 - Evaluación de Cierre</div>
+                                <div class="hoja-datos">
+                                    <span>Nombre: <span class="linea"></span></span>
+                                    <span>Calificación: <span class="linea"></span></span>
+                                </div>
+                            </div>
+                            <div class="hoja-instruccion">
+                                🌟 Responde brevemente cada pregunta para demostrar todo lo aprendido en la Lección 4.
+                            </div>
+                            <div class="hoja-seccion">
+                                <div class="hoja-pregunta">
+                                    <span class="num">1</span>
+                                    <div>¿Qué significa la palabra <strong>"imol"</strong>? ____________________</div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">2</span>
+                                    <div>¿Cómo se dice <strong>"tu aguacate"</strong> en Poqomam? ____________________</div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">3</span>
+                                    <div>Escribe la palabra Poqomam para <strong>"mío"</strong>: ____________________</div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">4</span>
+                                    <div>Escribe la palabra Poqomam para <strong>"tuyo"</strong>: ____________________</div>
+                                </div>
+                                <div class="hoja-pregunta">
+                                    <span class="num">5</span>
+                                    <div>¿Se pueden usar los posesivos de consonantes con vocales? (Sí/No): _____</div>
+                                </div>
+                            </div>
+                            <div class="hoja-pie">🇬🇹 Poqomam Selva Lección 4 • Hoja Descargable PDF • Tamaño Carta 📜</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="btn-action danger" style="margin-top:20px;" onclick="cerrarModal('modalPDFs')">✖️ Cerrar Hojas PDF</button>
+        </div>
+    </div>
+
+    <script>
+        let alumno = "";
+
+        function hablar(texto) {
+            if (!window.speechSynthesis) return;
+            window.speechSynthesis.cancel();
+            const v = new SpeechSynthesisUtterance(texto);
+            v.lang = 'es-GT';
+            v.rate = 0.8;
+            window.speechSynthesis.speak(v);
+        }
+
+        const leafEmojis = ['🍃', '🌿', '🍀', '🌸', '🌺', '🌻', '🦋', '🐝', '🍂', '🌼'];
+        let lastTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTime < 90) return;
+            lastTime = now;
+            const p = document.createElement('div');
+            p.className = 'leaf-particle';
+            p.textContent = leafEmojis[Math.floor(Math.random() * leafEmojis.length)];
+            p.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+            p.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+            p.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1200);
+        });
+        function crearMariposas() {
+            const bg = document.querySelector('.jungle-bg');
+            const bichos = ['🦋', '🐝', '🐞', '🦗'];
+            for (let i = 0; i < 5; i++) {
+                const b = document.createElement('div');
+                b.className = 'butterfly';
+                b.textContent = bichos[Math.floor(Math.random() * bichos.length)];
+                b.style.top = (Math.random() * 80 + 10) + '%';
+                b.style.left = '-50px';
+                b.style.animationDuration = (Math.random() * 20 + 20) + 's';
+                b.style.animationDelay = (Math.random() * 15) + 's';
+                bg.appendChild(b);
+            }
+        }
+        crearMariposas();
+        function crearHojasCayendo() {
+            const bg = document.querySelector('.jungle-bg');
+            const hojas = ['🍃', '🌿', '🍂', '🌸'];
+            for (let i = 0; i < 12; i++) {
+                const h = document.createElement('div');
+                h.className = 'falling-leaf';
+                h.textContent = hojas[Math.floor(Math.random() * hojas.length)];
+                h.style.left = Math.random() * 100 + '%';
+                h.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                h.style.animationDelay = (Math.random() * 10) + 's';
+                h.style.fontSize = (Math.random() * 15 + 20) + 'px';
+                bg.appendChild(h);
+            }
+        }
+        crearHojasCayendo();
+        function crearRocio() {
+            const bg = document.querySelector('.jungle-bg');
+            for (let i = 0; i < 20; i++) {
+                const d = document.createElement('div');
+                d.className = 'dew';
+                d.style.left = Math.random() * 100 + '%';
+                d.style.top = Math.random() * 100 + '%';
+                d.style.animationDelay = (Math.random() * 3) + 's';
+                d.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                bg.appendChild(d);
+            }
+        }
+        crearRocio();
+        function abrirModal(id) { document.getElementById(id).style.display = 'flex'; confetti({ particleCount: 50, spread: 70, origin: { y: 0.3 }, colors: ['#22c55e', '#fde047', '#f472b6', '#a855f7', '#f97316'] }); }
+        function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
+        function abrirModalPDFs() { abrirModal('modalPDFs'); }
+        function lanzarConfeti() { confetti({ particleCount: 130, spread: 95, origin: { y: 0.6 }, colors: ['#22c55e', '#fde047', '#f472b6', '#a855f7', '#f97316', '#38bdf8'] }); }
+        function iniciarQuiz() {
+            const val = document.getElementById('txtNombre').value;
+            if(!val.trim()) { alert('⚠️ ¡Por favor escribe tu nombre! ✏️'); return; }
+            alumno = val;
+            document.getElementById('lblEstudiante').innerText = alumno;
+            cerrarModal('mNombre');
+            abrirModal('mQuiz');
+            lanzarConfeti();
+        }
+        async function guardar() {
+            const respuestas = { p1: "nu imol", p2: "a k'um", p3: "ru ajn", p4: "ka ajkaj", p5: "reh hen", p6: "reh awe", p7: "reh", p8: "reh ka", p9: "reh a-ta", p10: "si" };
+            let aciertos = 0, resueltas = 0;
+            for(let i=1; i<=10; i++) {
+                const sel = document.getElementById(`p${i}`).value;
+                if(sel !== "") resueltas++;
+                if(sel === respuestas[`p${i}`]) aciertos++;
+            }
+            const punteo = Math.round((aciertos / 10) * 100);
+            try {
+                const res = await fetch('/api/ejemplodeposesivos', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ nombre: alumno, punteoTotal: punteo, preguntasResueltas: resueltas })
+                });
+                if(res.ok) {
+                    lanzarConfeti();
+                    setTimeout(() => { confetti({ particleCount: 250, spread: 150, origin: { y: 0.5 } }); }, 300);
+                    setTimeout(() => {
+                        alert(`🎉✨ ¡¡EXCELENTE ${alumno.toUpperCase()}!! 🏆\n\n⭐ Tu Punteo final fue: ${punteo}/100\n✅ Acertaste ${aciertos} de 10 preguntas. 🎯`);
+                        window.location.reload();
+                    }, 800);
+                } else { alert('⚠️ Error al guardar en la base de datos.'); }
+            } catch(e) { console.error(e); alert('📡 Ocurrió un problema de conexión.'); }
+        }
+
+        /* FUNCIONES DE DESCARGA E IMPRESIÓN PDF */
+        function descargarPDF(elemId, nombreArchivo) {
+            const elemento = document.getElementById(elemId);
+            const opt = {
+                margin:       0,
+                filename:     nombreArchivo,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'cm', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(elemento).save();
+        }
+
+        function imprimirHoja(elemId) {
+            const contenido = document.getElementById(elemId).outerHTML;
+            const ventana = window.open('', '_blank', 'width=800,height=900');
+            ventana.document.write(`
+                <html>
+                <head>
+                    <title>Imprimir Hoja de Ejercicio</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+                    <style>
+                        body { margin: 0; padding: 0; background: #fff; }
+                        @page { size: letter portrait; margin: 0; }
+                        ${document.querySelector('style').innerHTML}
+                        .hoja-carta { width: 100% !important; min-height: 100vh !important; border-radius: 0 !important; }
+                    </style>
+                </head>
+                <body>
+                    ${contenido}
+                    <script>
+                        window.onload = function() { window.print(); window.close(); }
+                    <\/script>
+                </body>
+                </html>
+            `);
+            ventana.document.close();
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-action') || e.target.closest('.fruit-card') || e.target.closest('.monkey-mascot') || e.target.closest('.btn-audio') || e.target.closest('.btn-pdf') || e.target.closest('.btn-print')) return;
+            confetti({ particleCount: 15, spread: 40, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }, colors: ['#22c55e', '#fde047', '#f472b6'] });
+        });
+    </script>
+</body>
+</html>

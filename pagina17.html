@@ -1,0 +1,1343 @@
+﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏛️ Mundo Maya Poqomam - Conversaciones 🗣️✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Pacifico&family=Baloo+2:wght@600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --maya-terracota: #b45309;
+            --maya-terracota-dark: #7c2d12;
+            --maya-terracota-light: #fed7aa;
+            --maya-jade: #047857;
+            --maya-jade-dark: #064e3b;
+            --maya-jade-light: #a7f3d0;
+            --maya-turquesa: #0891b2;
+            --maya-turquesa-dark: #155e75;
+            --maya-turquesa-light: #a5f3fc;
+            --maya-maiz: #eab308;
+            --maya-maiz-dark: #a16207;
+            --maya-maiz-light: #fef08a;
+            --maya-rojo: #dc2626;
+            --maya-rojo-dark: #991b1b;
+            --maya-rojo-light: #fecaca;
+            --maya-crema: #fef9e7;
+            --maya-piedra: #78716c;
+            --maya-piedra-dark: #44403c;
+            --maya-piedra-light: #d6d3d1;
+            --text-dark: #1c1917;
+            --text-medium: #44403c;
+            --text-light: #78716c;
+            --border-soft: #e7e5e4;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { overflow-x: hidden; }
+
+        body {
+            font-family: 'Poppins', 'Baloo 2', sans-serif;
+            background: linear-gradient(180deg, #fef3c7 0%, #fed7aa 25%, #fde68a 50%, #d9f99d 75%, #bbf7d0 100%);
+            background-size: 100% 400%;
+            animation: skyChange 15s ease infinite;
+            min-height: 100vh;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        @keyframes skyChange { 0%, 100% { background-position: 0% 0%; } 50% { background-position: 0% 100%; } }
+
+        .maya-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+
+        .maya-sun { position: absolute; top: 3%; right: 5%; font-size: 6rem; animation: sunSpin 30s infinite linear; filter: drop-shadow(0 0 40px #fbbf24); }
+        @keyframes sunSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .pyramid { position: absolute; bottom: 0; font-size: 12rem; opacity: 0.15; }
+        .pyramid-1 { left: -30px; font-size: 14rem; }
+        .pyramid-2 { right: -30px; font-size: 10rem; }
+
+        .maya-particle { position: fixed; pointer-events: none; font-size: 1.6rem; z-index: 9999; animation: particleFly 1.3s forwards ease-out; }
+        @keyframes particleFly { 0% { opacity: 1; transform: scale(1) rotate(0deg); } 100% { opacity: 0; transform: scale(0.2) translateY(-80px) rotate(360deg); } }
+
+        .container { width: 100%; max-width: 850px; z-index: 5; display: flex; flex-direction: column; gap: 30px; align-items: center; padding-top: 20px; }
+
+        .header {
+            position: relative;
+            background: linear-gradient(135deg, #b45309 0%, #7c2d12 50%, #064e3b 100%);
+            border: 6px solid var(--maya-maiz);
+            border-radius: 20px;
+            padding: 35px 45px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(124, 45, 18, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .header-content h1 { font-family: 'Bungee', cursive; font-size: clamp(1.2rem, 3vw, 1.9rem); color: var(--maya-maiz-light); text-shadow: 2px 2px 0 #000; }
+        .header-content p { font-family: 'Pacifico', cursive; font-size: 1.1rem; color: var(--maya-maiz); margin-top: 10px; }
+
+        .header-mascot { font-size: 5rem; cursor: pointer; animation: mascotBounce 3s infinite ease-in-out; }
+        .header-mascot:hover { transform: scale(1.25) rotate(-12deg); }
+        @keyframes mascotBounce { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-12px) rotate(5deg); } }
+
+        .menu-grid { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 700px; }
+
+        .menu-card {
+            background: var(--maya-crema);
+            border-radius: 20px;
+            padding: 25px 30px;
+            cursor: pointer;
+            transition: all 0.35s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 4px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .menu-card:hover { transform: translateY(-8px) scale(1.02); }
+        .menu-card.card-1 { border-color: var(--maya-terracota-light); }
+        .menu-card.card-2 { border-color: var(--maya-jade-light); }
+        .menu-card.card-3 { border-color: var(--maya-turquesa-light); }
+        .menu-card.card-4 { border-color: var(--maya-maiz-light); }
+        .menu-card.card-5 { border-color: var(--maya-rojo-light); }
+
+        .menu-icon { font-size: 3.2rem; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.8); border-radius: 20px; border: 3px solid var(--border-soft); flex-shrink: 0; }
+        .menu-card h3 { font-family: 'Baloo 2', sans-serif; font-size: 1.5rem; margin-bottom: 6px; }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(28, 25, 23, 0.85); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+
+        .modal-content { background: var(--maya-crema); border-radius: 25px; padding: 45px 30px; width: 95%; max-width: 850px; max-height: 92vh; overflow-y: auto; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3); border: 4px solid var(--maya-maiz); position: relative; }
+
+        .close-btn { position: absolute; top: 20px; right: 20px; background: var(--maya-rojo); border: 3px solid var(--maya-maiz); color: #fff; font-size: 1.3rem; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; z-index: 5; font-weight: 800; }
+
+        .modal-title { font-family: 'Baloo 2', sans-serif; font-size: clamp(1.3rem, 3vw, 1.8rem); text-align: center; margin-bottom: 25px; padding: 15px 25px; background: linear-gradient(135deg, var(--maya-terracota), var(--maya-maiz-dark)); color: #fff; border-radius: 20px; border: 3px solid var(--maya-maiz); }
+
+        .btn-main { width: 100%; background: linear-gradient(135deg, var(--maya-terracota), var(--maya-maiz-dark)); color: #fff; border: 3px solid var(--maya-maiz); border-radius: 18px; padding: 15px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.1rem; cursor: pointer; margin-top: 15px; }
+        .btn-main:hover { transform: translateY(-3px); }
+
+        .custom-input { width: 100%; padding: 15px; border-radius: 15px; border: 3px solid var(--maya-terracota-light); font-size: 1rem; margin-top: 10px; text-align: center; font-weight: 700; outline: none; }
+
+        .question-box { background: #fff; padding: 20px 22px 20px 70px; border-radius: 15px; margin-bottom: 15px; border: 3px solid var(--maya-maiz); position: relative; }
+        .question-box::before { content: "🐆"; position: absolute; top: 50%; left: 15px; transform: translateY(-50%); width: 45px; height: 45px; background: linear-gradient(135deg, var(--maya-terracota), var(--maya-maiz-dark)); color: #fff; border: 3px solid var(--maya-maiz); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+        .question-box p { font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+
+        /* ============================================================ */
+        /* 🌴 HOJAS DE EJERCICIOS PDF - ESTILO SELVA MAYA / RUINAS      */
+        /* ============================================================ */
+        .modal-pdf-container { max-width: 95% !important; background: #064e3b !important; border-color: #eab308 !important; }
+        .hojas-lista { display: flex; flex-direction: column; gap: 24px; }
+        .hoja-wrapper {
+            background: linear-gradient(180deg, #047857, #064e3b);
+            border: 5px solid #eab308;
+            border-radius: 15px;
+            padding: 18px;
+            box-shadow: 0 0 0 4px #a16207, 0 0 0 8px #064e3b, 0 15px 30px rgba(0,0,0,0.6);
+            position: relative;
+        }
+        .hoja-wrapper::before { content: "🐆 🌴 🏛️ 🦜 🔥"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #064e3b; padding: 0 12px; color: #eab308; font-size: 14px; letter-spacing: 6px; }
+        .hoja-wrapper h3 {
+            font-family: 'Bungee', cursive;
+            font-size: 20px;
+            color: #fef08a;
+            margin-bottom: 14px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #000, 0 0 15px rgba(234, 179, 8, 0.6);
+        }
+        .hoja-acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+        .btn-pdf, .btn-print {
+            padding: 10px 20px; border: 3px solid #eab308;
+            border-radius: 10px; font-weight: 900; font-size: 13px;
+            cursor: pointer; transition: .2s ease;
+            font-family: 'Bungee', cursive;
+            letter-spacing: 2px;
+        }
+        .btn-pdf { background: linear-gradient(180deg, #dc2626, #991b1b); color: #fef08a; }
+        .btn-print { background: linear-gradient(180deg, #047857, #064e3b); color: #fff; }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(234, 179, 8, 0.5); }
+        .hoja-scroll { overflow-x: auto; background: #064e3b; border-radius: 10px; padding: 14px; border: 3px solid #a16207; }
+
+        .hoja-carta {
+            width: 21.59cm;
+            height: 27.94cm;
+            max-height: 27.94cm;
+            overflow: hidden;
+            background: #fef9e7;
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(4, 120, 87, 0.12), transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(180, 83, 9, 0.1), transparent 40%),
+                radial-gradient(circle, rgba(120, 113, 108, 0.08) 1px, transparent 1.5px);
+            background-size: 100% 100%, 100% 100%, 20px 20px;
+            color: #1c1917;
+            padding: 0.7cm 0.8cm;
+            margin: 0 auto;
+            font-family: 'Poppins', 'Baloo 2', sans-serif;
+            box-sizing: border-box;
+            border: 6px solid #eab308;
+            outline: 3px solid #a16207;
+            outline-offset: -6px;
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+        .hoja-carta::before {
+            content: "🐆 🌴 🏛️ 🦜 🔥";
+            position: absolute;
+            top: 6px; left: 50%;
+            transform: translateX(-50%);
+            color: #047857;
+            font-size: 14px;
+            letter-spacing: 10px;
+        }
+
+        .hoja-carta .hoja-header {
+            background: linear-gradient(135deg, #b45309, #7c2d12);
+            border: 4px solid #eab308;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            margin-top: 10px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            box-shadow: 0 5px 0 #a16207;
+        }
+        .hoja-carta .hoja-header::before {
+            content: "🏛️ RUINAS MAYAS POQOMAM 🏛️";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #eab308;
+            color: #1c1917;
+            font-family: 'Bungee', cursive;
+            font-size: 10px;
+            letter-spacing: 2px;
+            padding: 3px 12px;
+            border-radius: 4px;
+            border: 2px solid #fff;
+            box-shadow: 0 3px 0 #a16207;
+        }
+        .hoja-carta .hoja-header h1 {
+            font-family: 'Bungee', cursive;
+            font-size: 20px;
+            color: #fef08a;
+            margin: 4px 0 2px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #7c2d12;
+        }
+        .hoja-carta .hoja-header .subtitulo {
+            font-family: 'Pacifico', cursive;
+            font-size: 12px;
+            color: #fef08a;
+            margin-top: 3px;
+        }
+        .hoja-carta .hoja-datos {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            font-size: 11px; color: #fef08a; font-weight: 700;
+            margin-top: 6px; gap: 6px;
+            font-family: 'Baloo 2', sans-serif;
+            border-top: 1px dashed #fef08a;
+            padding-top: 6px;
+        }
+        .hoja-carta .hoja-datos .linea {
+            display: inline-block;
+            border-bottom: 1px solid #fef08a;
+            min-width: 80px;
+            margin-left: 4px;
+            height: 12px;
+        }
+        .hoja-carta .hoja-instruccion {
+            background: linear-gradient(180deg, #fef9e7, #fde68a);
+            border-left: 6px solid #b45309;
+            border-right: 6px solid #b45309;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12px;
+            color: #1c1917;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+            font-family: 'Baloo 2', sans-serif;
+            box-shadow: 0 3px 0 #a16207;
+        }
+        .hoja-carta .hoja-instruccion::before { content: "🐆 "; color: #b45309; }
+        .hoja-carta .hoja-instruccion::after { content: " 🐆"; color: #b45309; }
+
+        .hoja-carta .hoja-seccion { margin-bottom: 10px; flex: 1 1 auto; }
+        .hoja-carta .hoja-seccion h3 {
+            font-family: 'Bungee', cursive;
+            font-size: 13px;
+            color: #fff;
+            background: linear-gradient(135deg, #b45309, #7c2d12);
+            border: 2px solid #eab308;
+            padding: 5px 14px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            box-shadow: 0 3px 0 #a16207;
+        }
+
+        .hoja-carta .hoja-pregunta {
+            font-size: 13px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #eab308;
+            border-left: 6px solid #047857;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-family: 'Baloo 2', sans-serif;
+            box-shadow: 0 3px 0 #a16207;
+        }
+        .hoja-carta .hoja-pregunta .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #eab308, #a16207);
+            color: #1c1917;
+            width: 28px; height: 28px;
+            text-align: center; border-radius: 50%;
+            font-weight: 900; font-size: 13px; flex-shrink: 0;
+            font-family: 'Bungee', cursive;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 0 #7c2d12;
+        }
+        .hoja-carta .hoja-pregunta .emoji-p { font-size: 20px; flex-shrink: 0; }
+        .hoja-carta .hoja-pregunta strong { color: #b45309; font-size: 13px; font-weight: 800; }
+        .hoja-carta .hoja-pregunta .poq {
+            font-family: 'Baloo 2', sans-serif;
+            color: #064e3b;
+            font-size: 14px;
+            font-weight: 800;
+            background: rgba(234, 179, 8, 0.25);
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 2px dashed #eab308;
+        }
+        .hoja-carta .hoja-linea {
+            border-bottom: 2px dotted #047857;
+            height: 22px;
+            margin: 4px 0 4px 32px;
+        }
+
+        /* JAGUAR (traducir) */
+        .jaguar-item {
+            background: linear-gradient(180deg, #fef9e7, #fde68a);
+            border: 3px solid #a16207;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 0 #7c2d12;
+        }
+        .jaguar-item .jaguar-icon { font-size: 28px; flex-shrink: 0; }
+        .jaguar-item .jaguar-info { flex: 1; }
+        .jaguar-item .jaguar-frase {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 15px;
+            color: #064e3b;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .jaguar-item .jaguar-linea {
+            border-bottom: 2px dotted #b45309;
+            height: 20px;
+        }
+
+        /* SENDERO (ordenar) */
+        .sendero-item {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #a16207;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #e0cfa4;
+        }
+        .sendero-item .sendero-titulo {
+            font-family: 'Bungee', cursive;
+            font-size: 12px;
+            color: #fff;
+            background: linear-gradient(135deg, #047857, #064e3b);
+            padding: 3px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 6px;
+            border: 2px solid #eab308;
+        }
+        .sendero-item .sendero-esp {
+            font-family: 'Pacifico', cursive;
+            font-size: 13px;
+            color: #b45309;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .sendero-item .sendero-piezas {
+            background: #fef9e7;
+            border: 2px dashed #b45309;
+            border-radius: 8px;
+            padding: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 6px;
+        }
+        .sendero-item .sendero-piezas span {
+            background: linear-gradient(180deg, #eab308, #a16207);
+            color: #1c1917;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #7c2d12;
+        }
+        .sendero-item .sendero-linea {
+            border-bottom: 2px dotted #b45309;
+            height: 22px;
+        }
+
+        /* PIEDRA TALLADA (unir) */
+        .piedra-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+        }
+        .piedra-col { display: flex; flex-direction: column; gap: 6px; }
+        .piedra-item {
+            background: linear-gradient(180deg, #fef9e7, #fde68a);
+            border: 2px solid #a16207;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            color: #064e3b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 0 #e0cfa4;
+        }
+        .piedra-item .num-p {
+            background: linear-gradient(135deg, #eab308, #a16207);
+            color: #1c1917;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            flex-shrink: 0;
+            font-family: 'Bungee', cursive;
+            border: 2px solid #fff;
+        }
+        .piedra-item.destino {
+            background: linear-gradient(135deg, #047857, #064e3b);
+            color: #fef08a;
+        }
+        .piedra-item.destino .num-p { background: #eab308; color: #1c1917; }
+
+        /* TUCÁN (elegir) */
+        .tucan-item {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #a16207;
+            border-left: 6px solid #047857;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #e0cfa4;
+        }
+        .tucan-item .tucan-pregunta {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 13px;
+            color: #1c1917;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .tucan-item .tucan-opciones {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+        .tucan-item .tucan-opciones span {
+            background: linear-gradient(180deg, #eab308, #a16207);
+            color: #1c1917;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #7c2d12;
+        }
+        .tucan-item .tucan-linea {
+            border-bottom: 2px dotted #b45309;
+            height: 22px;
+        }
+
+        /* TEMPLO (completar) */
+        .templo-item {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #a16207;
+            border-left: 6px solid #047857;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #e0cfa4;
+        }
+        .templo-item .templo-frase {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 13px;
+            color: #1c1917;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .templo-item .templo-pista {
+            font-family: 'Pacifico', cursive;
+            font-size: 11px;
+            color: #b45309;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .templo-item .templo-linea {
+            border-bottom: 2px dotted #b45309;
+            height: 22px;
+        }
+
+        /* HERBARIO (clasificar) */
+        .herbario-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .herbario-item {
+            background: linear-gradient(180deg, #fef9e7, #fde68a);
+            border: 3px solid #a16207;
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+            box-shadow: 0 4px 0 #7c2d12;
+        }
+        .herbario-item .herbario-titulo {
+            font-family: 'Bungee', cursive;
+            font-size: 12px;
+            color: #fff;
+            background: linear-gradient(135deg, #047857, #064e3b);
+            padding: 3px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 6px;
+            border: 2px solid #eab308;
+        }
+        .herbario-item .herbario-caja {
+            background: #fff;
+            border: 2px dashed #b45309;
+            border-radius: 6px;
+            min-height: 40px;
+            padding: 4px;
+        }
+        .herbario-banco {
+            background: #fef9e7;
+            border: 2px dashed #b45309;
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .herbario-banco strong {
+            font-family: 'Bungee', cursive;
+            font-size: 12px;
+            color: #b45309;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .herbario-banco span {
+            display: inline-block;
+            background: linear-gradient(180deg, #eab308, #a16207);
+            color: #1c1917;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            margin: 2px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #7c2d12;
+        }
+
+        /* FOGATA (escribir pregunta) */
+        .fogata-item {
+            background: linear-gradient(180deg, #fef9e7, #fde68a);
+            border: 2px solid #a16207;
+            border-left: 6px solid #dc2626;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #e0cfa4;
+        }
+        .fogata-item .fogata-respuesta {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 13px;
+            color: #064e3b;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        .fogata-item .fogata-pista {
+            font-family: 'Pacifico', cursive;
+            font-size: 11px;
+            color: #b45309;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .fogata-item .fogata-linea {
+            border-bottom: 2px dotted #b45309;
+            height: 22px;
+        }
+
+        /* QUETZAL (inventar diálogo) */
+        .quetzal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .quetzal-item {
+            background: linear-gradient(180deg, #fef9e7, #fde68a);
+            border: 3px solid #a16207;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 4px 0 #7c2d12;
+        }
+        .quetzal-item .quetzal-titulo {
+            font-family: 'Bungee', cursive;
+            font-size: 12px;
+            color: #b45309;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .quetzal-item .quetzal-marco {
+            background: #fff;
+            border: 2px dashed #b45309;
+            border-radius: 6px;
+            height: 70px;
+            margin-bottom: 6px;
+            position: relative;
+        }
+        .quetzal-item .quetzal-marco::before {
+            content: "🦜";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 28px;
+            opacity: 0.3;
+        }
+        .quetzal-item .quetzal-linea {
+            border-bottom: 2px dotted #b45309;
+            height: 20px;
+            margin-bottom: 4px;
+        }
+
+        /* ESCALINATA (apilar) */
+        .escalinata-item {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #a16207;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 0 #e0cfa4;
+        }
+        .escalinata-item .escalinata-titulo {
+            font-family: 'Bungee', cursive;
+            font-size: 12px;
+            color: #b45309;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .escalinata-item .escalinata-peldano {
+            background: linear-gradient(180deg, #fef9e7, #fde68a);
+            border: 2px solid #a16207;
+            border-radius: 6px;
+            padding: 4px 10px;
+            margin-bottom: 4px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            color: #1c1917;
+            font-weight: 700;
+        }
+        .escalinata-item .escalinata-linea {
+            border-bottom: 2px dotted #b45309;
+            height: 20px;
+            margin-bottom: 4px;
+        }
+
+        /* MARATÓN */
+        .maraton-selva {
+            background: rgba(255,255,255,0.7);
+            border: 2px solid #a16207;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 0 #e0cfa4;
+        }
+        .maraton-selva .titulo-mar {
+            font-family: 'Bungee', cursive;
+            font-size: 13px;
+            color: #b45309;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 6px;
+            border-bottom: 2px dashed #a16207;
+            padding-bottom: 4px;
+        }
+        .maraton-selva .pregunta-mar {
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            color: #1c1917;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .maraton-selva .linea-mar {
+            border-bottom: 2px dotted #b45309;
+            height: 22px;
+            margin-bottom: 4px;
+        }
+        .maraton-selva .opciones-mar {
+            background: #fef9e7;
+            border: 2px dashed #b45309;
+            border-radius: 8px;
+            padding: 6px;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .maraton-selva .opciones-mar span {
+            display: inline-block;
+            background: linear-gradient(180deg, #eab308, #a16207);
+            color: #1c1917;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            padding: 3px 10px;
+            margin: 2px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #7c2d12;
+        }
+        .maraton-selva table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 4px;
+        }
+        .maraton-selva table td {
+            background: #fef9e7;
+            border: 2px solid #a16207;
+            padding: 5px 8px;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 12px;
+            color: #1c1917;
+            border-radius: 6px;
+        }
+        .maraton-selva table td.titulo-td {
+            background: linear-gradient(135deg, #b45309, #7c2d12);
+            color: #fef08a;
+            font-family: 'Bungee', cursive;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .hoja-carta .hoja-pie {
+            margin-top: 8px;
+            border-top: 2px double #a16207;
+            padding-top: 5px;
+            font-size: 10px;
+            color: #b45309;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'Bungee', cursive;
+            letter-spacing: 2px;
+        }
+        .hoja-carta .hoja-pie::before { content: "🏛️ "; color: #047857; }
+        .hoja-carta .hoja-pie::after { content: " 🐆"; color: #047857; }
+
+        @media (max-width: 600px) {
+            .header-content h1 { font-size: 1rem; }
+            .header-mascot { font-size: 3.5rem; }
+            .menu-card { padding: 18px 20px; gap: 15px; }
+            .menu-icon { font-size: 2.5rem; width: 60px; height: 60px; }
+            .menu-card h3 { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 20px; right: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 10px 18px; text-decoration: none; border-radius: 12px; font-weight: 800; font-size: 0.85rem; border: 2px solid white;">
+        ⬅️ MENÚ PRINCIPAL 🏠
+    </a>
+
+    <div class="maya-bg">
+        <div class="maya-sun">☀️</div>
+        <div class="pyramid pyramid-1">🏛️</div>
+        <div class="pyramid pyramid-2">🏛️</div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🏛️ CONVERSACIONES EN POQOMAM 🗣️💬</h1>
+                <p>✨ Mundo Maya · Lección 17 🌟</p>
+            </div>
+            <div class="header-mascot" onclick="lanzarConfeti()">🐆</div>
+        </header>
+
+        <div class="menu-grid">
+            <div class="menu-card card-1" onclick="abrirModal('mFrases')">
+                <div class="menu-icon">🗣️</div>
+                <div>
+                    <h3 style="color: var(--maya-terracota-dark);">20 FRASES PRÁCTICAS 📜</h3>
+                    <p>Especial de frases completas Español → Poqomam 📖✨</p>
+                </div>
+            </div>
+            <div class="menu-card card-2" onclick="abrirModal('mConcepto')">
+                <div class="menu-icon">📖</div>
+                <div>
+                    <h3 style="color: var(--maya-jade-dark);">INSTRUCCIONES 🎯</h3>
+                    <p>Cómo usar la lección 🚀📚</p>
+                </div>
+            </div>
+            <div class="menu-card card-3" onclick="abrirModal('mSabias')">
+                <div class="menu-icon">🦉</div>
+                <div>
+                    <h3 style="color: var(--maya-turquesa-dark);">¿SABÍAS QUE...? 💡</h3>
+                    <p>Dato curioso sobre preguntas 🇬🇹✨</p>
+                </div>
+            </div>
+            <div class="menu-card card-4" onclick="abrirModal('mNombre')">
+                <div class="menu-icon">🏆</div>
+                <div>
+                    <h3 style="color: var(--maya-maiz-dark);">EVALUACIÓN 🎮</h3>
+                    <p>10 preguntas · ¡Demuestra! ⭐</p>
+                </div>
+            </div>
+            <div class="menu-card card-5" onclick="abrirModalPDFs()">
+                <div class="menu-icon">🌴</div>
+                <div>
+                    <h3 style="color: var(--maya-rojo-dark);">HOJAS DE LA SELVA 🌿</h3>
+                    <p>🖨️ 10 hojas PDF tamaño carta ✨</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mFrases" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mFrases')">&times;</button>
+            <div class="modal-title">📜 20 Frases de Conversación 🗣️✨</div>
+            <div style="text-align: center;"><span style="font-size:3rem;">🗣️💬🏛️</span></div>
+            <button class="btn-main" onclick="cerrarModal('mFrases')">¡Entendido! 👍📜</button>
+        </div>
+    </div>
+
+    <div id="mConcepto" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mConcepto')">&times;</button>
+            <div class="modal-title">📖 Instrucciones 🚀</div>
+            <div style="text-align: center;"><span style="font-size:3rem;">📖🔗🎯</span></div>
+            <button class="btn-main" onclick="cerrarModal('mConcepto')">¡Entendido! 🚀</button>
+        </div>
+    </div>
+
+    <div id="mSabias" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mSabias')">&times;</button>
+            <div class="modal-title">🦉 ¿Sabías que...? 💡</div>
+            <div style="text-align: center;"><span style="font-size:3rem;">🦉🇬🇹📜</span></div>
+            <button class="btn-main" onclick="cerrarModal('mSabias')">¡Genial! 🎉</button>
+        </div>
+    </div>
+
+    <div id="mNombre" class="modal-overlay">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="close-btn" onclick="cerrarModal('mNombre')">&times;</button>
+            <div class="modal-title">🏛️ Registro ✏️</div>
+            <p style="text-align: center; font-weight: 600; margin-bottom: 10px;">Ingresa tu nombre:</p>
+            <input type="text" id="txtNombre" class="custom-input" placeholder="Tu nombre completo..." maxlength="50">
+            <button class="btn-main" onclick="iniciarQuiz()">Comenzar Test 🚀</button>
+        </div>
+    </div>
+
+    <div id="mQuiz" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="cerrarModal('mQuiz')">&times;</button>
+            <div class="modal-title">🏛️ Test de Conversación 🎯</div>
+            <div class="question-box"><p>1️⃣ ¿Cómo se dice "¿Cómo estás?" en Poqomam?</p><select id="p1" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">qayo' n qe wilkat</option><option value="no">anyo' hat awe</option></select></div>
+            <div class="question-box"><p>2️⃣ ¿Cuál es la traducción de "¿Dónde está el mercado?"</p><select id="p2" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">ahyo' wile ma' k'ay'al</option><option value="no">qaj'um naje b'ahol</option></select></div>
+            <div class="question-box"><p>3️⃣ Traduce "¿Cómo te llamas?":</p><select id="p3" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">qayo' a b'e</option><option value="no">jaruj n ru chale a tuut</option></select></div>
+            <div class="question-box"><p>4️⃣ ¿Cómo se dice "¿Quién eres?" en Poqomam?</p><select id="p4" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">anyo' hat awe</option><option value="no">qayo' n qe wilkat</option></select></div>
+            <div class="question-box"><p>5️⃣ ¿Qué significa "jaruj n ru chale a tuut"?</p><select id="p5" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">¿Cuándo vendrá tu mamá?</option><option value="no">¿Dónde se quedará tu hermano?</option></select></div>
+            <div class="question-box"><p>6️⃣ Traduce "¿Hasta dónde iremos?":</p><select id="p6" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">ku ahyo' n koje</option><option value="no">qaj'um nawam na ke pam nu paat</option></select></div>
+            <div class="question-box"><p>7️⃣ ¿Cómo se dice "¿Cuánto cuesta el güisquil?"?</p><select id="p7" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">jarob' tzaq ma' k'iix</option><option value="no">jarob' xa taj m'a ch'eet</option></select></div>
+            <div class="question-box"><p>8️⃣ ¿Qué significa el conector "ku" al inicio?</p><select id="p8" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">Hasta</option><option value="no">Por qué</option></select></div>
+            <div class="question-box"><p>9️⃣ ¿Qué expresa "qamaj"?</p><select id="p9" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">¿Para qué?</option><option value="no">¿Cuándo?</option></select></div>
+            <div class="question-box"><p>🔟 ¿Cómo se traduce "¿Cuándo pondrán el agua?"</p><select id="p10" class="custom-input"><option value="">-- Selecciona --</option><option value="ok">jaruj n ki qajam i jab'</option><option value="no">ku ahyo' na wam naje</option></select></div>
+            <button class="btn-main" onclick="guardar()">🏆 ENVIAR RESPUESTAS ✨</button>
+        </div>
+    </div>
+
+    <!-- MODAL HOJAS DE LA SELVA PDF -->
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-content modal-pdf-container">
+            <button class="close-btn" onclick="cerrarModal('modalPDFs')">&times;</button>
+            <div class="modal-title" style="color: #fef08a;">🌴 Hojas de la Selva Maya 🐆</div>
+            <p style="font-size: 1.15rem; color: #fef08a; font-weight: 700; margin-bottom: 20px; text-align: center; font-family: 'Baloo 2', sans-serif;">
+                📚 10 hojas con actividades <strong>NUEVAS</strong> con estilo de <strong>selva maya / ruinas arqueológicas</strong>.<br>
+                ✏️ Cada hoja se descarga e imprime en <strong>UNA SOLA página carta</strong>.
+            </p>
+            <div class="hojas-lista" id="hojasLista"></div>
+            <button class="btn-main" style="margin-top:20px;" onclick="cerrarModal('modalPDFs')">✖ CERRAR</button>
+        </div>
+    </div>
+
+    <script>
+        const mayaColors = ['#b45309', '#047857', '#0891b2', '#eab308', '#dc2626'];
+        const mayaEmojis = ['🐆', '🏛️', '☀️', '📜', '🗣️', '💬', '🇬🇹', '✨', '🌟', '💡'];
+        let lastTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTime < 90) return;
+            lastTime = now;
+            const p = document.createElement('div');
+            p.className = 'maya-particle';
+            p.textContent = mayaEmojis[Math.floor(Math.random() * mayaEmojis.length)];
+            p.style.left = (e.clientX + (Math.random() * 20 - 10)) + 'px';
+            p.style.top = (e.clientY + (Math.random() * 20 - 10)) + 'px';
+            p.style.fontSize = (Math.random() * 12 + 14) + 'px';
+            p.style.color = mayaColors[Math.floor(Math.random() * mayaColors.length)];
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1300);
+        });
+        function abrirModal(id) { document.getElementById(id).style.display = 'flex'; if (id !== 'modalPDFs') { confetti({ particleCount: 50, spread: 80, origin: { y: 0.4 }, colors: mayaColors }); } }
+        function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
+        function lanzarConfeti() { confetti({ particleCount: 100, spread: 100, origin: { y: 0.6 }, colors: mayaColors }); }
+        function iniciarQuiz() {
+            const nombre = document.getElementById('txtNombre').value.trim();
+            if(!nombre) { alert("✍️ Escribe tu nombre."); return; }
+            cerrarModal('mNombre');
+            abrirModal('mQuiz');
+            lanzarConfeti();
+        }
+        async function guardar() {
+            const alumno = document.getElementById('txtNombre').value.trim();
+            if (!alumno) { alert('✍️ Escribe tu nombre.'); return; }
+            let aciertos = 0, resueltas = 0;
+            for (let i = 1; i <= 10; i++) {
+                const el = document.getElementById(`p${i}`);
+                if (el) {
+                    const sel = el.value;
+                    if (sel !== "") resueltas++;
+                    if (sel === "ok") aciertos++;
+                }
+            }
+            const punteo = Math.round((aciertos / 10) * 100);
+            try {
+                const res = await fetch('/api/Conversaciones/GuardarPunteo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ NombreEstudiante: alumno, PunteoTotal: punteo, PreguntasResueltas: resueltas }) });
+                if (res.ok) {
+                    lanzarConfeti();
+                    setTimeout(() => {
+                        alert(`🐆 ¡¡EXCELENTE ${alumno.toUpperCase()}!! 🏛️\n\n⭐ Punteo: ${punteo}/100\n✅ Acertaste ${aciertos} de 10.`);
+                        cerrarModal('mQuiz');
+                        window.location.reload();
+                    }, 800);
+                } else { alert('⚠️ Error al guardar.'); }
+            } catch (e) { console.error(e); alert('📡 Problema de conexión.'); }
+        }
+
+        /* ============================================================ */
+        /* 🌴 HOJAS DE EJERCICIOS PDF - ESTILO SELVA MAYA / RUINAS      */
+        /* ============================================================ */
+
+        const FRASES_MAYA = [
+            { poq:"qayo' n qe wilkat", esp:"¿Cómo estás?", e:"😊" },
+            { poq:"anyo' hat awe", esp:"¿Quién eres/es usted?", e:"🙋" },
+            { poq:"qayo' a b'e", esp:"¿Cómo te llamas?", e:"🏷️" },
+            { poq:"ahyo' wile ma' k'ay'al", esp:"¿Dónde está el mercado?", e:"🛒" },
+            { poq:"jaruj n ru chale a tuut", esp:"¿Cuándo vendrá tu mamá?", e:"👩" },
+            { poq:"ku ahyo' wile a paat", esp:"¿Hasta dónde queda tu casa?", e:"🏠" },
+            { poq:"ku ahyo' n koje", esp:"¿Hasta dónde iremos?", e:"🚶" },
+            { poq:"ku ahyo' na wam naje", esp:"¿Hacia dónde deseas ir?", e:"✈️" },
+            { poq:"jarob' tzaq ma' k'iix", esp:"¿Cuánto cuesta el güisquil?", e:"🥑" },
+            { poq:"anyo' ru tos ma' miix", esp:"¿Quién pegó al gato?", e:"🐱" }
+        ];
+
+        function revolver(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+        function tomar(arr, n) { return revolver(arr).slice(0, n); }
+
+        function encabezado(numero, titulo, instruccion) {
+            return `
+            <div class="hoja-header">
+                <h1>🏛️ RUINAS MAYAS POQOMAM 🏛️</h1>
+                <div class="subtitulo">Sendero ${numero} · ${titulo}</div>
+                <div class="hoja-datos">
+                    <span>🐆 Explorador: <span class="linea"></span></span>
+                    <span>📅 Fecha: <span class="linea"></span></span>
+                    <span>⭐ Punteo: <span class="linea"></span></span>
+                </div>
+            </div>
+            <div class="hoja-instruccion">${instruccion}</div>`;
+        }
+        function pie(n) { return `<div class="hoja-pie">Ruinas Mayas Poqomam · Sendero ${n} de 10 · 🐆 ¡Buena aventura! 🌴</div>`; }
+
+        /* HOJA 1 — 🐆 RUGIDO DEL JAGUAR */
+        function hoja1() {
+            const sel = tomar(FRASES_MAYA, 6);
+            let h = encabezado(1, "Rugido del Jaguar 🐆", "Traduce cada frase al español y escríbela en la línea.");
+            h += `<div class="hoja-seccion"><h3>🐆 ¡Escucha al jaguar!</h3>`;
+            sel.forEach((f, i) => {
+                h += `<div class="jaguar-item">
+                    <span class="jaguar-icon">🐆</span>
+                    <div class="jaguar-info">
+                        <div class="jaguar-frase">${i+1}. ${f.e} ${f.poq}</div>
+                        <div style="font-size:11px; color:#7c2d12; font-weight:800; margin-bottom:4px;">✏️ Traduce al español:</div>
+                        <div class="jaguar-linea"></div>
+                    </div>
+                </div>`;
+            });
+            return h + `</div>` + pie(1);
+        }
+
+        /* HOJA 2 — 🌴 SENDERO EN LA SELVA (ORDENAR) */
+        function hoja2() {
+            const frases = [
+                { esp:"¿Cómo estás?", partes:["qayo'", "n", "qe", "wilkat?"] },
+                { esp:"¿Quién eres?", partes:["anyo'", "hat", "awe?"] },
+                { esp:"¿Dónde está el mercado?", partes:["ahyo'", "wile", "ma'", "k'ay'al?"] },
+                { esp:"¿Cuándo vendrá tu mamá?", partes:["jaruj", "n", "ru", "chale", "a", "tuut?"] }
+            ];
+            let h = encabezado(2, "Sendero en la Selva 🌴", "Ordena las palabras para recorrer el sendero correcto.");
+            h += `<div class="hoja-seccion"><h3>🌴 ¡Abre el sendero!</h3>`;
+            frases.forEach((f, i) => {
+                const desorden = revolver([...f.partes]);
+                h += `<div class="sendero-item">
+                    <span class="sendero-titulo">🌴 SENDERO ${i+1}</span>
+                    <div class="sendero-esp">🇪🇸 Significado: <strong>${f.esp}</strong></div>
+                    <div class="sendero-piezas">${desorden.map(p => `<span>${p}</span>`).join("")}</div>
+                    <div style="font-size:11px; color:#7c2d12; font-weight:700; margin-bottom:4px;">✏️ Escribe la frase en orden:</div>
+                    <div class="sendero-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(2);
+        }
+
+        /* HOJA 3 — 🗿 PIEDRA TALLADA (UNIR) */
+        function hoja3() {
+            const sel = tomar(FRASES_MAYA, 6);
+            const der = revolver([...sel]);
+            let h = encabezado(3, "Piedra Tallada 🗿", "Une cada frase en Poqomam con su traducción, como si tallaras una piedra.");
+            h += `<div class="hoja-seccion"><h3>🗿 ¡Tallar la piedra!</h3>
+            <div class="piedra-grid">
+                <div class="piedra-col">
+                    ${sel.map((f, i) => `<div class="piedra-item"><span class="num-p">${i+1}</span>🗿 ${f.poq}</div>`).join("")}
+                </div>
+                <div class="piedra-col">
+                    ${der.map((f, i) => `<div class="piedra-item destino"><span class="num-p">${String.fromCharCode(65+i)}</span>${f.esp}</div>`).join("")}
+                </div>
+            </div></div>`;
+            return h + pie(3);
+        }
+
+        /* HOJA 4 — 🐦 VUELO DEL TUCÁN (ELEGIR) */
+        function hoja4() {
+            const frases = [
+                { esp:"¿Cómo estás?", correcta:"qayo' n qe wilkat", opciones:["qayo' n qe wilkat", "anyo' hat awe", "qayo' a b'e"] },
+                { esp:"¿Quién eres?", correcta:"anyo' hat awe", opciones:["anyo' hat awe", "qayo' n qe wilkat", "ahyo' wile ma' k'ay'al"] },
+                { esp:"¿Cómo te llamas?", correcta:"qayo' a b'e", opciones:["qayo' a b'e", "jaruj n ru chale a tuut", "ku ahyo' n koje"] },
+                { esp:"¿Dónde está el mercado?", correcta:"ahyo' wile ma' k'ay'al", opciones:["ahyo' wile ma' k'ay'al", "anyo' hat awe", "jarob' tzaq ma' k'iix"] }
+            ];
+            let h = encabezado(4, "Vuelo del Tucán 🐦", "El tucán solo trae la respuesta correcta. Marca cuál es la frase correcta.");
+            h += `<div class="hoja-seccion"><h3>🐦 ¡Sigue al tucán!</h3>`;
+            frases.forEach((f, i) => {
+                h += `<div class="tucan-item">
+                    <div class="tucan-pregunta">${i+1}. ¿Cómo se dice: <strong>${f.esp}</strong>?</div>
+                    <div class="tucan-opciones">
+                        ${f.opciones.map(o => `<span>🐦 ${o}</span>`).join("")}
+                    </div>
+                    <div style="font-size:11px; color:#7c2d12; font-weight:700; margin-bottom:4px;">✏️ Escribe la respuesta correcta:</div>
+                    <div class="tucan-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(4);
+        }
+
+        /* HOJA 5 — 🏛️ TEMPLO MAYA (COMPLETAR) */
+        function hoja5() {
+            const frases = [
+                { esp:"¿Cómo estás?", hueco:"_______ n qe wilkat", e:"😊" },
+                { esp:"¿Quién eres?", hueco:"_______ hat awe", e:"🙋" },
+                { esp:"¿Cómo te llamas?", hueco:"_______ a b'e", e:"🏷️" },
+                { esp:"¿Dónde está el mercado?", hueco:"_______ wile ma' k'ay'al", e:"🛒" },
+                { esp:"¿Hasta dónde iremos?", hueco:"_______ ahyo' n koje", e:"🚶" },
+                { esp:"¿Cuánto cuesta el güisquil?", hueco:"_______ tzaq ma' k'iix", e:"🥑" }
+            ];
+            let h = encabezado(5, "Templo Maya 🏛️", "Completa cada escalón del templo escribiendo la palabra que falta.");
+            h += `<div class="hoja-seccion"><h3>🏛️ ¡Sube al templo!</h3>`;
+            frases.forEach((f, i) => {
+                h += `<div class="templo-item">
+                    <div class="templo-frase">${i+1}. ${f.e} ${f.hueco} <em>(${f.esp})</em></div>
+                    <div class="templo-pista">✏️ Escribe la palabra que falta:</div>
+                    <div class="templo-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(5);
+        }
+
+        /* HOJA 6 — 🌿 HERBARIO MAYA (CLASIFICAR) */
+        function hoja6() {
+            const tipos = ["Saludo", "Pregunta", "Respuesta"];
+            const piezas = revolver([
+                {p:"qayo' n qe wilkat", t:"Pregunta"},
+                {p:"ma' k'ay'al", t:"Respuesta"},
+                {p:"anyo' hat awe", t:"Pregunta"},
+                {p:"qayo' a b'e", t:"Pregunta"},
+                {p:"ku ahyo' n koje", t:"Pregunta"},
+                {p:"wile pa ja", t:"Respuesta"}
+            ]);
+            let h = encabezado(6, "Herbario Maya 🌿", "Clasifica cada frase en el herbario según su tipo.");
+            h += `<div class="hoja-seccion"><h3>🌿 ¡Organiza el herbario!</h3>
+            <div class="herbario-banco">
+                <strong>🌱 MUESTRAS:</strong><br>
+                ${piezas.map(p => `<span>${p.p}</span>`).join("")}
+            </div>
+            <div class="herbario-grid">`;
+            tipos.forEach(t => {
+                h += `<div class="herbario-item">
+                    <span class="herbario-titulo">${t}</span>
+                    <div class="herbario-caja"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(6);
+        }
+
+        /* HOJA 7 — 🔥 FOGATA DEL ANCIANO */
+        function hoja7() {
+            const respuestas = [
+                { r:"qayo' n qe wilkat", pregunta:"¿Cómo estás?", e:"😊" },
+                { r:"qayo' a b'e", pregunta:"¿Cómo te llamas?", e:"🏷️" },
+                { r:"ahyo' wile ma' k'ay'al", pregunta:"¿Dónde está el mercado?", e:"🛒" },
+                { r:"jaruj n ru chale a tuut", pregunta:"¿Cuándo vendrá tu mamá?", e:"👩" },
+                { r:"ku ahyo' n koje", pregunta:"¿Hasta dónde iremos?", e:"🚶" },
+                { r:"jarob' tzaq ma' k'iix", pregunta:"¿Cuánto cuesta el güisquil?", e:"🥑" }
+            ];
+            let h = encabezado(7, "Fogata del Anciano 🔥", "El anciano te da la respuesta. Escribe la pregunta que corresponde.");
+            h += `<div class="hoja-seccion"><h3>🔥 ¡Adivina la pregunta!</h3>`;
+            respuestas.forEach((f, i) => {
+                h += `<div class="fogata-item">
+                    <div class="fogata-respuesta">${i+1}. ${f.e} Respuesta: <strong>${f.r}</strong></div>
+                    <div class="fogata-pista">✏️ ¿Qué pregunta le hicieron?</div>
+                    <div class="fogata-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(7);
+        }
+
+        /* HOJA 8 — 🦜 CANTO DEL QUETZAL (INVENTAR) */
+        function hoja8() {
+            const escenas = [
+                { p:"¿Cómo estás?", e:"😊" },
+                { p:"¿Quién eres?", e:"🙋" },
+                { p:"¿Cómo te llamas?", e:"🏷️" },
+                { p:"¿Dónde está el mercado?", e:"🛒" }
+            ];
+            let h = encabezado(8, "Canto del Quetzal 🦜", "Escribe un diálogo corto (2 líneas) usando la frase indicada.");
+            h += `<div class="hoja-seccion"><h3>🦜 ¡Canta con el quetzal!</h3>
+            <div class="quetzal-grid">`;
+            escenas.forEach((f, i) => {
+                h += `<div class="quetzal-item">
+                    <span class="quetzal-titulo">${i+1}. ${f.e} ${f.p}</span>
+                    <div class="quetzal-marco"></div>
+                    <div style="font-size:11px; color:#7c2d12; font-weight:700; margin-bottom:4px;">✏️ Persona 1:</div>
+                    <div class="quetzal-linea"></div>
+                    <div style="font-size:11px; color:#7c2d12; font-weight:700; margin-bottom:4px;">✏️ Persona 2:</div>
+                    <div class="quetzal-linea"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pie(8);
+        }
+
+        /* HOJA 9 — ⛰️ ESCALINATA DEL TEMPLO */
+        function hoja9() {
+            const sel = tomar(FRASES_MAYA, 4);
+            let h = encabezado(9, "Escalinata del Templo ⛰️", "Apila los escalones en el orden correcto para construir la frase.");
+            h += `<div class="hoja-seccion"><h3>⛰️ ¡Sube la escalinata!</h3>`;
+            sel.forEach((f, i) => {
+                const partes = f.poq.split(" ");
+                h += `<div class="escalinata-item">
+                    <span class="escalinata-titulo">⛰️ Escalinata ${i+1}: ${f.esp}</span>
+                    ${partes.map((p, j) => `<div class="escalinata-peldano">🪨 Escalón ${j+1}: ${p}</div>`).join("")}
+                    <div style="font-size:11px; color:#7c2d12; font-weight:700; margin-top:6px; margin-bottom:4px;">✏️ Escribe la frase completa:</div>
+                    <div class="escalinata-linea"></div>
+                </div>`;
+            });
+            return h + `</div>` + pie(9);
+        }
+
+        /* HOJA 10 — 🏆 MARATÓN MAYA */
+        function hoja10() {
+            const sel = tomar(FRASES_MAYA, 4);
+            let h = encabezado(10, "¡Maratón Maya! 🏆", "Completa las 4 pruebas del maratón. ¡Tú puedes, explorador!");
+            h += `<div class="hoja-seccion">`;
+            h += `<div class="maraton-selva">
+                <span class="titulo-mar">🐆 Prueba 1 · Traduce al Poqomam</span>
+                <div class="pregunta-mar">Traduce: "<strong>${sel[0].esp}</strong>"</div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-selva">
+                <span class="titulo-mar">🌴 Prueba 2 · Traduce al español</span>
+                <div class="pregunta-mar">Traduce: "<strong>${sel[1].poq}</strong>"</div>
+                <div class="linea-mar"></div>
+            </div>`;
+            h += `<div class="maraton-selva">
+                <span class="titulo-mar">🏛️ Prueba 3 · Completa la tabla</span>
+                <div class="pregunta-mar">Escribe la traducción de cada frase:</div>
+                <table>
+                    <tr><td class="titulo-td">qayo' n qe wilkat</td><td></td></tr>
+                    <tr><td class="titulo-td">anyo' hat awe</td><td></td></tr>
+                    <tr><td class="titulo-td">qayo' a b'e</td><td></td></tr>
+                </table>
+            </div>`;
+            h += `<div class="maraton-selva">
+                <span class="titulo-tar">🏆 Prueba 4 · Crea tu propia conversación</span>
+                <div class="pregunta-mar">Escribe una pregunta y su respuesta en Poqomam:</div>
+                <div class="linea-mar"></div>
+                <div class="linea-mar" style="margin-top:6px;"></div>
+                <div style="font-size:11px; color:#7c2d12; font-weight:700; margin-top:6px;">✏️ Frases usadas: _______________________________</div>
+            </div>`;
+            h += `</div>`;
+            return h + pie(10);
+        }
+
+        const gen = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+        const titulos = {
+            1: "Rugido del Jaguar",
+            2: "Sendero en la Selva",
+            3: "Piedra Tallada",
+            4: "Vuelo del Tucán",
+            5: "Templo Maya",
+            6: "Herbario Maya",
+            7: "Fogata del Anciano",
+            8: "Canto del Quetzal",
+            9: "Escalinata del Templo",
+            10: "¡Maratón Maya!"
+        };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `<h3>🌴 Sendero ${i} · ${titulos[i]} 🐆</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll"><div class="hoja-carta" id="hojaCarta${i}">${gen[i]()}</div></div>`;
+                cont.appendChild(wrapper);
+            }
+            document.getElementById("modalPDFs").style.display = "flex";
+        }
+
+        /* ============================================================ */
+        /* 📄 DESCARGA PDF — HOJA COMPLETA EN 1 SOLA PÁGINA CARTA       */
+        /* ============================================================ */
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_Poqomam_Selva.pdf";
+
+            const opciones = {
+                margin: 0,
+                filename: nombre,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#fef9e7',
+                    scrollX: 0,
+                    scrollY: 0,
+                    width: el.scrollWidth,
+                    height: el.scrollHeight
+                },
+                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' },
+                pagebreak: { mode: [] }
+            };
+
+            html2pdf().set(opciones).from(el).save();
+        }
+
+        /* ============================================================ */
+        /* 🖨️ IMPRIMIR — HOJA COMPLETA EN 1 SOLA PÁGINA CARTA           */
+        /* ============================================================ */
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+
+            const ventana = window.open('', '', 'width=900,height=1200');
+            const estilos = Array.from(document.styleSheets).map(s => {
+                try { return Array.from(s.cssRules).map(r => r.cssText).join(''); }
+                catch(e){ return ''; }
+            }).join('');
+
+            ventana.document.write(`
+                <html>
+                <head>
+                    <title>Hoja ${n}</title>
+                    <style>
+                        @page { size: letter portrait; margin: 0; }
+                        html, body { margin: 0; padding: 0; background: #fef9e7; }
+                        .hoja-carta {
+                            width: 21.59cm !important;
+                            height: 27.94cm !important;
+                            max-height: 27.94cm !important;
+                            overflow: hidden !important;
+                            margin: 0 auto !important;
+                            box-shadow: none !important;
+                        }
+                        ${estilos}
+                    </style>
+                </head>
+                <body>${el.outerHTML}</body>
+                </html>
+            `);
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); ventana.close(); }, 600);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-main') || e.target.closest('.menu-card') || e.target.closest('.header-mascot') || e.target.closest('select') || e.target.closest('.close-btn') || e.target.closest('input') || e.target.closest('.btn-pdf') || e.target.closest('.btn-print') || e.target.closest('.modal-pdf-container')) return;
+            confetti({ particleCount: 12, spread: 45, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }, colors: mayaColors });
+        });
+    </script>
+</body>
+</html>

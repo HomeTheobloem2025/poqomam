@@ -1,0 +1,1002 @@
+﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Aprende Poqomam - Categorías Gramaticales 📚</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@600;700;800&family=Patrick+Hand&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
+        body { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 50%, #ffeaa7 100%); margin: 0; padding: 20px 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-x: hidden; }
+        .main-hero { text-align: center; background: rgba(255, 255, 255, 0.95); padding: 40px 30px; border-radius: 40px; box-shadow: 0 25px 50px rgba(0,0,0,0.15), inset 0 -10px 0 #dfe6e9; width: 95vw; max-width: 1100px; border: 8px solid #FFF; animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        h1.title-main { font-family: 'Fredoka One', cursive; color: #ff4757; font-size: clamp(2.3rem, 5vw, 4rem); margin: 0 0 10px 0; text-shadow: 4px 4px 0px #ffeaa7, 7px 7px 0px #ff7675; letter-spacing: 2px; }
+        .sub-title { font-size: clamp(1.1rem, 2vw, 1.7rem); color: #2f3542; font-weight: 800; margin-bottom: 30px; background: #ffeaa7; display: inline-block; padding: 8px 25px; border-radius: 50px; border: 3px solid #fdcb6e; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; width: 100%; margin-top: 10px; }
+        .btn-menu { font-family: 'Fredoka One', cursive; font-size: clamp(1.1rem, 1.8vw, 1.5rem); color: white; padding: 30px 20px; border: none; border-radius: 30px; cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; text-shadow: 2px 2px 0px rgba(0,0,0,0.2); position: relative; overflow: hidden; }
+        .btn-menu i { font-size: clamp(3rem, 4vw, 4.5rem); filter: drop-shadow(0 5px 0 rgba(0,0,0,0.15)); transition: transform 0.3s ease; }
+        .btn-menu:hover { transform: translateY(-10px) scale(1.02); filter: brightness(1.08); }
+        .btn-menu:hover i { transform: scale(1.2) rotate(8deg); }
+        .btn-menu:active { transform: translateY(4px); box-shadow: none !important; }
+        .btn-intro { background: #ff6b81; border: 4px solid #ff4757; box-shadow: 0 10px 0 #ed4c67; }
+        .btn-reglas { background: #ffa502; border: 4px solid #e1b12c; box-shadow: 0 10px 0 #d35400; }
+        .btn-cats { background: #70a1ff; border: 4px solid #1e90ff; box-shadow: 0 10px 0 #3742fa; }
+        .btn-frases { background: #c084fc; border: 4px solid #a855f7; box-shadow: 0 10px 0 #7e22ce; animation: pulse 2s infinite; }
+        .btn-quiz { background: #2ed573; border: 4px solid #26af5f; box-shadow: 0 10px 0 #10ac84; }
+        .btn-hojas { background: #00b894; border: 4px solid #00997a; box-shadow: 0 10px 0 #00694e; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
+        .modal-content { background: #ffffff; border-radius: 40px; padding: 35px; width: 95vw; max-width: 950px; box-shadow: 0 30px 60px rgba(0,0,0,0.4); animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; border: 8px solid #70a1ff; max-height: 90vh; overflow-y: auto; text-align: center; }
+        .modal-header { font-family: 'Fredoka One', cursive; font-size: clamp(1.6rem, 3.5vw, 2.6rem); color: #ffffff; text-align: center; margin-bottom: 25px; background: linear-gradient(135deg, #ff7675, #fffa65); padding: 18px; border-radius: 30px; box-shadow: 0 8px 0 rgba(0,0,0,0.1); text-shadow: 2px 2px 4px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; gap: 15px; }
+        
+        .info-box { background: #f8f9fa; border-radius: 25px; padding: 25px; margin-bottom: 20px; border-left: 12px solid #ff6b81; font-size: clamp(1.1rem, 1.8vw, 1.35rem); line-height: 1.6; color: #2f3542; box-shadow: 0 8px 20px rgba(0,0,0,0.06); text-align: left; }
+        
+        .icono-gigante-contenedor { font-size: 85px; display: block; margin: 10px auto; animation: iconoRebote 2.5s infinite ease-in-out; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2)); text-align: center; }
+        @keyframes iconoRebote { 0%, 100% { transform: translateY(0) scale(1) rotate(-3deg); } 50% { transform: translateY(-12px) scale(1.08) rotate(3deg); } }
+
+        .repaso-box { background: linear-gradient(135deg, #fff3c4, #fef08a); border: 4px dashed #f59e0b; border-radius: 25px; padding: 20px; margin-bottom: 20px; text-align: left; box-shadow: 0 8px 0 rgba(0,0,0,0.08); color: #2b2b2b; }
+        .repaso-header { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; }
+        .repaso-header span { font-size: 3rem; animation: iconoRebote 2s infinite ease-in-out; }
+        .repaso-title { font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: #d97706; }
+
+        .grid-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 20px; }
+        .cat-card { padding: 22px; border-radius: 25px; text-align: center; font-size: 1rem; border: 4px solid; background: #fff; transition: all 0.3s ease; box-shadow: 0 10px 20px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
+        .cat-card:hover { transform: translateY(-8px) scale(1.03); }
+        .cat-card i { font-size: 2.8rem; margin-bottom: 10px; }
+        .cat-card h4 { margin: 0 0 10px 0; font-family: 'Fredoka One', cursive; font-size: 1.4rem; }
+        .cat-card p { margin: 5px 0; color: #4b4b4b; font-weight: 700; line-height: 1.4; }
+        .cat-card .ejemplos { font-weight: 800; font-size: 0.95rem; margin-top: 12px; text-transform: uppercase; background: rgba(255,255,255,0.7); padding: 8px; border-radius: 15px; border: 2px dashed rgba(0,0,0,0.15); }
+        .c-sustantivo { background: #ffeaa7; border-color: #fdcb6e; color: #2d3436; }
+        .c-adjetivo { background: #74b9ff; border-color: #0984e3; color: #fff; }
+        .c-adjetivo p { color: #fff; }
+        .c-verbo { background: #ff7675; border-color: #d63031; color: #fff; }
+        .c-verbo p { color: #fff; }
+        .c-articulo { background: #55efc4; border-color: #00b894; color: #2d3436; }
+        .c-pronombre { background: #a29bfe; border-color: #6c5ce7; color: #fff; }
+        .c-pronombre p { color: #fff; }
+        .c-adverbio { background: #fdcb6e; border-color: #e17055; color: #2d3436; }
+        .c-preposicion { background: #ff7675; border-color: #e84393; color: #fff; }
+        .c-preposicion p { color: #fff; }
+        .c-conjuncion { background: #81ecec; border-color: #00cec9; color: #2d3436; }
+
+        .frases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 25px 0; }
+        .frase-card { background: #fff; border: 4px solid #c084fc; border-radius: 25px; padding: 20px 15px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 8px 0 rgba(0,0,0,0.08); transition: all 0.3s ease; position: relative; }
+        .frase-card:hover { transform: translateY(-8px) scale(1.02); border-color: #7e22ce; box-shadow: 0 12px 0 #7e22ce; }
+        .frase-card .icono-frase { font-size: 100px; display: block; margin-bottom: 10px; line-height: 1; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.25)); animation: iconoRebote 3s infinite ease-in-out; }
+        .frase-espanol { font-size: 1.1rem; color: #444; font-weight: 700; margin-bottom: 6px; }
+        .frase-poqomam { font-size: 1.3rem; color: #6b21a8; font-weight: 800; background: #fef08a; padding: 6px 16px; border-radius: 20px; border: 2px solid #fff; box-shadow: 0 4px 0 rgba(0,0,0,0.08); width: 100%; word-break: break-word; }
+
+        .btn-audio { background: linear-gradient(180deg, #c084fc, #a855f7); color: #fff; border: 3px solid #fff; border-radius: 50%; width: 48px; height: 48px; font-size: 1.3rem; cursor: pointer; box-shadow: 0 4px 0 #7e22ce; transition: all 0.2s; margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-audio:hover { transform: scale(1.15) rotate(-8deg); box-shadow: 0 6px 0 #7e22ce; }
+        .btn-audio:active { transform: scale(0.95); }
+
+        .btn-close { background: #ff4757; color: white; font-family: 'Fredoka One', cursive; padding: 18px 30px; border: none; border-radius: 30px; cursor: pointer; font-size: 1.3rem; width: 100%; margin-top: 20px; box-shadow: 0 8px 0 #ed4c67; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-close:hover { filter: brightness(1.1); transform: translateY(-3px); }
+        .btn-close:active { transform: translateY(4px); box-shadow: none; }
+        .input-child { width: 100%; padding: 18px; font-size: 1.4rem; border: 4px solid #70a1ff; border-radius: 25px; outline: none; font-weight: bold; text-align: center; margin-top: 15px; background: #f1f2f6; color: #2d3436; }
+        .question-card { background: #f8f9fa; border: 4px solid #70a1ff; border-radius: 25px; padding: 20px; margin-bottom: 20px; box-shadow: 0 6px 15px rgba(0,0,0,0.05); text-align: left; }
+        select.select-child { width: 100%; padding: 14px; font-size: 1.2rem; border-radius: 18px; border: 3px solid #70a1ff; margin-top: 10px; font-weight: bold; background: white; }
+
+        @keyframes popIn { 0% { transform: scale(0.6) translateY(-40px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+        @keyframes bounceIn { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.03); } 80% { transform: scale(0.97); } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+        /* ============================================================ */
+        /* 📝 HOJAS DE EJERCICIOS - ESTILO CUADERNO ESCOLAR RAYADO      */
+        /* ============================================================ */
+        .modal-pdf-container { max-width: 95% !important; background: #F0F8FF !important; }
+        .hojas-lista { display: flex; flex-direction: column; gap: 24px; }
+        .hoja-wrapper {
+            background: linear-gradient(180deg, #FFFFFF, #F0F8FF);
+            border: 3px dashed #4A90E2;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.15);
+        }
+        .hoja-wrapper h3 {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 20px;
+            color: #2C5F9E;
+            margin-bottom: 12px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .hoja-acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+        .btn-pdf, .btn-print {
+            padding: 10px 20px; border: none;
+            border-radius: 12px; font-weight: 800; font-size: 14px;
+            cursor: pointer; color: #fff; transition: .2s ease;
+            font-family: 'Quicksand', sans-serif;
+        }
+        .btn-pdf { background: linear-gradient(135deg, #4A90E2, #2C5F9E); }
+        .btn-print { background: linear-gradient(135deg, #00B894, #008573); }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(74, 144, 226, 0.35); }
+        .hoja-scroll { overflow-x: auto; background: #DBEAFE; border-radius: 10px; padding: 14px; }
+
+        .hoja-carta {
+            width: 21.59cm; min-height: 27.94cm;
+            background: #FFFFFF;
+            color: #1a1a1a;
+            padding: 1cm 1cm;
+            margin: 0 auto;
+            font-family: 'Patrick Hand', 'Quicksand', cursive;
+            box-sizing: border-box;
+            position: relative;
+            background-image:
+                linear-gradient(90deg, transparent 2.5cm, #FFB6C1 2.5cm, #FFB6C1 2.55cm, transparent 2.55cm),
+                repeating-linear-gradient(0deg, transparent 0px, transparent 33px, #B8D4F1 33px, #B8D4F1 34px);
+            background-position: 0 0, 0 4.2cm;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+
+        .hoja-carta .hoja-header {
+            background: #FFF9E6;
+            border: 3px solid #4A90E2;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 16px;
+            text-align: center;
+            position: relative;
+        }
+        .hoja-carta .hoja-header::before {
+            content: "✏️ ✨ 📚";
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FFF9E6;
+            padding: 0 10px;
+            font-size: 18px;
+        }
+        .hoja-carta .hoja-header h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 22px;
+            color: #2C5F9E;
+            margin: 6px 0 4px;
+            letter-spacing: 1px;
+        }
+        .hoja-carta .hoja-header .subtitulo {
+            font-family: 'Gaegu', cursive;
+            font-size: 18px;
+            color: #E91E63;
+            margin-top: 2px;
+        }
+        .hoja-carta .hoja-datos {
+            display: flex; justify-content: space-around; flex-wrap: wrap;
+            font-size: 13px; color: #2C5F9E; font-weight: 800;
+            margin-top: 10px; gap: 8px;
+            font-family: 'Patrick Hand', cursive;
+            border-top: 2px dotted #4A90E2;
+            padding-top: 6px;
+        }
+        .hoja-carta .hoja-datos .linea {
+            display: inline-block;
+            border-bottom: 2px solid #4A90E2;
+            min-width: 110px;
+            margin-left: 4px;
+            height: 14px;
+        }
+        .hoja-carta .hoja-instruccion {
+            background: #E0F2FE;
+            border: 2px dashed #4A90E2;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 15px;
+            color: #2C5F9E;
+            font-weight: 700;
+            margin-bottom: 18px;
+            text-align: center;
+            font-family: 'Gaegu', cursive;
+        }
+        .hoja-carta .hoja-seccion { margin-bottom: 16px; }
+        .hoja-carta .hoja-seccion h3 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 16px;
+            color: #fff;
+            background: #4A90E2;
+            padding: 6px 14px;
+            border-radius: 999px;
+            display: inline-block;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .hoja-carta .hoja-pregunta {
+            font-size: 15px;
+            margin-bottom: 10px;
+            padding: 9px 12px;
+            background: #FFFFFF;
+            border: 2px solid #B8D4F1;
+            border-left: 5px solid #4A90E2;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-family: 'Quicksand', sans-serif;
+        }
+        .hoja-carta .hoja-pregunta .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: #E91E63; color: #fff;
+            width: 28px; height: 28px; line-height: 28px;
+            text-align: center; border-radius: 50%;
+            font-weight: 900; font-size: 14px; flex-shrink: 0;
+            font-family: 'Fredoka One', cursive;
+        }
+        .hoja-carta .hoja-pregunta .emoji-p { font-size: 26px; flex-shrink: 0; }
+        .hoja-carta .hoja-pregunta strong { color: #2C5F9E; font-size: 16px; font-weight: 800; }
+        .hoja-carta .hoja-pregunta .poq {
+            font-family: 'Gaegu', cursive;
+            color: #E91E63;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .hoja-carta .hoja-opciones {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 8px; margin-top: 6px; width: 100%;
+        }
+        .hoja-carta .hoja-opciones label {
+            font-size: 14px; color: #1a1a1a;
+            background: #FFFFFF; border: 2px solid #4A90E2;
+            border-radius: 8px; padding: 8px;
+            display: flex; align-items: center; gap: 6px;
+            font-weight: 700; font-family: 'Quicksand', sans-serif;
+        }
+        .hoja-carta .hoja-opciones input[type="radio"] { transform: scale(1.3); }
+        .hoja-carta .hoja-linea {
+            border-bottom: 2px dotted #4A90E2;
+            height: 28px;
+            margin: 6px 0 6px 36px;
+        }
+        .hoja-carta .empareja-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 10px; }
+        .hoja-carta .empareja-col { display: flex; flex-direction: column; gap: 10px; }
+        .hoja-carta .empareja-item {
+            background: #FFF9E6;
+            border: 2px solid #FFC107;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex; align-items: center; gap: 10px;
+            font-family: 'Quicksand', sans-serif;
+        }
+        .hoja-carta .empareja-item .num-circulo {
+            background: #E91E63; color: #fff;
+            width: 26px; height: 26px; line-height: 26px;
+            text-align: center; border-radius: 50%;
+            font-size: 13px; flex-shrink: 0;
+            font-weight: 900;
+            font-family: 'Fredoka One', cursive;
+        }
+        .hoja-carta .empareja-item .emoji-i { font-size: 22px; }
+        .hoja-carta .empareja-item.derecha { background: #E0F2FE; border-color: #4A90E2; }
+        .hoja-carta .empareja-item.derecha .num-circulo { background: #4A90E2; }
+
+        .hoja-carta .sopa-grid {
+            display: grid; grid-template-columns: repeat(10, 1fr);
+            gap: 3px; max-width: 340px; margin: 0 auto;
+            border: 2px solid #4A90E2; padding: 6px;
+            background: #E0F2FE; border-radius: 8px;
+        }
+        .hoja-carta .sopa-grid div {
+            aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+            font-size: 15px; font-weight: 900;
+            border: 1px solid #B8D4F1;
+            background: #FFFFFF;
+            color: #2C5F9E; border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .hoja-carta .sopa-palabras {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            justify-content: center; margin-top: 14px;
+        }
+        .hoja-carta .sopa-palabras span {
+            background: #FFF9E6;
+            border: 2px solid #FFC107;
+            padding: 5px 12px; border-radius: 999px;
+            color: #B8860B; font-weight: 900; font-size: 14px;
+            font-family: 'Quicksand', sans-serif;
+        }
+        .hoja-carta .vf-lista { display: flex; flex-direction: column; gap: 10px; }
+        .hoja-carta .vf-item {
+            display: flex; align-items: center; gap: 12px;
+            background: #E8F5E9;
+            border: 2px solid #4CAF50;
+            border-radius: 10px; padding: 10px 12px;
+        }
+        .hoja-carta .vf-item .emoji-vf { font-size: 26px; }
+        .hoja-carta .vf-item .texto-vf { flex: 1; font-size: 14px; font-weight: 700; color: #1B5E20; font-family: 'Quicksand', sans-serif; }
+        .hoja-carta .vf-item .cajas { display: flex; gap: 8px; }
+        .hoja-carta .vf-item .caja-v, .hoja-carta .vf-item .caja-f {
+            width: 38px; height: 38px;
+            border: 2px solid #2C5F9E; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; font-weight: 900; background: #FFFFFF;
+            color: #2C5F9E;
+            font-family: 'Fredoka One', cursive;
+        }
+        .hoja-carta .contar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .hoja-carta .contar-item {
+            background: #FFF9E6;
+            border: 2px solid #FFC107;
+            border-radius: 10px; padding: 12px; text-align: center;
+        }
+        .hoja-carta .contar-item .emoji-c { font-size: 38px; margin-bottom: 6px; }
+        .hoja-carta .contar-item .nombre-c { font-size: 13px; font-weight: 700; color: #B8860B; margin-bottom: 6px; font-family: 'Quicksand', sans-serif; }
+        .hoja-carta .contar-item .caja-dibujo {
+            border: 2px dashed #FFC107;
+            border-radius: 6px;
+            height: 70px;
+            background: #FFFFFF;
+        }
+        .hoja-carta .hoja-pie {
+            margin-top: 18px;
+            border-top: 2px dashed #4A90E2;
+            padding-top: 8px;
+            font-size: 12px;
+            color: #2C5F9E;
+            text-align: center;
+            font-weight: 700;
+            font-family: 'Gaegu', cursive;
+        }
+        .hoja-carta .hoja-pie::before { content: "✏️ "; }
+        .hoja-carta .hoja-pie::after { content: " ✨"; }
+
+        @media(max-width:900px) { .hoja-carta { width: 100%; min-height: auto; padding: 14px; background-image: none; } }
+
+        @media (max-width: 550px) {
+            .icono-gigante-contenedor { font-size: 65px; }
+            .frase-card .icono-frase { font-size: 75px; }
+            .frases-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 15px; right: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 12px 22px; text-decoration: none; border-radius: 12px; font-family: Arial, sans-serif; font-weight: bold; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 20px rgba(255,87,34,0.6); border: 3px solid white; display: flex; align-items: center; gap: 6px;">
+        ⬅ 🏠 MENÚ PRINCIPAL
+    </a>
+
+    <div class="main-hero">
+        <h1 class="title-main">🌟 Aprende Idioma Maya Poqomam 🇬🇹 ✨</h1>
+        <div class="sub-title">✨ 📚 Categorías Gramaticales e Interactivas 🎯 ✨</div>
+
+        <div class="menu-grid">
+            <button class="btn-menu btn-intro" onclick="abrirModal('modal1')">
+                <i class="fa-solid fa-child-reaching"></i>
+                📖 1. Lección Anterior
+            </button>
+            <button class="btn-menu btn-reglas" onclick="abrirModal('modal2')">
+                <i class="fa-solid fa-thumbtack"></i>
+                📌 2. Adjetivos Posesivos
+            </button>
+            <button class="btn-menu btn-cats" onclick="abrirModal('modal3')">
+                <i class="fa-solid fa-book-open-reader"></i>
+                📚 3. Las 8 Categorías
+            </button>
+            <button class="btn-menu btn-frases" onclick="abrirModal('modalFrases')">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                ✨ 4. 20 Frases Mágicas
+            </button>
+            <button class="btn-menu btn-quiz" onclick="abrirModal('modalNombre')">
+                <i class="fa-solid fa-trophy"></i>
+                🏆 5. Realizar Quiz (15 Preguntas)
+            </button>
+            <button class="btn-menu btn-hojas" onclick="abrirModalPDFs()">
+                <i class="fa-solid fa-pen-to-square"></i>
+                📝 6. Hojas de Ejercicios
+            </button>
+        </div>
+    </div>
+
+    <div id="modalBienvenida" class="modal-overlay">
+        <div class="modal-content" style="border-color: #ff6b81;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #ff6b81, #ff7675);">
+                <i class="fa-solid fa-hand-wave"></i> 🎉 ¡BIENVENIDO A LA AVENTURA! 🚀
+            </div>
+            <span class="icono-gigante-contenedor">👋🎪✨</span>
+            <div class="info-box" style="border-left-color: #70a1ff; text-align: center;">
+                <p style="font-size: 1.4rem; margin-top: 0; color: #ff4757; font-family: 'Fredoka One', cursive;">
+                    🌟 ¡Aprenderemos sobre las Categorías Gramaticales en idioma Maya Poqomam! 📚🇬🇹
+                </p>
+                <p>🎯 Explora los botones para repasar antes de realizar el Quiz de 15 preguntas 📝✨</p>
+            </div>
+            <button class="btn-close" style="background: #2ed573; box-shadow: 0 8px 0 #26af5f;" onclick="cerrarModal('modalBienvenida')">
+                <i class="fa-solid fa-rocket"></i> 🚀✨ ¡Empezar a explorar! ✨🚀
+            </button>
+        </div>
+    </div>
+
+    <div id="modal1" class="modal-overlay">
+        <div class="modal-content" style="border-color: #ff6b81;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #ff6b81, #ffa502);">
+                <i class="fa-solid fa-graduation-cap"></i> 📖 REPASO DE LA LECCIÓN ANTERIOR ✨
+            </div>
+            <div class="repaso-box">
+                <div class="repaso-header">
+                    <span>💡</span>
+                    <div class="repaso-title">En el juego anterior aprendimos:</div>
+                </div>
+                <p>Aprendimos los <strong>Adjetivos Posesivos en Poqomam</strong> (como <em>nu</em> [mi], <em>a</em> [tu], <em>ru</em> [su], <em>ka</em> [nuestro]) y la formación de pronombres auxiliares en plural. ¡Aprendiste a señalar a quién pertenece cada objeto!</p>
+            </div>
+            <span class="icono-gigante-contenedor">🧠📚🔑</span>
+            <div class="info-box">
+                <p>🌟 Además, combinamos adjetivos descriptivos y sustantivos 🎯:</p>
+                <p style="text-align: center; font-size: 1.5rem; color: #ff4757; font-family: 'Fredoka One', cursive; background: #ffeaa7; padding: 12px; border-radius: 20px; margin: 10px 0;">
+                    📌 (Posesivo + Adjetivo + Sustantivo) ✨
+                </p>
+                <p>💡 Sigue practicando para dominar las estructuras del idioma <strong>Poqomam 🇬🇹</strong> ✨</p>
+            </div>
+            <button class="btn-close" onclick="cerrarModal('modal1')">
+                <i class="fa-solid fa-house"></i> 🏠 Volver al Menú
+            </button>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal-overlay">
+        <div class="modal-content" style="border-color: #ffa502;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #ffa502, #ffeaa7); color: #2d3436;">
+                <i class="fa-solid fa-lightbulb"></i> 💡 NUEVA LECCIÓN Y REGLAS ✨
+            </div>
+            <span class="icono-gigante-contenedor">📜✏️🎨</span>
+            <div class="info-box" style="border-left-color: #70a1ff;">
+                <p>🎯 En esta lección construiremos frases más avanzadas utilizando los <strong>posesivos</strong> combinados con adjetivos y sustantivos ✨</p>
+            </div>
+            <div class="info-box" style="border-left-color: #ffa502;">
+                <p>🔔 <strong>Recuerda:</strong> Estas reglas de orden de palabras también se aplican a otras familias del idioma maya como el <strong>Kaqchikel</strong> 🌎</p>
+            </div>
+            <div class="info-box" style="border-left-color: #2ed573;">
+                <p>📌 Utilizaremos el grupo gramatical de adjetivos llamados: <strong>Adjetivos Posesivos</strong> 🎨</p>
+            </div>
+            <button class="btn-close" onclick="cerrarModal('modal2')">
+                <i class="fa-solid fa-house"></i> 🏠 Volver al Menú
+            </button>
+        </div>
+    </div>
+
+    <div id="modal3" class="modal-overlay">
+        <div class="modal-content" style="border-color: #70a1ff;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #70a1ff, #00cec9);">
+                <i class="fa-solid fa-layer-group"></i> 📚 CATEGORÍAS GRAMATICALES ✨
+            </div>
+            <span class="icono-gigante-contenedor">🗂️🏷️🎭</span>
+            <p style="text-align: center; margin-bottom: 15px; font-size: 1.3rem; font-weight: bold; color: #2f3542;">
+                🌟 A continuación se presentan las 8 categorías gramaticales fundamentales 🎯:
+            </p>
+            <div class="grid-categories">
+                <div class="cat-card c-sustantivo"><i class="fa-solid fa-cubes"></i><h4>🏷️ SUSTANTIVOS</h4><p>🎁 Palabras que nombran objetos, personas, animales y lugares.</p><div class="ejemplos">👵 ABUELA, 🌎 COLOMBIA, 🦒 JIRAFA</div></div>
+                <div class="cat-card c-adjetivo"><i class="fa-solid fa-palette"></i><h4>🎨 ADJETIVOS</h4><p>🌈 Palabras para describir a los sustantivos.</p><div class="ejemplos">🐭 PEQUEÑO, 🔴 ROJO, 🌸 BONITA</div></div>
+                <div class="cat-card c-verbo"><i class="fa-solid fa-person-running"></i><h4>⚡ VERBOS</h4><p>🏃 Palabras que indican acciones, procesos o estados.</p><div class="ejemplos">😴 DORMIR, 🏊 NADAR, 📢 GRITAR</div></div>
+                <div class="cat-card c-articulo"><i class="fa-solid fa-font"></i><h4>📌 ARTÍCULOS</h4><p>📎 Palabras que acompañan al sustantivo.</p><div class="ejemplos">1️⃣ UNOS, UNA, EL, LOS</div></div>
+                <div class="cat-card c-pronombre"><i class="fa-solid fa-users"></i><h4>🙋 PRONOMBRES</h4><p>🔄 Palabras que sustituyen a un nombre.</p><div class="ejemplos">🙋 YO, 👥 NOSOTROS, 👤 USTED</div></div>
+                <div class="cat-card c-adverbio"><i class="fa-solid fa-compass"></i><h4>⏱️ ADVERBIOS</h4><p>📍 Indican cómo o cuándo se desarrolla la acción.</p><div class="ejemplos">📍 AQUÍ, 👍 BIEN, 📅 AYER</div></div>
+                <div class="cat-card c-preposicion"><i class="fa-solid fa-link"></i><h4>🔗 PREPOSICIONES</h4><p>🌉 Relacionan elementos de una oración.</p><div class="ejemplos">🤝 CON, ➡️ A, ⬆️ HACIA, ⬇️ SOBRE</div></div>
+                <div class="cat-card c-conjuncion"><i class="fa-solid fa-puzzle-piece"></i><h4>➕ CONJUNCIONES</h4><p>🔗 Unen palabras u oraciones entre sí.</p><div class="ejemplos">🤔 PERO, 💡 PORQUE, 🔀 AUNQUE</div></div>
+            </div>
+            <button class="btn-close" onclick="cerrarModal('modal3')">
+                <i class="fa-solid fa-house"></i> 🏠 Volver al Menú
+            </button>
+        </div>
+    </div>
+
+    <div id="modalFrases" class="modal-overlay">
+        <div class="modal-content" style="border-color: #c084fc;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #c084fc, #7e22ce);">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ ¡20 Frases Mágicas! ✨🎩
+            </div>
+            <span class="icono-gigante-contenedor">🎨🎪🌟</span>
+            <div class="info-box" style="border-left-color: #a855f7; text-align: center;">
+                <p>🎯 Aprende frases con <strong>Posesivo + Adjetivo + Sustantivo</strong> ✨<br>🔊 ¡Haz clic en el botón para escuchar cada frase! 🎧</p>
+            </div>
+
+            <div class="frases-grid">
+                <div class="frase-card"><span class="icono-frase">👦</span><div class="frase-espanol">mi hermano pequeño</div><div class="frase-poqomam">nu piit imaas</div><button class="btn-audio" onclick="hablar('nu piit imaas')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">👧</span><div class="frase-espanol">tu hermana bonita</div><div class="frase-poqomam">a moox ixaaq</div><button class="btn-audio" onclick="hablar('a moox ixaaq')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">👴</span><div class="frase-espanol">su abuelo grande</div><div class="frase-poqomam">ru nem tatit</div><button class="btn-audio" onclick="hablar('ru nem tatit')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">👵</span><div class="frase-espanol">nuestra abuela alegre</div><div class="frase-poqomam">ka sa'el nanit</div><button class="btn-audio" onclick="hablar('ka sael nanit')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🐶</span><div class="frase-espanol">mi perro pequeño</div><div class="frase-poqomam">nu piit tz'e'</div><button class="btn-audio" onclick="hablar('nu piit tze')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🐱</span><div class="frase-espanol">tu gato hermoso</div><div class="frase-poqomam">a moox miix</div><button class="btn-audio" onclick="hablar('a moox miix')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🐰</span><div class="frase-espanol">su conejo blanco</div><div class="frase-poqomam">ru saq imol</div><button class="btn-audio" onclick="hablar('ru saq imol')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🐄</span><div class="frase-espanol">nuestra vaca grande</div><div class="frase-poqomam">ka nem chikap</div><button class="btn-audio" onclick="hablar('ka nem chikap')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🐴</span><div class="frase-espanol">mi caballo fuerte</div><div class="frase-poqomam">nu kaw kiej</div><button class="btn-audio" onclick="hablar('nu kaw kiej')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🐂</span><div class="frase-espanol">tu toro negro</div><div class="frase-poqomam">a xuul tarah</div><button class="btn-audio" onclick="hablar('a xuul tarah')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🐔</span><div class="frase-espanol">su gallina amarilla</div><div class="frase-poqomam">ru q'aan ak'ach</div><button class="btn-audio" onclick="hablar('ru qaan akach')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🦋</span><div class="frase-espanol">nuestra mariposa hermosa</div><div class="frase-poqomam">ka moox p'aramp'areb'</div><button class="btn-audio" onclick="hablar('ka moox parampareb')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🐦</span><div class="frase-espanol">mi pájaro bonito</div><div class="frase-poqomam">nu moox tz'iken</div><button class="btn-audio" onclick="hablar('nu moox tziken')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🦌</span><div class="frase-espanol">tu venado pequeño</div><div class="frase-poqomam">a piit mazat</div><button class="btn-audio" onclick="hablar('a piit mazat')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🐟</span><div class="frase-espanol">su pez amarillo</div><div class="frase-poqomam">ru q'aan car</div><button class="btn-audio" onclick="hablar('ru qaan car')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🌳</span><div class="frase-espanol">nuestro árbol grande</div><div class="frase-poqomam">ka nem chee'</div><button class="btn-audio" onclick="hablar('ka nem chee')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🌸</span><div class="frase-espanol">mi flor bonita</div><div class="frase-poqomam">nu moox istz'ob'</div><button class="btn-audio" onclick="hablar('nu moox istzob')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🪨</span><div class="frase-espanol">tu piedra blanca</div><div class="frase-poqomam">a saq ab'aj</div><button class="btn-audio" onclick="hablar('a saq abaj')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">💧</span><div class="frase-espanol">su agua blanca</div><div class="frase-poqomam">ru saq haa'</div><button class="btn-audio" onclick="hablar('ru saq haa')">🔊</button></div>
+                <div class="frase-card"><span class="icono-frase">🌬️</span><div class="frase-espanol">nuestro aire blanco</div><div class="frase-poqomam">ka saq tew</div><button class="btn-audio" onclick="hablar('ka saq tew')">🔊</button></div>
+            </div>
+
+            <button class="btn-close" style="background: linear-gradient(135deg, #c084fc, #7e22ce); box-shadow: 0 8px 0 #5b21b6;" onclick="cerrarModal('modalFrases')">
+                <i class="fa-solid fa-star"></i> 🎉 ¡Genial! ✨
+            </button>
+        </div>
+    </div>
+
+    <div id="modalNombre" class="modal-overlay">
+        <div class="modal-content" style="border-color: #2ed573;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #2ed573, #55efc4); color: #2d3436;">
+                <i class="fa-solid fa-id-card"></i> 📝 REGISTRO DE ESTUDIANTE ✏️
+            </div>
+            <span class="icono-gigante-contenedor">📝🎪⭐</span>
+            <p style="text-align: center; font-size: 1.3rem; font-weight: bold; color: #2f3542;">
+                ✍️ ¡Escribe tu nombre antes de comenzar el Quiz de 15 preguntas! 🎯
+            </p>
+            <input type="text" id="txtNombreAlumno" class="input-child" placeholder="✏️ Ingresa tu Nombre aquí..." autocomplete="off">
+            <button class="btn-close" style="background: #2ed573; box-shadow: 0 8px 0 #26af5f;" onclick="validarEIniciarQuiz()">
+                <i class="fa-solid fa-play"></i> ▶️ Entrar al Quiz 🎮
+            </button>
+            <button class="btn-close" style="background: #747d8c; box-shadow: 0 8px 0 #57606f; margin-top: 10px;" onclick="cerrarModal('modalNombre')">
+                <i class="fa-solid fa-xmark"></i> ✖️ Cancelar
+            </button>
+        </div>
+    </div>
+
+    <div id="modalQuiz" class="modal-overlay">
+        <div class="modal-content" style="border-color: #fffa65;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #f1c40f, #e67e22); color: #fff;">
+                <i class="fa-solid fa-star"></i> 🏆 QUIZ DE 15 PREGUNTAS ✨
+            </div>
+            <span class="icono-gigante-contenedor">🧠🎯🥇</span>
+            <p style="text-align: center; font-size: 1.3rem; font-weight: bold; color: #2f3542; margin-bottom: 20px;">
+                👤 Estudiante: <span id="lblNombreEstudiante" style="color: #ff4757; font-family: 'Fredoka One', cursive;"></span>
+            </p>
+
+            <div class="question-card"><p><strong>1️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #0984e3; font-weight: 800;">"JIRAFA" 🦒</span>?</p><select id="p1" class="select-child"><option value="">-- Elige una respuesta --</option><option value="sustantivo">🏷️ Sustantivo</option><option value="adjetivo">🎨 Adjetivo</option><option value="verbo">⚡ Verbo</option></select></div>
+            <div class="question-card"><p><strong>2️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #d63031; font-weight: 800;">"CORRER" 🏃</span>?</p><select id="p2" class="select-child"><option value="">-- Elige una respuesta --</option><option value="sustantivo">🏷️ Sustantivo</option><option value="adjetivo">🎨 Adjetivo</option><option value="verbo">⚡ Verbo</option></select></div>
+            <div class="question-card"><p><strong>3️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #0984e3; font-weight: 800;">"BONITA" 🌸</span>?</p><select id="p3" class="select-child"><option value="">-- Elige una respuesta --</option><option value="sustantivo">🏷️ Sustantivo</option><option value="adjetivo">🎨 Adjetivo</option><option value="articulo">📌 Artículo</option></select></div>
+            <div class="question-card"><p><strong>4️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #00b894; font-weight: 800;">"LOS" 📎</span>?</p><select id="p4" class="select-child"><option value="">-- Elige una respuesta --</option><option value="articulo">📌 Artículo</option><option value="pronombre">🙋 Pronombre</option><option value="adverbio">⏱️ Adverbio</option></select></div>
+            <div class="question-card"><p><strong>5️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #6c5ce7; font-weight: 800;">"NOSOTROS" 👥</span>?</p><select id="p5" class="select-child"><option value="">-- Elige una respuesta --</option><option value="sustantivo">🏷️ Sustantivo</option><option value="pronombre">🙋 Pronombre</option><option value="conjuncion">➕ Conjunción</option></select></div>
+            <div class="question-card"><p><strong>6️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #e17055; font-weight: 800;">"AYER" 📅</span>?</p><select id="p6" class="select-child"><option value="">-- Elige una respuesta --</option><option value="adverbio">⏱️ Adverbio</option><option value="preposicion">🔗 Preposición</option><option value="verbo">⚡ Verbo</option></select></div>
+            <div class="question-card"><p><strong>7️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #e84393; font-weight: 800;">"SOBRE" ⬇️</span>?</p><select id="p7" class="select-child"><option value="">-- Elige una respuesta --</option><option value="preposicion">🔗 Preposición</option><option value="articulo">📌 Artículo</option><option value="adjetivo">🎨 Adjetivo</option></select></div>
+            <div class="question-card"><p><strong>8️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #00cec9; font-weight: 800;">"PORQUE" 💡</span>?</p><select id="p8" class="select-child"><option value="">-- Elige una respuesta --</option><option value="conjuncion">➕ Conjunción</option><option value="adverbio">⏱️ Adverbio</option><option value="sustantivo">🏷️ Sustantivo</option></select></div>
+            <div class="question-card"><p><strong>9️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #0984e3; font-weight: 800;">"CASA" 🏠</span>?</p><select id="p9" class="select-child"><option value="">-- Elige una respuesta --</option><option value="sustantivo">🏷️ Sustantivo</option><option value="verbo">⚡ Verbo</option><option value="adjetivo">🎨 Adjetivo</option></select></div>
+            <div class="question-card"><p><strong>🔟</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #d63031; font-weight: 800;">"CANTAR" 🎤</span>?</p><select id="p10" class="select-child"><option value="">-- Elige una respuesta --</option><option value="verbo">⚡ Verbo</option><option value="sustantivo">🏷️ Sustantivo</option><option value="preposicion">🔗 Preposición</option></select></div>
+            <div class="question-card"><p><strong>1️⃣1️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #0984e3; font-weight: 800;">"VERDE" 🟢</span>?</p><select id="p11" class="select-child"><option value="">-- Elige una respuesta --</option><option value="adjetivo">🎨 Adjetivo</option><option value="articulo">📌 Artículo</option><option value="pronombre">🙋 Pronombre</option></select></div>
+            <div class="question-card"><p><strong>1️⃣2️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #00b894; font-weight: 800;">"UNA" 1️⃣</span>?</p><select id="p12" class="select-child"><option value="">-- Elige una respuesta --</option><option value="articulo">📌 Artículo</option><option value="adverbio">⏱️ Adverbio</option><option value="conjuncion">➕ Conjunción</option></select></div>
+            <div class="question-card"><p><strong>1️⃣3️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #6c5ce7; font-weight: 800;">"ELLOS" 👫</span>?</p><select id="p13" class="select-child"><option value="">-- Elige una respuesta --</option><option value="pronombre">🙋 Pronombre</option><option value="preposicion">🔗 Preposición</option><option value="sustantivo">🏷️ Sustantivo</option></select></div>
+            <div class="question-card"><p><strong>1️⃣4️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #e17055; font-weight: 800;">"AQUÍ" 📍</span>?</p><select id="p14" class="select-child"><option value="">-- Elige una respuesta --</option><option value="adverbio">⏱️ Adverbio</option><option value="verbo">⚡ Verbo</option><option value="articulo">📌 Artículo</option></select></div>
+            <div class="question-card"><p><strong>1️⃣5️⃣</strong> 🤔 ¿A qué categoría pertenece la palabra <span style="color: #e84393; font-weight: 800;">"CON" 🤝</span>?</p><select id="p15" class="select-child"><option value="">-- Elige una respuesta --</option><option value="preposicion">🔗 Preposición</option><option value="conjuncion">➕ Conjunción</option><option value="adjetivo">🎨 Adjetivo</option></select></div>
+
+            <button class="btn-close" style="background: #2ed573; box-shadow: 0 8px 0 #26af5f;" onclick="guardarRegistroEInventario()">
+                <i class="fa-solid fa-floppy-disk"></i> 💾 Finalizar y Guardar ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL IMPRIMIBLES (10 HOJAS PDF ESTILO CUADERNO ESCOLAR) -->
+    <div id="modalPDFs" class="modal-overlay">
+        <div class="modal-content modal-pdf-container">
+            <div class="modal-header" style="background: linear-gradient(135deg, #4A90E2, #2C5F9E);">
+                <i class="fa-solid fa-pen-to-square"></i> 📝 Hojas de Ejercicios para Niños ✏️
+            </div>
+            <p style="text-align: center; font-size: 1.15rem; font-weight: 700; color: #2f3542; margin-bottom: 20px;">
+                📚 10 hojas estilo cuaderno escolar para practicar las <strong>Categorías Gramaticales</strong>.<br>
+                ✏️ Cada hoja se puede descargar en PDF o imprimir en tamaño carta vertical.
+            </p>
+            <div class="hojas-lista" id="hojasLista"></div>
+            <button class="btn-close" onclick="cerrarModal('modalPDFs')">
+                <i class="fa-solid fa-house"></i> 🏠 Volver al Menú
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let nombreEstudiante = "";
+
+        function hablar(texto) {
+            if (!window.speechSynthesis) return;
+            window.speechSynthesis.cancel();
+            const v = new SpeechSynthesisUtterance(texto);
+            v.lang = 'es-GT';
+            v.rate = 0.8;
+            window.speechSynthesis.speak(v);
+        }
+
+        window.onload = function() { 
+            abrirModal('modalBienvenida'); 
+        };
+
+        function abrirModal(idModal) { 
+            document.getElementById(idModal).style.display = 'flex'; 
+            if (idModal !== 'modalPDFs' && idModal !== 'modalQuiz') {
+                confetti({ particleCount: 50, spread: 70, origin: { y: 0.4 } });
+            }
+        }
+        
+        function cerrarModal(idModal) { 
+            document.getElementById(idModal).style.display = 'none'; 
+        }
+
+        function validarEIniciarQuiz() {
+            const nombreInput = document.getElementById('txtNombreAlumno').value;
+            if (!nombreInput.trim()) { alert('⚠️ ¡Por favor escribe tu nombre para comenzar! ✏️'); return; }
+            nombreEstudiante = nombreInput;
+            document.getElementById('lblNombreEstudiante').innerText = nombreEstudiante;
+            cerrarModal('modalNombre');
+            abrirModal('modalQuiz');
+        }
+
+        async function guardarRegistroEInventario() {
+            const respuestasCorrectas = { p1: "sustantivo", p2: "verbo", p3: "adjetivo", p4: "articulo", p5: "pronombre", p6: "adverbio", p7: "preposicion", p8: "conjuncion", p9: "sustantivo", p10: "verbo", p11: "adjetivo", p12: "articulo", p13: "pronombre", p14: "adverbio", p15: "preposicion" };
+            let aciertos = 0;
+            let resueltas = 0;
+            for (let i = 1; i <= 15; i++) {
+                const val = document.getElementById(`p${i}`).value;
+                if (val !== "") resueltas++;
+                if (val === respuestasCorrectas[`p${i}`]) { aciertos++; }
+            }
+            const punteo = Math.round((aciertos / 15) * 100);
+            const registroDTO = { nombre: nombreEstudiante, punteo_total: punteo, preguntas_resueltas: resueltas };
+            try {
+                const respuesta = await fetch('/api/registro', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(registroDTO)
+                });
+                if (respuesta.ok) {
+                    confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 } });
+                    setTimeout(() => {
+                        alert(`🎉✨ ¡Excelente trabajo ${nombreEstudiante}! 🏆\n\n✅ Respuestas acertadas: ${aciertos}/15\n⭐ Tu punteo final es: ${punteo}/100\n📝 Preguntas resueltas: ${resueltas}/15\n\n💾 ¡Tus datos han sido guardados exitosamente! ✨`);
+                        cerrarModal('modalQuiz');
+                        window.location.reload();
+                    }, 500);
+                } else { alert('⚠️ Ocurrió un problema al intentar guardar tu resultado.'); }
+            } catch (error) { console.error(error); alert('📡 No se pudo conectar con la base de datos.'); }
+        }
+
+        /* ============================================================ */
+        /* 📝 HOJAS DE EJERCICIOS PDF - ESTILO CUADERNO ESCOLAR         */
+        /* ============================================================ */
+
+        const VOCAB_CATEGORIAS = [
+            { palabra: "jirafa", cat: "sustantivo", emoji: "🦒" },
+            { palabra: "abuela", cat: "sustantivo", emoji: "👵" },
+            { palabra: "Colombia", cat: "sustantivo", emoji: "🌎" },
+            { palabra: "casa", cat: "sustantivo", emoji: "🏠" },
+            { palabra: "perro", cat: "sustantivo", emoji: "🐕" },
+            { palabra: "gato", cat: "sustantivo", emoji: "🐈" },
+            { palabra: "flor", cat: "sustantivo", emoji: "🌸" },
+            { palabra: "libro", cat: "sustantivo", emoji: "📖" },
+            { palabra: "pequeño", cat: "adjetivo", emoji: "🐭" },
+            { palabra: "rojo", cat: "adjetivo", emoji: "🔴" },
+            { palabra: "bonita", cat: "adjetivo", emoji: "🌸" },
+            { palabra: "verde", cat: "adjetivo", emoji: "🟢" },
+            { palabra: "grande", cat: "adjetivo", emoji: "🐘" },
+            { palabra: "blanco", cat: "adjetivo", emoji: "⚪" },
+            { palabra: "dormir", cat: "verbo", emoji: "😴" },
+            { palabra: "nadar", cat: "verbo", emoji: "🏊" },
+            { palabra: "gritar", cat: "verbo", emoji: "📢" },
+            { palabra: "correr", cat: "verbo", emoji: "🏃" },
+            { palabra: "cantar", cat: "verbo", emoji: "🎤" },
+            { palabra: "bailar", cat: "verbo", emoji: "💃" },
+            { palabra: "el", cat: "articulo", emoji: "📎" },
+            { palabra: "los", cat: "articulo", emoji: "📌" },
+            { palabra: "una", cat: "articulo", emoji: "1️⃣" },
+            { palabra: "unos", cat: "articulo", emoji: "🔢" },
+            { palabra: "yo", cat: "pronombre", emoji: "🙋" },
+            { palabra: "nosotros", cat: "pronombre", emoji: "👥" },
+            { palabra: "usted", cat: "pronombre", emoji: "👤" },
+            { palabra: "ellos", cat: "pronombre", emoji: "👫" },
+            { palabra: "ellas", cat: "pronombre", emoji: "👭" },
+            { palabra: "aquí", cat: "adverbio", emoji: "📍" },
+            { palabra: "bien", cat: "adverbio", emoji: "👍" },
+            { palabra: "ayer", cat: "adverbio", emoji: "📅" },
+            { palabra: "quizás", cat: "adverbio", emoji: "🤔" },
+            { palabra: "lejos", cat: "adverbio", emoji: "🛣️" },
+            { palabra: "con", cat: "preposicion", emoji: "🤝" },
+            { palabra: "a", cat: "preposicion", emoji: "➡️" },
+            { palabra: "hacia", cat: "preposicion", emoji: "⬆️" },
+            { palabra: "sobre", cat: "preposicion", emoji: "⬇️" },
+            { palabra: "pero", cat: "conjuncion", emoji: "🤔" },
+            { palabra: "porque", cat: "conjuncion", emoji: "💡" },
+            { palabra: "aunque", cat: "conjuncion", emoji: "🔀" },
+            { palabra: "es decir", cat: "conjuncion", emoji: "💬" }
+        ];
+
+        const NOMBRES_CATEGORIAS = {
+            sustantivo: "🏷️ Sustantivo",
+            adjetivo: "🎨 Adjetivo",
+            verbo: "⚡ Verbo",
+            articulo: "📌 Artículo",
+            pronombre: "🙋 Pronombre",
+            adverbio: "⏱️ Adverbio",
+            preposicion: "🔗 Preposición",
+            conjuncion: "➕ Conjunción"
+        };
+
+        const CATEGORIAS_KEYS = ["sustantivo","adjetivo","verbo","articulo","pronombre","adverbio","preposicion","conjuncion"];
+
+        function revolver(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+        function tomar(arr, n) { return revolver(arr).slice(0, n); }
+
+        function encabezadoCuaderno(numero, titulo, instruccion) {
+            return `
+            <div class="hoja-header">
+                <h1>✏️ Mi Cuaderno de Poqomam ✨</h1>
+                <div class="subtitulo">Hoja ${numero} · ${titulo}</div>
+                <div class="hoja-datos">
+                    <span>👦 Mi nombre: <span class="linea"></span></span>
+                    <span>📅 Hoy es: <span class="linea"></span></span>
+                    <span>⭐ Punteo: <span class="linea"></span></span>
+                </div>
+            </div>
+            <div class="hoja-instruccion">✏️ ${instruccion}</div>`;
+        }
+        function pieCuaderno(n) {
+            return `<div class="hoja-pie">📝 Hoja ${n} de 10 · ¡Muy bien, sigue practicando! 🎈</div>`;
+        }
+
+        /* HOJA 1 — ¿Qué categoría es? */
+        function hoja1() {
+            const sel = tomar(VOCAB_CATEGORIAS, 8);
+            let h = encabezadoCuaderno(1, "¿Qué categoría es?", "Mira la palabra y marca la categoría gramatical correcta.");
+            sel.forEach((p, i) => {
+                const distract = tomar(CATEGORIAS_KEYS.filter(c => c !== p.cat), 2);
+                const ops = revolver([p.cat, ...distract]);
+                h += `<div class="hoja-pregunta">
+                    <span class="num">${i+1}</span>
+                    <span class="emoji-p">${p.emoji}</span>
+                    <strong>${p.palabra}</strong>
+                    <div class="hoja-opciones">
+                        ${ops.map(o => `<label><input type="radio" name="h1_${i}"> ${NOMBRES_CATEGORIAS[o]}</label>`).join("")}
+                    </div>
+                </div>`;
+            });
+            return h + pieCuaderno(1);
+        }
+
+        /* HOJA 2 — Une la palabra con su categoría */
+        function hoja2() {
+            const sel = tomar(VOCAB_CATEGORIAS, 6);
+            const der = revolver([...sel]);
+            let h = encabezadoCuaderno(2, "Une con una línea", "Une cada palabra con su categoría gramatical.");
+            h += `<div class="hoja-seccion"><h3>✏️ Une las columnas</h3>
+            <div class="empareja-grid">
+                <div class="empareja-col">
+                    ${sel.map((p, i) => `<div class="empareja-item"><span class="num-circulo">${i+1}</span><span class="emoji-i">${p.emoji}</span><span>${p.palabra}</span></div>`).join("")}
+                </div>
+                <div class="empareja-col">
+                    ${der.map((p, i) => `<div class="empareja-item derecha"><span class="num-circulo">${String.fromCharCode(65+i)}</span><span>${NOMBRES_CATEGORIAS[p.cat]}</span></div>`).join("")}
+                </div>
+            </div></div>`;
+            return h + pieCuaderno(2);
+        }
+
+        /* HOJA 3 — Escribe la categoría */
+        function hoja3() {
+            const sel = tomar(VOCAB_CATEGORIAS, 8);
+            let h = encabezadoCuaderno(3, "Escribe la categoría", "Escribe debajo de cada palabra el nombre de su categoría gramatical.");
+            sel.forEach((p, i) => {
+                h += `<div class="hoja-pregunta">
+                    <span class="num">${i+1}</span>
+                    <span class="emoji-p">${p.emoji}</span>
+                    <strong>${p.palabra}</strong>
+                    <div class="hoja-linea"></div>
+                </div>`;
+            });
+            return h + pieCuaderno(3);
+        }
+
+        /* HOJA 4 — Sopa de letras de categorías */
+        function hoja4() {
+            const palabras = ["VERBO", "ADJETIVO", "SUSTANTIVO", "ARTICULO", "PRONOMBRE"];
+            const tamaño = 12;
+            const grid = Array.from({length: tamaño}, () => Array(tamaño).fill(""));
+            const colocadas = [];
+            palabras.forEach(poq => {
+                let ok = false, intentos = 0;
+                while (!ok && intentos < 80) {
+                    intentos++;
+                    const dir = Math.random() < 0.5 ? "H" : "V";
+                    const f = Math.floor(Math.random() * tamaño);
+                    const c = Math.floor(Math.random() * tamaño);
+                    if (dir === "H" && c + poq.length <= tamaño) {
+                        let libre = true;
+                        for (let k = 0; k < poq.length; k++) if (grid[f][c+k] && grid[f][c+k] !== poq[k]) libre = false;
+                        if (libre) { for (let k = 0; k < poq.length; k++) grid[f][c+k] = poq[k]; colocadas.push(poq); ok = true; }
+                    } else if (dir === "V" && f + poq.length <= tamaño) {
+                        let libre = true;
+                        for (let k = 0; k < poq.length; k++) if (grid[f+k][c] && grid[f+k][c] !== poq[k]) libre = false;
+                        if (libre) { for (let k = 0; k < poq.length; k++) grid[f+k][c] = poq[k]; colocadas.push(poq); ok = true; }
+                    }
+                }
+            });
+            const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            for (let f = 0; f < tamaño; f++) for (let c = 0; c < tamaño; c++) if (!grid[f][c]) grid[f][c] = letras[Math.floor(Math.random()*letras.length)];
+            let h = encabezadoCuaderno(4, "Sopa de Categorías", "Busca los nombres de las categorías gramaticales escondidas. ¡Están en las tarjetas de abajo!");
+            h += `<div class="hoja-seccion"><div class="sopa-grid">`;
+            for (let f = 0; f < tamaño; f++) for (let c = 0; c < tamaño; c++) h += `<div>${grid[f][c]}</div>`;
+            h += `</div><div class="sopa-palabras">${colocadas.map(p => `<span>🔎 ${p}</span>`).join("")}</div></div>`;
+            return h + pieCuaderno(4);
+        }
+
+        /* HOJA 5 — Clasifica en el cuadro */
+        function hoja5() {
+            const sel = tomar(VOCAB_CATEGORIAS, 8);
+            let h = encabezadoCuaderno(5, "Clasifica las palabras", "Coloca cada palabra en la columna correcta según su categoría.");
+            h += `<div class="hoja-seccion">
+            <div style="background:#E0F2FE; border:2px solid #4A90E2; border-radius:8px; padding:8px 12px; text-align:center; font-weight:800; margin-bottom:12px; color:#2C5F9E;">📦 Palabras: ${sel.map(p => `<span style="margin:0 6px;">${p.palabra}</span>`).join("")}</div>
+            <div class="contar-grid">
+                <div class="contar-item">
+                    <div class="nombre-c">🏷️ Sustantivos</div>
+                    <div class="caja-dibujo" style="height:120px;"></div>
+                </div>
+                <div class="contar-item">
+                    <div class="nombre-c">🎨 Adjetivos</div>
+                    <div class="caja-dibujo" style="height:120px;"></div>
+                </div>
+                <div class="contar-item">
+                    <div class="nombre-c">⚡ Verbos</div>
+                    <div class="caja-dibujo" style="height:120px;"></div>
+                </div>
+                <div class="contar-item">
+                    <div class="nombre-c">📌 Otros (Artículo, Pronombre, etc.)</div>
+                    <div class="caja-dibujo" style="height:120px;"></div>
+                </div>
+            </div></div>`;
+            return h + pieCuaderno(5);
+        }
+
+        /* HOJA 6 — Verdadero o Falso */
+        function hoja6() {
+            const sel = tomar(VOCAB_CATEGORIAS, 6);
+            let h = encabezadoCuaderno(6, "¿Verdadero o Falso?", "Marca V si la afirmación es correcta o F si es incorrecta.");
+            h += `<div class="hoja-seccion"><div class="vf-lista">`;
+            sel.forEach((p, i) => {
+                const esCorrecta = Math.random() < 0.5;
+                const catMostrada = esCorrecta ? p.cat : CATEGORIAS_KEYS.filter(c => c !== p.cat)[Math.floor(Math.random() * 7)];
+                h += `<div class="vf-item">
+                    <span class="emoji-vf">${p.emoji}</span>
+                    <div class="texto-vf">${i+1}. La palabra <strong>${p.palabra}</strong> es un <strong>${NOMBRES_CATEGORIAS[catMostrada]}</strong>.</div>
+                    <div class="cajas"><div class="caja-v">V</div><div class="caja-f">F</div></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pieCuaderno(6);
+        }
+
+        /* HOJA 7 — Encuentra el intruso */
+        function hoja7() {
+            const sel = tomar(VOCAB_CATEGORIAS, 6);
+            let h = encabezadoCuaderno(7, "Encuentra el Intruso", "En cada fila, marca la palabra que NO pertenece a la misma categoría que las demás.");
+            sel.forEach((p, i) => {
+                const otrasIguales = tomar(VOCAB_CATEGORIAS.filter(x => x.cat === p.cat && x.palabra !== p.palabra), 3);
+                const intruso = tomar(VOCAB_CATEGORIAS.filter(x => x.cat !== p.cat), 1)[0];
+                if (otrasIguales.length < 3) return;
+                const fila = revolver([...otrasIguales, intruso]);
+                h += `<div class="hoja-pregunta">
+                    <span class="num">${i+1}</span>
+                    <div class="hoja-opciones" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
+                        ${fila.map(o => `<label style="justify-content:center;"><input type="radio" name="h7_${i}"> ${o.emoji} ${o.palabra}</label>`).join("")}
+                    </div>
+                </div>`;
+            });
+            return h + pieCuaderno(7);
+        }
+
+        /* HOJA 8 — Ordena el abecedario */
+        function hoja8() {
+            const categoriasOrdenar = revolver(["sustantivo", "adjetivo", "verbo", "articulo", "pronombre", "adverbio"]);
+            let h = encabezadoCuaderno(8, "Escribe una Palabra", "Escribe una palabra para cada categoría gramatical que se te pide.");
+            categoriasOrdenar.forEach((cat, i) => {
+                h += `<div class="hoja-pregunta">
+                    <span class="num">${i+1}</span>
+                    <strong>${NOMBRES_CATEGORIAS[cat]}</strong>
+                    <div class="hoja-linea"></div>
+                </div>`;
+            });
+            return h + pieCuaderno(8);
+        }
+
+        /* HOJA 9 — Colorea la categoría */
+        function hoja9() {
+            let h = encabezadoCuaderno(9, "Pinta las Categorías", "Colorea la caja según la categoría indicada.");
+            const categorias = revolver([
+                {nombre:"sustantivo", color:"#FFD54F", emoji:"🏷️"},
+                {nombre:"adjetivo", color:"#64B5F6", emoji:"🎨"},
+                {nombre:"verbo", color:"#E57373", emoji:"⚡"},
+                {nombre:"articulo", color:"#81C784", emoji:"📌"},
+                {nombre:"pronombre", color:"#BA68C8", emoji:"🙋"},
+                {nombre:"adverbio", color:"#FFB74D", emoji:"⏱️"}
+            ]);
+            h += `<div class="hoja-seccion"><div class="contar-grid">`;
+            categorias.forEach(c => {
+                h += `<div class="contar-item" style="background:#FFFFFF;">
+                    <div class="emoji-c">${c.emoji}</div>
+                    <div class="nombre-c">${NOMBRES_CATEGORIAS[c.nombre]}</div>
+                    <div class="caja-dibujo" style="height:90px; border:2px dashed #4A90E2;"></div>
+                </div>`;
+            });
+            return h + `</div></div>` + pieCuaderno(9);
+        }
+
+        /* HOJA 10 — Repaso Final */
+        function hoja10() {
+            const sel = tomar(VOCAB_CATEGORIAS, 8);
+            let h = encabezadoCuaderno(10, "Gran Repaso Final", "Completa las 3 actividades. ¡Tú puedes!");
+            h += `<div class="hoja-seccion"><h3>1️⃣ Escribe la categoría</h3>`;
+            sel.slice(0, 3).forEach((p, i) => {
+                h += `<div class="hoja-pregunta"><span class="num">${i+1}</span><span class="emoji-p">${p.emoji}</span><strong>${p.palabra}</strong><div class="hoja-linea"></div></div>`;
+            });
+            h += `</div><div class="hoja-seccion"><h3>2️⃣ Escribe un ejemplo</h3>`;
+            const cats = revolver(CATEGORIAS_KEYS).slice(0, 3);
+            cats.forEach((c, i) => {
+                h += `<div class="hoja-pregunta"><span class="num">${i+4}</span><strong>${NOMBRES_CATEGORIAS[c]}</strong><div class="hoja-linea"></div></div>`;
+            });
+            h += `</div><div class="hoja-seccion"><h3>3️⃣ Dibuja un ejemplo</h3>`;
+            h += `<div class="contar-grid">
+                <div class="contar-item"><div class="nombre-c">🏷️ Dibuja un sustantivo</div><div class="caja-dibujo" style="height:100px;"></div></div>
+                <div class="contar-item"><div class="nombre-c">⚡ Dibuja un verbo</div><div class="caja-dibujo" style="height:100px;"></div></div>
+            </div>`;
+            h += `</div>`;
+            return h + pieCuaderno(10);
+        }
+
+        const generadoresHojas = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+        const titulosHojas = {
+            1: "¿Qué categoría es?",
+            2: "Une con una línea",
+            3: "Escribe la categoría",
+            4: "Sopa de Categorías",
+            5: "Clasifica las palabras",
+            6: "¿Verdadero o Falso?",
+            7: "Encuentra el Intruso",
+            8: "Escribe una Palabra",
+            9: "Pinta las Categorías",
+            10: "Gran Repaso Final"
+        };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `<h3>📝 Hoja ${i} · ${titulosHojas[i]}</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll"><div class="hoja-carta" id="hojaCarta${i}">${generadoresHojas[i]()}</div></div>`;
+                cont.appendChild(wrapper);
+            }
+            document.getElementById("modalPDFs").style.display = "flex";
+        }
+
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_Poqomam_Categorias.pdf";
+            const opciones = {
+                margin: 0,
+                filename: nombre,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' },
+                jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opciones).from(el).save();
+        }
+
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const ventana = window.open('', '', 'width=900,height=1200');
+            ventana.document.write('<html><head><title>Hoja ' + n + '</title>');
+            ventana.document.write('<style>body{margin:0;} ' + Array.from(document.styleSheets).map(s => { try { return Array.from(s.cssRules).map(r => r.cssText).join(''); } catch(e){ return ''; } }).join('') + '</style>');
+            ventana.document.write('</head><body>' + el.outerHTML + '</body></html>');
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); ventana.close(); }, 400);
+        }
+    </script>
+</body>
+</html>

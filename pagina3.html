@@ -1,0 +1,773 @@
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="almacenamiento-local.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Poqomam - Aventura Interactiva 🚀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root { --primary: #8A2BE2; --accent-pink: #FF1493; --accent-cyan: #00F5FF; --accent-yellow: #FFD700; --accent-green: #00FF7F; --bg-dark: #0F0C20; --card-bg: rgba(255, 255, 255, 0.95); }
+        * { box-sizing: border-box; font-family: 'Fredoka', cursive, sans-serif; }
+        body { background-color: var(--bg-dark); background-image: radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.4) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(0, 245, 255, 0.3) 0%, transparent 40%), radial-gradient(circle at 50% 50%, rgba(255, 20, 147, 0.25) 0%, transparent 50%); background-attachment: fixed; margin: 0; padding: 24px; color: #2D3748; min-height: 100vh; }
+        .app-header { background: linear-gradient(135deg, #FF1493, #8A2BE2, #00F5FF); background-size: 300% 300%; animation: gradientBG 8s ease infinite; color: white; padding: 25px; border-radius: 28px; text-align: center; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4); border: 3px solid rgba(255, 255, 255, 0.3); }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .app-header h1 { margin: 0; font-size: 38px; font-family: 'Outfit', sans-serif; font-weight: 800; text-shadow: 0 4px 10px rgba(0,0,0,0.3); animation: pulseTitle 2s ease-in-out infinite alternate; }
+        @keyframes pulseTitle { 0% { transform: scale(1); } 100% { transform: scale(1.03); } }
+        .app-header p { margin: 8px 0 0 0; font-size: 19px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .dashboard-bar { background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(16px); border: 2px solid rgba(255, 255, 255, 0.25); border-radius: 22px; padding: 16px 28px; margin-bottom: 30px; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 15px; color: white; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+        .metric-pill { display: flex; align-items: center; gap: 8px; font-size: 18px; }
+        .metric-value { color: var(--accent-cyan); font-weight: 700; font-size: 20px; text-shadow: 0 0 10px rgba(0, 245, 255, 0.5); }
+        .badge-percent { background: var(--accent-green); color: #004D25; padding: 6px 16px; border-radius: 14px; font-weight: 700; box-shadow: 0 0 15px rgba(0, 255, 127, 0.6); }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 26px; margin-bottom: 30px; }
+        .app-card { background: var(--card-bg); border-radius: 26px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; border: 4px solid transparent; box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3); transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); animation: floatCard 4s ease-in-out infinite alternate; }
+        .app-card:nth-child(even) { animation-delay: 1s; }
+        @keyframes floatCard { 0% { transform: translateY(0px); } 100% { transform: translateY(-8px); } }
+        .app-card:hover { transform: translateY(-14px) scale(1.02) !important; border-color: var(--accent-pink); box-shadow: 0 20px 40px rgba(255, 20, 147, 0.4); }
+        .card-icon { font-size: 42px; margin-bottom: 12px; display: inline-block; animation: spinIcon 3s ease-in-out infinite alternate; }
+        @keyframes spinIcon { 0% { transform: rotate(-5deg) scale(1); } 100% { transform: rotate(5deg) scale(1.15); } }
+        .app-card h3 { margin: 0 0 10px 0; font-size: 22px; color: #1A202C; }
+        .app-card p { margin: 0 0 20px 0; font-size: 15px; color: #4A5568; line-height: 1.5; }
+        .btn-action { background: linear-gradient(45deg, #FF1493, #8A2BE2); color: white; border: none; padding: 14px 20px; border-radius: 18px; font-size: 17px; font-weight: 700; cursor: pointer; width: 100%; transition: all 0.2s ease; box-shadow: 0 6px 20px rgba(138, 43, 226, 0.4); text-align: center; position: relative; overflow: hidden; }
+        .btn-action::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(60deg, transparent, rgba(255,255,255,0.3), transparent); transform: rotate(30deg); transition: 0.5s; }
+        .btn-action:hover::after { left: 100%; }
+        .btn-action:hover { transform: scale(1.04); box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6); }
+        .btn-action:active { transform: scale(0.97); }
+        .modal-backdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 12, 32, 0.75); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .modal-backdrop.active { opacity: 1; pointer-events: auto; }
+        .modal-card { background: white; width: 95%; max-width: 750px; max-height: 88vh; border-radius: 32px; padding: 36px; overflow-y: auto; position: relative; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5); transform: scale(0.7) translateY(50px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 4px solid var(--accent-cyan); }
+        .modal-backdrop.active .modal-card { transform: scale(1) translateY(0); }
+        .modal-close { position: absolute; top: 20px; right: 24px; width: 44px; height: 44px; border-radius: 50%; background: #FF1493; color: white; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; box-shadow: 0 4px 12px rgba(255, 20, 147, 0.4); transition: transform 0.2s; z-index: 10; }
+        .modal-close:hover { transform: rotate(90deg) scale(1.15); }
+        .rule-box { background: #F8F9FA; border-left: 6px solid var(--primary); padding: 16px 20px; border-radius: 12px; margin: 16px 0; }
+        .rule-box h4 { margin: 0 0 8px 0; color: var(--primary); font-size: 18px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
+        th, td { padding: 14px; text-align: left; font-size: 15px; }
+        th { background: linear-gradient(90deg, #8A2BE2, #FF1493); color: white; }
+        tr:nth-child(even) { background-color: #F7FAFC; }
+        tr:nth-child(odd) { background-color: #FFFFFF; }
+        .quiz-item { background: #F0F4F8; border: 3px solid #CBD5E0; border-radius: 20px; padding: 22px; margin-bottom: 20px; }
+        .quiz-item p { margin: 0 0 14px 0; font-size: 18px; color: #2D3748; }
+        .quiz-options label { display: block; margin: 10px 0; padding: 14px 18px; background: white; border: 3px solid #E2E8F0; border-radius: 16px; cursor: pointer; font-size: 16px; transition: all 0.2s ease; }
+        .quiz-options label:hover { border-color: var(--accent-pink); background: #FFF0F6; transform: translateX(6px); }
+        .form-input { width: 100%; padding: 18px; margin: 18px 0; border: 3px solid var(--accent-cyan); border-radius: 20px; font-size: 18px; outline: none; box-shadow: 0 4px 12px rgba(0, 245, 255, 0.15); }
+        .form-input:focus { border-color: var(--accent-pink); }
+        .icono-frase { font-size: 40px; display: block; margin-bottom: 5px; animation: spinIcon 3s ease-in-out infinite alternate; }
+
+        /* HOJAS IMPRIMIBLES */
+        .modal-pdf-container { max-width: 95% !important; background: #F4F6F9 !important; }
+        .hojas-lista { display: flex; flex-direction: column; gap: 22px; }
+        .hoja-wrapper { background: #ffffff; border: 3px dashed #FF5722; border-radius: 18px; padding: 14px; box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
+        .hoja-wrapper h3 { font-size: 18px; color: #FF5722; margin-bottom: 10px; text-align: center; }
+        .hoja-acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+        .btn-pdf, .btn-print { padding: 10px 18px; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; color: #fff; transition: .2s ease; }
+        .btn-pdf { background: linear-gradient(135deg, #FF5722, #E91E63); }
+        .btn-print { background: linear-gradient(135deg, #8A2BE2, #0080FF); }
+        .btn-pdf:hover, .btn-print:hover { transform: translateY(-3px); }
+        .hoja-scroll { overflow-x: auto; background: #f3f4f6; border-radius: 10px; padding: 12px; }
+
+        /* HOJA CARTA VERTICAL */
+        .hoja-carta {
+            width: 21.59cm; min-height: 27.94cm;
+            background: #FFFFFF; color: #1a1a1a;
+            padding: 1cm 0.9cm;
+            margin: 0 auto;
+            font-family: 'Comic Sans MS', 'Fredoka', Arial, sans-serif;
+            box-sizing: border-box;
+        }
+        .hoja-carta * { box-sizing: border-box; }
+
+        .hoja-carta .hoja-header {
+            border: 4px dashed #8A2BE2;
+            border-radius: 18px; padding: 12px;
+            margin-bottom: 14px; text-align: center;
+            background: linear-gradient(135deg, #FFE4F2, #E0F7FF);
+        }
+        .hoja-carta .hoja-header h1 { font-size: 24px; color: #8A2BE2; margin: 0 0 4px; font-family: 'Outfit', cursive; }
+        .hoja-carta .hoja-header .emoji-grande { font-size: 32px; }
+        .hoja-carta .hoja-header .subtitulo { font-size: 14px; color: #333; font-weight: 700; margin-top: 4px; }
+        .hoja-carta .hoja-datos { display: flex; justify-content: space-around; flex-wrap: wrap; font-size: 13px; color: #1a1a1a; font-weight: 700; margin-top: 8px; gap: 8px; }
+        .hoja-carta .hoja-datos .linea { display: inline-block; border-bottom: 2px dotted #555; min-width: 100px; margin-left: 4px; }
+
+        .hoja-carta .hoja-instruccion {
+            background: #FFF8E7; border: 3px solid #FF9800;
+            border-radius: 14px; padding: 12px 16px;
+            font-size: 15px; color: #7A4B00; font-weight: 800;
+            margin-bottom: 16px; text-align: center;
+        }
+        .hoja-carta .hoja-seccion { margin-bottom: 16px; }
+        .hoja-carta .hoja-seccion h3 {
+            font-size: 17px; color: #fff; background: #8A2BE2;
+            padding: 7px 14px; border-radius: 999px;
+            display: inline-block; margin-bottom: 12px;
+        }
+        .hoja-carta .hoja-pregunta {
+            font-size: 16px; margin-bottom: 10px; padding: 10px 12px;
+            background: #F0F8FF; border: 2px solid #B0D8FF; border-radius: 12px;
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        }
+        .hoja-carta .hoja-pregunta .emoji-p { font-size: 26px; flex-shrink: 0; }
+        .hoja-carta .hoja-pregunta .num {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: #FF9800; color: #fff;
+            width: 28px; height: 28px; line-height: 28px;
+            text-align: center; border-radius: 50%;
+            font-weight: 900; font-size: 14px; flex-shrink: 0;
+        }
+        .hoja-carta .hoja-pregunta strong { color: #8A2BE2; font-size: 17px; }
+
+        .hoja-carta .hoja-opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; width: 100%; }
+        .hoja-carta .hoja-opciones label {
+            font-size: 15px; color: #1a1a1a; background: #fff;
+            border: 2px solid #93c5fd; border-radius: 12px; padding: 8px;
+            display: flex; align-items: center; gap: 6px; font-weight: 700;
+        }
+        .hoja-carta .hoja-opciones input[type="radio"] { transform: scale(1.4); }
+
+        .hoja-carta .hoja-linea { border-bottom: 3px dotted #8A2BE2; height: 30px; margin: 6px 0 6px 36px; }
+
+        .hoja-carta .empareja-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 10px; }
+        .hoja-carta .empareja-col { display: flex; flex-direction: column; gap: 10px; }
+        .hoja-carta .empareja-item {
+            background: #FFFACD; border: 3px solid #FFD700;
+            border-radius: 12px; padding: 10px 12px; font-size: 15px; font-weight: 800;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .hoja-carta .empareja-item .num-circulo {
+            background: #FF9800; color: #fff; width: 26px; height: 26px; line-height: 26px;
+            text-align: center; border-radius: 50%; font-size: 13px; flex-shrink: 0;
+        }
+        .hoja-carta .empareja-item .emoji-i { font-size: 24px; }
+        .hoja-carta .empareja-item.derecha { background: #E6FFF2; border-color: #22c55e; }
+        .hoja-carta .empareja-item.derecha .num-circulo { background: #16a34a; }
+
+        .hoja-carta .sopa-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; max-width: 340px; margin: 0 auto; }
+        .hoja-carta .sopa-grid div {
+            aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+            font-size: 16px; font-weight: 900;
+            border: 2px solid #93c5fd; background: #EFF6FF;
+            color: #1E3A8A; border-radius: 6px;
+        }
+        .hoja-carta .sopa-palabras { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+        .hoja-carta .sopa-palabras span {
+            background: #FFFACD; border: 3px solid #FFD700;
+            padding: 5px 12px; border-radius: 999px;
+            color: #7A4B00; font-weight: 900; font-size: 14px;
+        }
+
+        .hoja-carta .vf-lista { display: flex; flex-direction: column; gap: 10px; }
+        .hoja-carta .vf-item {
+            display: flex; align-items: center; gap: 12px;
+            background: #E6FFF2; border: 3px solid #86EFAC;
+            border-radius: 12px; padding: 10px 12px;
+        }
+        .hoja-carta .vf-item .emoji-vf { font-size: 28px; }
+        .hoja-carta .vf-item .texto-vf { flex: 1; font-size: 15px; font-weight: 800; color: #14532D; }
+        .hoja-carta .vf-item .cajas { display: flex; gap: 8px; }
+        .hoja-carta .vf-item .caja-v, .hoja-carta .vf-item .caja-f {
+            width: 38px; height: 38px; border: 3px solid #1a1a1a; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; font-weight: 900; background: #fff;
+        }
+
+        .hoja-carta .contar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .hoja-carta .contar-item {
+            background: #FFF5EB; border: 3px solid #FDB974;
+            border-radius: 14px; padding: 12px; text-align: center;
+        }
+        .hoja-carta .contar-item .emoji-c { font-size: 42px; margin-bottom: 6px; }
+        .hoja-carta .contar-item .nombre-c { font-size: 14px; font-weight: 800; color: #7A3300; margin-bottom: 6px; }
+        .hoja-carta .contar-item .caja-dibujo {
+            border: 2px dashed #F97316; border-radius: 10px;
+            height: 65px; background: #FFEDD5;
+        }
+
+        .hoja-carta .colorear-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+        .hoja-carta .colorear-item {
+            text-align: center; border: 3px solid #CBD5E1;
+            border-radius: 14px; padding: 10px; background: #F8FAFC;
+        }
+        .hoja-carta .colorear-item .circulo-color {
+            width: 65px; height: 65px; border-radius: 50%;
+            margin: 0 auto 8px; border: 3px solid #1a1a1a;
+        }
+        .hoja-carta .colorear-item .nombre-color { font-size: 13px; font-weight: 900; color: #1a1a1a; }
+
+        .hoja-carta .hoja-pie {
+            margin-top: 18px; border-top: 3px dashed #8A2BE2;
+            padding-top: 8px; font-size: 12px;
+            color: #4A5568; text-align: center; font-weight: 700;
+        }
+
+        @media(max-width:900px) { .hoja-carta { width: 100%; min-height: auto; padding: 14px; } }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" style="position: fixed; top: 15px; left: 15px; z-index: 99999; background: linear-gradient(135deg, #ff5722, #e91e63); color: white; padding: 14px 24px; text-decoration: none; border-radius: 12px; font-family: Arial, sans-serif; font-weight: bold; font-size: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 25px rgba(255,87,34,0.7); border: 3px solid white; display: flex; align-items: center; gap: 8px;">
+        ⬅ 🏠 VOLVER AL MENÚ
+    </a>
+
+    <header class="app-header">
+        <h1>✨ Idioma Poqomam ✨</h1>
+        <p>🚀 Módulo Interactivo: Construcción de Frases y Adjetivos 🌟</p>
+    </header>
+
+    <div class="dashboard-bar">
+        <div class="metric-pill"><span>👤 Jugador:</span><span class="metric-value" id="topNombre">Estudiante</span></div>
+        <div class="metric-pill"><span>⭐ Puntaje:</span><span class="metric-value" id="topPuntaje">0</span></div>
+        <div class="metric-pill"><span>🎯 Preguntas:</span><span class="metric-value" id="topTotal">0</span></div>
+        <div class="metric-pill"><span>🏆 Aciertos:</span><span class="badge-percent" id="topPorcentaje">0%</span></div>
+    </div>
+
+    <main class="cards-grid">
+        <div class="app-card">
+            <div><span class="card-icon">📘</span><h3>1️⃣ 📘 Repaso Gramatical</h3><p>🔍 Descubre el concepto fundamental de los adjetivos en idioma Poqomam 🇬🇹</p></div>
+            <button class="btn-action" onclick="abrirModal('modalGramatica')">🚀 ¡Explorar Lección!</button>
+        </div>
+        <div class="app-card">
+            <div><span class="card-icon">🎨</span><h3>2️⃣ 🎨 Uso de Artículos</h3><p>📌 Aprende cómo usar "El", "La", "Los", "Las", "Un/Una" y diminutivos ✨</p></div>
+            <button class="btn-action" style="background: linear-gradient(45deg, #00F5FF, #0080FF);" onclick="abrirModal('modalArticulos')">🔖 ¡Ver Artículos!</button>
+        </div>
+        <div class="app-card">
+            <div><span class="card-icon">🧩</span><h3>3️⃣ 🧩 Reglas Sintácticas</h3><p>📐 Todas las reglas para construir frases de 2 y 3 palabras (singular y plural) ✨</p></div>
+            <button class="btn-action" style="background: linear-gradient(45deg, #FFD700, #FF8C00); color: #000;" onclick="abrirModal('modalReglas')">📋 ¡Ver Reglas!</button>
+        </div>
+        <div class="app-card">
+            <div><span class="card-icon">🌟</span><h3>4️⃣ 🌟 20 Ejemplos Prácticos</h3><p>📖 Consulta las 20 oraciones clasificadas por su estructura gramatical 🎯</p></div>
+            <button class="btn-action" style="background: linear-gradient(45deg, #00FF7F, #00B894); color: #004D25;" onclick="abrirModal('modalEjemplos')">👀 ¡Ver Ejemplos!</button>
+        </div>
+        <div class="app-card">
+            <div><span class="card-icon">🎮</span><h3>5️⃣ 🎮 Examen Interactivo</h3><p>⚡ Demuestra tu destreza respondiendo la trivia de 20 preguntas 🏆</p></div>
+            <button class="btn-action" style="background: linear-gradient(45deg, #FF1493, #FF4500);" onclick="abrirModal('modalQuiz')">🕹️ ¡Jugar Ahora!</button>
+        </div>
+        <div class="app-card">
+            <div><span class="card-icon">🖨️</span><h3>6️⃣ 📄 Hojas Impresibles</h3><p>🎨 10 Hojas de ejercicios a color listas para descargar o imprimir en PDF (Tamaño Carta) ✨</p></div>
+            <button class="btn-action" style="background: linear-gradient(45deg, #FF5722, #FFC107); color: #FFF;" onclick="abrirModalPDFs()">📥 ¡Ver Ejercicios!</button>
+        </div>
+    </main>
+
+    <!-- MODAL INTRODUCCIÓN -->
+    <div class="modal-backdrop" id="modalIntroduccion">
+        <div class="modal-card" style="text-align: center;">
+            <div class="modal-close" onclick="cerrarModal('modalIntroduccion')">&times;</div>
+            <h2 style="color: var(--accent-pink); font-size: 28px; margin-top: 5px;">🗺️ ✨ ¡Bienvenido al Módulo de Aprendizaje! ✨</h2>
+            <div style="background: #FFF0F6; border: 2px dashed var(--accent-pink); padding: 22px; border-radius: 20px; text-align: left; margin: 20px 0;">
+                <h4 style="margin: 0 0 10px 0; color: var(--primary); font-size: 18px;">🎯 ¿Qué aprenderás hoy?</h4>
+                <p style="font-size: 16px; line-height: 1.6; color: #4A5568; margin: 0 0 15px 0;">🌟 <strong>En el juego anterior</strong> aprendimos a usar los artículos <strong>ma'</strong> (el/la), <strong>su</strong> (el/la pequeño), <strong>naj</strong> (un/una) y <strong>take'</strong> (los/las) junto a los sustantivos. 🏷️</p>
+                <p style="font-size: 16px; line-height: 1.6; color: #4A5568; margin: 0 0 15px 0;">✨ En esta unidad interactiva aprenderemos a describir objetos, animales y personas en <strong>Poqomam 🇬🇹</strong> combinando sustantivos, adjetivos y artículos de manera precisa ✨</p>
+                <h4 style="margin: 0 0 10px 0; color: var(--primary); font-size: 18px;">📌 Ruta de aprendizaje 🗺️:</h4>
+                <ul style="margin: 0; padding-left: 20px; color: #4A5568; font-size: 15px; line-height: 1.6;">
+                    <li>🔍 <strong>Explora la Teoría:</strong> Repasa la posición de los adjetivos y el uso de los artículos (singulares, plurales y diminutivos) 📚</li>
+                    <li>📖 <strong>Revisa Ejemplos:</strong> Examina 20 frases construidas paso a paso para fijar lo aprendido ✨</li>
+                    <li>🎮 <strong>Ponte a Prueba:</strong> Completa el examen interactivo de 20 preguntas y acumula el mejor puntaje 🏆</li>
+                </ul>
+            </div>
+            <button class="btn-action" style="max-width: 280px; margin-top: 10px;" onclick="cerrarModal('modalIntroduccion')">🚀✨ ¡Comenzar Lección! ✨🚀</button>
+        </div>
+    </div>
+
+    <!-- MODAL GRAMÁTICA -->
+    <div class="modal-backdrop" id="modalGramatica">
+        <div class="modal-card">
+            <div class="modal-close" onclick="cerrarModal('modalGramatica')">&times;</div>
+            <h2 style="color: var(--primary);">📖 Uso de los Adjetivos ✨</h2>
+            <p style="font-size: 17px; line-height: 1.6;">🌟 Sabemos que los adjetivos acompañan al sustantivo, lo describen y los clasifican 🎨</p>
+            <div class="rule-box">
+                <h4>🇬🇧 Semejanza con el idioma Inglés:</h4>
+                <p style="margin: 0; font-size: 16px; line-height: 1.6;">✨ En el idioma poqomam el adjetivo tiene la misma regla gramatical que el idioma inglés; ya que <strong>se escribe antes del sustantivo</strong> y <strong>se pronuncia antes del sustantivo</strong>; pero se comprende como si fuera escrito después del sustantivo 🧠</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ARTÍCULOS -->
+    <div class="modal-backdrop" id="modalArticulos">
+        <div class="modal-card">
+            <div class="modal-close" onclick="cerrarModal('modalArticulos')">&times;</div>
+            <h2 style="color: #0080FF;">✨ Uso de Artículos 📌</h2>
+            <p style="font-size: 16px;">🌟 Construiremos frases combinando tres elementos: <strong>🏷️ Sustantivo, 🎨 Adjetivo y 📌 Artículo</strong></p>
+            <table>
+                <thead><tr><th>📂 Uso / Tipo</th><th>📌 Artículo Poqomam</th><th>🇪🇸 Significado en Español</th></tr></thead>
+                <tbody>
+                    <tr><td>🔢 Plural</td><td><strong>take' / tak'e</strong></td><td>Los / Las</td></tr>
+                    <tr><td>1️⃣ Singular General</td><td><strong>ma'</strong></td><td>El / La</td></tr>
+                    <tr><td>🐜 Singular Pequeño</td><td><strong>su</strong></td><td>El / La (diminutivo)</td></tr>
+                    <tr><td>🆕 Indefinido</td><td><strong>naj</strong></td><td>Un / Una</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL REGLAS -->
+    <div class="modal-backdrop" id="modalReglas">
+        <div class="modal-card">
+            <div class="modal-close" onclick="cerrarModal('modalReglas')">&times;</div>
+            <h2 style="color: #FF8C00;">🧩 Reglas Gramaticales Completas ✨</h2>
+            <div class="rule-box" style="border-left-color: #FF1493;">
+                <h4>1️⃣ Frases de Dos Palabras (Adjetivo + Sustantivo) 🎨🏷️</h4>
+                <p style="margin: 0 0 10px 0;">📝 Regla para construir una frase de dos palabras haciendo uso de un adjetivo con un sustantivo:</p>
+                <ol style="margin: 0; padding-left: 20px;"><li>✍️ Escribir el adjetivo</li><li>📝 Escribir el sustantivo</li></ol>
+                <p style="margin: 8px 0 0 0; font-style: italic; color: #718096;">💡 &rarr; La regla es similar al idioma inglés 🇬🇧 (Ej: <strong>moox paat</strong> = 🏠 Casa bonita ✨)</p>
+            </div>
+            <div class="rule-box" style="border-left-color: #8A2BE2;">
+                <h4>2️⃣ Frases de Tres Palabras en Plural (Uso de "take'") 🔢✨</h4>
+                <p style="margin: 0 0 10px 0;">📚 Adjetivos y sustantivos en plural haciendo uso del artículo <strong>take'</strong> (los/las) 📌 Regla:</p>
+                <ol style="margin: 0; padding-left: 20px;"><li>📌 Se escribe el artículo (take')</li><li>🎨 Se escribe el adjetivo</li><li>🏷️ Se escribe el sustantivo</li></ol>
+                <p style="margin: 8px 0 0 0; font-style: italic; color: #718096;">(Ej: <strong>take' rax paat</strong> = 🏠 Las casas verdes 🟢)</p>
+            </div>
+            <div class="rule-box" style="border-left-color: #00F5FF;">
+                <h4>3️⃣ Frases de Tres Palabras en Singular (Uso de "ma'" / "su" / "naj") 1️⃣✨</h4>
+                <p style="margin: 0 0 10px 0;">🌟 Adjetivos y sustantivos en singular haciendo uso del artículo <strong>ma'</strong> (el/la) o diminutivos/indefinidos 📌 Regla:</p>
+                <ol style="margin: 0; padding-left: 20px;"><li>📌 Se escribe el artículo</li><li>🎨 Se escribe el adjetivo</li><li>🏷️ Se escribe el sustantivo</li></ol>
+                <p style="margin: 8px 0 0 0; font-style: italic; color: #718096;">(Ej: <strong>ma' moox ixaq</strong> = 👩 La mujer hermosa ✨)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EJEMPLOS -->
+    <div class="modal-backdrop" id="modalEjemplos">
+        <div class="modal-card">
+            <div class="modal-close" onclick="cerrarModal('modalEjemplos')">&times;</div>
+            <h2 style="color: #00B894;">🌟 20 Ejemplos Prácticos 🇬🇹✨</h2>
+            <table>
+                <thead><tr><th>#️⃣</th><th>🇪🇸 Español</th><th>🇬🇹 Poqomam</th><th>📐 Estructura Gramatical</th></tr></thead>
+                <tbody>
+                    <tr><td>1️⃣</td><td><span class="icono-frase">🏠</span>Casa bonita</td><td>moox paat</td><td>🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>2️⃣</td><td><span class="icono-frase">🐱</span>Gato blanco</td><td>saq miix</td><td>🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>3️⃣</td><td><span class="icono-frase">🐔</span>Gallina amarilla</td><td>q'an ak'ach</td><td>🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>4️⃣</td><td><span class="icono-frase">👩</span>Mujer alta</td><td>nem ru k'ii ixaaq</td><td>🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>5️⃣</td><td><span class="icono-frase">🐟</span>Pez gris</td><td>chaj car</td><td>🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>6️⃣</td><td><span class="icono-frase">🏠</span>Las casas verdes</td><td>take' rax paat</td><td>📌 Plural + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>7️⃣</td><td><span class="icono-frase">🌳</span>Los árboles pequeños</td><td>take' piit chee'</td><td>📌 Plural + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>8️⃣</td><td><span class="icono-frase">🦋</span>Las mariposas amarillas</td><td>tak'e q'an p'aramp'areb'</td><td>📌 Plural + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>9️⃣</td><td><span class="icono-frase">🐵</span>Los monos grises</td><td>take' chaj k'oy</td><td>📌 Plural + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>🔟</td><td><span class="icono-frase">👩</span>La mujer hermosa</td><td>ma' moox ixaq</td><td>📌 Singular + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>1️⃣1️⃣</td><td><span class="icono-frase">🏪</span>El mercado grande</td><td>ma' nem k'ay'al</td><td>📌 Singular + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>1️⃣2️⃣</td><td><span class="icono-frase">🐱</span>El gato blanco</td><td>ma' saq miix</td><td>📌 Singular + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>1️⃣3️⃣</td><td><span class="icono-frase">🐱</span>El gato pequeño</td><td>su piit miix</td><td>📌 Diminutivo + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>1️⃣4️⃣</td><td><span class="icono-frase">🐶</span>El perro grande</td><td>ma' nem tz'ii'</td><td>📌 Singular + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>1️⃣5️⃣</td><td><span class="icono-frase">🐶</span>El perro pequeño</td><td>su piit tz'ii'</td><td>📌 Diminutivo + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>1️⃣6️⃣</td><td><span class="icono-frase">👶</span>Un bebé grande</td><td>naj nem yotz'</td><td>📌 Indefinido + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>1️⃣7️⃣</td><td><span class="icono-frase">🪨</span>Una piedra bonita</td><td>naj moox ab'aj</td><td>📌 Indefinido + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>1️⃣8️⃣</td><td><span class="icono-frase">🌸</span>Las flores amarillas</td><td>take' q'an istz'ob'</td><td>📌 Plural + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>1️⃣9️⃣</td><td><span class="icono-frase">💧</span>El río grande</td><td>ma' nem haa'</td><td>📌 Singular + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                    <tr><td>2️⃣0️⃣</td><td><span class="icono-frase">👦</span>Los niños pequeños</td><td>take' piit k'oson</td><td>📌 Plural + 🎨 Adjetivo + 🏷️ Sustantivo</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- MODAL QUIZ -->
+    <div class="modal-backdrop" id="modalQuiz">
+        <div class="modal-card">
+            <div class="modal-close" onclick="cerrarModal('modalQuiz')">&times;</div>
+            <div id="quizNombre" style="text-align: center;">
+                <h2 style="color: var(--primary);">🎯 Trivia Poqomam 🏆</h2>
+                <p style="font-size: 18px; color: #4A5568; margin: 15px 0;">✏️ Antes de empezar, escribe tu nombre:</p>
+                <input type="text" id="inputNombreAlumno" class="form-input" placeholder="✏️ Escribe tu nombre aquí..." autocomplete="off">
+                <button class="btn-action" onclick="comenzarQuiz()">🚀✨ ¡Empezar Quiz! ✨🚀</button>
+            </div>
+            <div id="quizCuerpo" style="display: none;">
+                <h2 style="color: var(--primary);">🎯 Trivia Poqomam (20 Preguntas) 📝</h2>
+                <p style="text-align:center; color: var(--accent-pink); font-weight:700; margin-bottom:15px;">👤 Jugador: <span id="nombreJugadorMostrado">-</span></p>
+                <div id="preguntasContenedor">⏳ Cargando preguntas... 🎮</div>
+                <button class="btn-action" style="margin-top: 20px;" onclick="finalizarQuiz()">🏆 Finalizar Juego 🎉</button>
+            </div>
+            <div id="quizResultado" style="display: none; text-align: center;">
+                <h2 id="resTitulo" style="color: var(--accent-pink); font-size: 30px;"></h2>
+                <p id="resPunteo" style="font-size: 24px; font-weight: bold; color: var(--primary);"></p>
+                <button class="btn-action" style="max-width: 220px;" onclick="reiniciarQuizModal()">🎉 ¡Genial! 🎉</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL IMPRIMIBLES (10 HOJAS PDF) -->
+    <div class="modal-backdrop" id="modalPDFs">
+        <div class="modal-card modal-pdf-container">
+            <div class="modal-close" onclick="cerrarModal('modalPDFs')">&times;</div>
+            <h2 style="color: #FF5722; font-size: 26px; margin: 0 0 8px 0; text-align: center;">🖨️ Hojas de Ejercicios para Niños ✏️</h2>
+            <p style="font-size: 16px; color: #555; margin: 0 0 20px 0; text-align: center;">
+                Cada hoja se puede descargar en PDF o imprimir en tamaño carta vertical.
+            </p>
+            <div class="hojas-lista" id="hojasLista"></div>
+        </div>
+    </div>
+
+    <script>
+        let nombreAlumnoActual = "";
+
+        window.onload = function () {
+            abrirModal('modalIntroduccion');
+            cargarPreguntas();
+        };
+
+        function abrirModal(id) {
+            if (id === 'modalQuiz') { 
+                document.getElementById('quizNombre').style.display = 'block';
+                document.getElementById('quizCuerpo').style.display = 'none';
+                document.getElementById('quizResultado').style.display = 'none';
+                document.getElementById('inputNombreAlumno').value = "";
+            }
+            document.getElementById(id).classList.add('active');
+        }
+
+        function cerrarModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        function comenzarQuiz() {
+            const nombre = document.getElementById('inputNombreAlumno').value.trim();
+            if (nombre === "") {
+                alert("⚠️ ¡Por favor escribe tu nombre para empezar! ✏️");
+                return;
+            }
+            nombreAlumnoActual = nombre;
+            document.getElementById('nombreJugadorMostrado').textContent = nombre;
+            document.getElementById('topNombre').textContent = nombre;
+            document.getElementById('quizNombre').style.display = 'none';
+            document.getElementById('quizCuerpo').style.display = 'block';
+            renderizarEjercicios();
+        }
+
+        let listaPreguntas = [];
+
+        function cargarPreguntas() {
+            listaPreguntas = [
+                { espanol: "Casa bonita", poqomam: "moox paat" },
+                { espanol: "Gato blanco", poqomam: "saq miix" },
+                { espanol: "Gallina amarilla", poqomam: "q'an ak'ach" },
+                { espanol: "Mujer alta", poqomam: "nem ru k'ii ixaaq" },
+                { espanol: "Pez gris", poqomam: "chaj car" },
+                { espanol: "Las casas verdes", poqomam: "take' rax paat" },
+                { espanol: "Los árboles pequeños", poqomam: "take' piit chee'" },
+                { espanol: "Las mariposas amarillas", poqomam: "tak'e q'an p'aramp'areb'" },
+                { espanol: "Los monos grises", poqomam: "take' chaj k'oy" },
+                { espanol: "La mujer hermosa", poqomam: "ma' moox ixaq" },
+                { espanol: "El mercado grande", poqomam: "ma' nem k'ay'al" },
+                { espanol: "El gato blanco", poqomam: "ma' saq miix" },
+                { espanol: "El gato pequeño", poqomam: "su piit miix" },
+                { espanol: "El perro grande", poqomam: "ma' nem tz'ii'" },
+                { espanol: "El perro pequeño", poqomam: "su piit tz'ii'" },
+                { espanol: "Un bebé grande", poqomam: "naj nem yotz'" },
+                { espanol: "Una piedra bonita", poqomam: "naj moox ab'aj" },
+                { espanol: "Las flores amarillas", poqomam: "take' q'an istz'ob'" },
+                { espanol: "El río grande", poqomam: "ma' nem haa'" },
+                { espanol: "Los niños pequeños", poqomam: "take' piit k'oson" }
+            ];
+        }
+
+        function renderizarEjercicios() {
+            const contenedor = document.getElementById('preguntasContenedor');
+            if (!contenedor) return;
+            contenedor.innerHTML = '';
+            let dataset = [...listaPreguntas];
+            document.getElementById('topTotal').textContent = dataset.length;
+            dataset.forEach((q, index) => {
+                let opciones = [q.poqomam];
+                while (opciones.length < 3 && listaPreguntas.length > 1) {
+                    let azar = listaPreguntas[Math.floor(Math.random() * listaPreguntas.length)].poqomam;
+                    if (!opciones.includes(azar)) opciones.push(azar);
+                }
+                opciones.sort(() => 0.5 - Math.random());
+                let html = `<div class="quiz-item" data-correcta="${q.poqomam}"><p><strong>${index + 1}. 🤔 ¿Cómo se dice "${q.espanol}" en Poqomam? 🧐</strong></p><div class="quiz-options">${opciones.map(opt => `<label><input type="radio" name="preg_${index}" value="${opt}"> ${opt}</label>`).join('')}</div></div>`;
+                contenedor.innerHTML += html;
+            });
+        }
+
+        async function finalizarQuiz() {
+            const items = document.querySelectorAll('.quiz-item');
+            let puntaje = 0;
+            let total = items.length;
+            items.forEach((item, idx) => {
+                const correcta = item.getAttribute('data-correcta');
+                const seleccionada = document.querySelector(`input[name="preg_${idx}"]:checked`);
+                if (seleccionada && seleccionada.value === correcta) { puntaje++; }
+            });
+            const porcentaje = ((puntaje / total) * 100).toFixed(2);
+            document.getElementById('topPuntaje').textContent = puntaje;
+            document.getElementById('topTotal').textContent = total;
+            document.getElementById('topPorcentaje').textContent = porcentaje + '%';
+            document.getElementById('quizCuerpo').style.display = 'none';
+            document.getElementById('quizResultado').style.display = 'block';
+            document.getElementById('resTitulo').textContent = `🎉 ¡Felicidades ${nombreAlumnoActual}! 🏆`;
+            document.getElementById('resPunteo').textContent = `⭐ Obtuviste ${puntaje} de ${total} aciertos (${porcentaje}%). ✨`;
+
+            try {
+                await fetch('/api/adjetivos/guardar-resultado', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        nombrePersona: nombreAlumnoActual, 
+                        puntaje: puntaje, 
+                        totalPreguntas: total, 
+                        porcentaje: parseFloat(porcentaje) 
+                    })
+                });
+                console.log("✅ Resultado guardado con el nombre:", nombreAlumnoActual);
+            } catch (err) { 
+                console.error("❌ Error al guardar:", err); 
+            }
+        }
+
+        function reiniciarQuizModal() {
+            document.getElementById('quizResultado').style.display = 'none';
+            document.getElementById('quizCuerpo').style.display = 'block';
+            cerrarModal('modalQuiz');
+        }
+
+        /* ============================================================ */
+        /* 📄 HOJAS DE EJERCICIOS PDF - VERSIÓN INFANTIL (BLOQUE 3)     */
+        /* ============================================================ */
+
+        const DIBUJOS = {
+            "casa": "🏠", "gato": "🐈", "gallina": "🐔", "perro": "🐕", "pez": "🐟",
+            "niño": "👦", "niña": "👧", "mujer": "👩", "bebé": "👶", "árbol": "🌳",
+            "flor": "🌸", "mariposa": "🦋", "mono": "🐒", "piedra": "🪨", "río": "💧",
+            "mercado": "🏪", "blanco": "⚪", "negro": "⚫", "amarillo": "🟡",
+            "verde": "🟢", "rojo": "🔴", "gris": "🩶", "grande": "🐘", "pequeño": "🐜",
+            "bonita": "🌸", "bonito": "🌸", "hermosa": "🌸", "alto": "🦒"
+        };
+        function dibujoDe(espanol) {
+            const p = (espanol || "").toLowerCase().trim();
+            if (DIBUJOS[p]) return DIBUJOS[p];
+            for (const k in DIBUJOS) if (p.includes(k)) return DIBUJOS[k];
+            return "✨";
+        }
+
+        /* Vocabulario del Bloque 3 (adjetivos + sustantivos) */
+        const VOCAB_HOJAS = [
+            {es:"casa bonita", poq:"moox paat", adjetivo:"moox", sustantivo:"paat"},
+            {es:"gato blanco", poq:"saq miix", adjetivo:"saq", sustantivo:"miix"},
+            {es:"gallina amarilla", poq:"q'an ak'ach", adjetivo:"q'an", sustantivo:"ak'ach"},
+            {es:"pez gris", poq:"chaj car", adjetivo:"chaj", sustantivo:"car"},
+            {es:"árbol pequeño", poq:"piit chee'", adjetivo:"piit", sustantivo:"chee'"},
+            {es:"perro grande", poq:"nem tz'ii'", adjetivo:"nem", sustantivo:"tz'ii'"},
+            {es:"flor amarilla", poq:"q'an istz'ob'", adjetivo:"q'an", sustantivo:"istz'ob'"},
+            {es:"niño pequeño", poq:"piit k'oson", adjetivo:"piit", sustantivo:"k'oson"},
+            {es:"piedra bonita", poq:"moox ab'aj", adjetivo:"moox", sustantivo:"ab'aj"},
+            {es:"mujer hermosa", poq:"moox ixaq", adjetivo:"moox", sustantivo:"ixaq"}
+        ];
+
+        function revolver(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+        function tomar(arr, n) { return revolver(arr).slice(0, n); }
+
+        function encabezadoHojaInfantil(numero, titulo, instruccion) {
+            return `
+            <div class="hoja-header">
+                <div class="emoji-grande">🌟🐦🌟</div>
+                <h1>Poqomam para Niños</h1>
+                <div class="subtitulo">Hoja ${numero} · ${titulo}</div>
+                <div class="hoja-datos">
+                    <span>👦 Mi nombre: <span class="linea"></span></span>
+                    <span>📅 Hoy es: <span class="linea"></span></span>
+                </div>
+            </div>
+            <div class="hoja-instruccion"><span class="emoji">👉</span> ${instruccion}</div>`;
+        }
+        function pieHojaInfantil(n) {
+            return `<div class="hoja-pie">🎈 Hoja ${n} de 10 · ¡Muy bien! Sigue aprendiendo Poqomam 🎈</div>`;
+        }
+
+        /* HOJA 1 — MIRA EL DIBUJO Y ELIGE */
+        function hoja1() {
+            const pregs = tomar(VOCAB_HOJAS, 6);
+            let h = encabezadoHojaInfantil(1, "Mira el dibujo 👀", "Mira el dibujo y marca la frase correcta en Poqomam.");
+            pregs.forEach((p, i) => {
+                const distract = tomar(VOCAB_HOJAS.filter(x => x.poq !== p.poq).map(x => x.poq), 2);
+                const ops = revolver([p.poq, ...distract]);
+                h += `<div class="hoja-pregunta"><span class="num">${i+1}</span><span class="emoji-p">${dibujoDe(p.es.split(" ")[1] || p.es)}</span><strong>${p.es}</strong><div class="hoja-opciones">${ops.map(o => `<label><input type="radio" name="h1_${i}"> ${o}</label>`).join("")}</div></div>`;
+            });
+            return h + pieHojaInfantil(1);
+        }
+
+        /* HOJA 2 — UNE CON UNA LÍNEA */
+        function hoja2() {
+            const sel = tomar(VOCAB_HOJAS, 5);
+            const der = revolver([...sel]);
+            let h = encabezadoHojaInfantil(2, "Une con una línea ✏️", "Une cada dibujo con su frase en Poqomam.");
+            h += `<div class="hoja-seccion"><h3>✏️ Une los dibujos con las frases</h3>
+            <div class="empareja-grid">
+                <div class="empareja-col">
+                    ${sel.map((p, i) => `<div class="empareja-item"><span class="num-circulo">${i+1}</span><span class="emoji-i">${dibujoDe(p.sustantivo)}</span><span>${p.es}</span></div>`).join("")}
+                </div>
+                <div class="empareja-col">
+                    ${der.map((p, i) => `<div class="empareja-item derecha"><span class="num-circulo">${String.fromCharCode(65+i)}</span><span>${p.poq}</span></div>`).join("")}
+                </div>
+            </div></div>`;
+            return h + pieHojaInfantil(2);
+        }
+
+        /* HOJA 3 — ESCRIBE LA PALABRA */
+        function hoja3() {
+            const sel = tomar(VOCAB_HOJAS, 6);
+            let h = encabezadoHojaInfantil(3, "Escribe la frase ✍️", "Mira el dibujo y escribe la frase completa en Poqomam. ¡Ya te damos pistas!");
+            sel.forEach((p, i) => {
+                h += `<div class="hoja-pregunta"><span class="num">${i+1}</span><span class="emoji-p">${dibujoDe(p.sustantivo)}</span><strong>${p.es}</strong><div style="width:100%; text-align:center; font-size:15px; color:#8A2BE2; margin-top:6px;">Pistas: adjetivo <strong>${p.adjetivo[0].toUpperCase()}____</strong> · sustantivo <strong>${p.sustantivo[0].toUpperCase()}____</strong></div><div class="hoja-linea"></div></div>`;
+            });
+            return h + pieHojaInfantil(3);
+        }
+
+        /* HOJA 4 — COLOREA EL CORRECTO (SIN "significa") */
+        function hoja4() {
+            const sel = tomar(VOCAB_HOJAS, 6);
+            let h = encabezadoHojaInfantil(4, "Colorea el correcto 🖍️", "Colorea el dibujo que corresponde a la frase en Poqomam.");
+            sel.forEach((p, i) => {
+                const otros = tomar(VOCAB_HOJAS.filter(x => x.poq !== p.poq), 2);
+                const opciones = revolver([p, ...otros]);
+                h += `<div class="hoja-pregunta"><span class="num">${i+1}</span><strong style="font-size:18px; color:#8A2BE2;">${p.poq}</strong><div class="hoja-opciones" style="grid-template-columns: 1fr 1fr 1fr; text-align:center;">${opciones.map(o => `<div style="border:3px dashed #a78bfa; border-radius:12px; padding:10px; background:#faf5ff;"><div style="font-size:40px;">${dibujoDe(o.sustantivo)}</div><div style="font-size:11px; color:#6d28d9; font-weight:700;">${o.es}</div></div>`).join("")}</div></div>`;
+            });
+            return h + pieHojaInfantil(4);
+        }
+
+        /* HOJA 5 — SOPA DE LETRAS */
+        function hoja5() {
+            const palabras = tomar(VOCAB_HOJAS.filter(p => p.adjetivo.replace(/[^a-z]/gi,"").length >= 3 && p.adjetivo.replace(/[^a-z]/gi,"").length <= 5), 5)
+                .map(p => p.adjetivo.toUpperCase());
+            const tamaño = 10;
+            const grid = Array.from({length: tamaño}, () => Array(tamaño).fill(""));
+            const colocadas = [];
+            palabras.forEach(poq => {
+                let ok = false, intentos = 0;
+                while (!ok && intentos < 60) {
+                    intentos++;
+                    const dir = Math.random() < 0.5 ? "H" : "V";
+                    const f = Math.floor(Math.random() * tamaño);
+                    const c = Math.floor(Math.random() * tamaño);
+                    if (dir === "H" && c + poq.length <= tamaño) {
+                        let libre = true;
+                        for (let k = 0; k < poq.length; k++) if (grid[f][c+k] && grid[f][c+k] !== poq[k]) libre = false;
+                        if (libre) { for (let k = 0; k < poq.length; k++) grid[f][c+k] = poq[k]; colocadas.push(poq); ok = true; }
+                    } else if (dir === "V" && f + poq.length <= tamaño) {
+                        let libre = true;
+                        for (let k = 0; k < poq.length; k++) if (grid[f+k][c] && grid[f+k][c] !== poq[k]) libre = false;
+                        if (libre) { for (let k = 0; k < poq.length; k++) grid[f+k][c] = poq[k]; colocadas.push(poq); ok = true; }
+                    }
+                }
+            });
+            const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            for (let f = 0; f < tamaño; f++) for (let c = 0; c < tamaño; c++) if (!grid[f][c]) grid[f][c] = letras[Math.floor(Math.random()*letras.length)];
+
+            let h = encabezadoHojaInfantil(5, "Sopa de letras 🔍", "Busca los adjetivos escondidos. ¡Los tienes en las tarjetas de abajo!");
+            h += `<div class="hoja-seccion"><div class="sopa-grid">`;
+            for (let f = 0; f < tamaño; f++) for (let c = 0; c < tamaño; c++) h += `<div>${grid[f][c]}</div>`;
+            h += `</div><div class="sopa-palabras">${colocadas.map(p => `<span>🔎 ${p}</span>`).join("")}</div></div>`;
+            return h + pieHojaInfantil(5);
+        }
+
+        /* HOJA 6 — COMPLETA LA PALABRA */
+        function hoja6() {
+            const sel = tomar(VOCAB_HOJAS, 6);
+            let h = encabezadoHojaInfantil(6, "Completa la frase ✏️", "Escribe el adjetivo que falta en cada frase.");
+            const banco = tomar(VOCAB_HOJAS.map(x => x.adjetivo), 6);
+            h += `<div class="hoja-seccion"><div style="background:#FFF8E7; border:3px dashed #FF9800; padding:10px; border-radius:10px; text-align:center; font-weight:800; margin-bottom:14px;">📦 Palabras: ${banco.map(b => `<span style="margin:0 6px;">${b}</span>`).join("")}</div>`;
+            sel.forEach((p, i) => {
+                h += `<div class="hoja-pregunta"><span class="num">${i+1}</span><span class="emoji-p">${dibujoDe(p.sustantivo)}</span><strong>______ ${p.sustantivo}</strong> <span style="color:#555;">(${p.es})</span><div class="hoja-linea"></div></div>`;
+            });
+            h += `</div>`;
+            return h + pieHojaInfantil(6);
+        }
+
+        /* HOJA 7 — ¿BIEN O MAL? */
+        function hoja7() {
+            const sel = tomar(VOCAB_HOJAS, 6);
+            let h = encabezadoHojaInfantil(7, "¿Está bien o mal? 🤔", "Si la frase está BIEN, marca ✅. Si está MAL, marca ❌.");
+            h += `<div class="hoja-seccion"><div class="vf-lista">`;
+            sel.forEach((p, i) => {
+                const bien = Math.random() < 0.5;
+                const poqMostrada = bien ? p.poq : `${tomar(VOCAB_HOJAS.filter(x => x.adjetivo !== p.adjetivo).map(x => x.adjetivo), 1)[0]} ${p.sustantivo}`;
+                h += `<div class="vf-item"><span class="emoji-vf">${dibujoDe(p.sustantivo)}</span><div class="texto-vf">${i+1}. <strong>${p.es}</strong> = <span style="color:#8A2BE2;">${poqMostrada}</span></div><div class="cajas"><div class="caja-v">V</div><div class="caja-f">F</div></div></div>`;
+            });
+            return h + `</div></div>` + pieHojaInfantil(7);
+        }
+
+        /* HOJA 8 — PINTA LOS COLORES */
+        function hoja8() {
+            const colores = [
+                {nombre:"rojo", poq:"qaaq"},
+                {nombre:"verde", poq:"rax"},
+                {nombre:"amarillo", poq:"q'an"},
+                {nombre:"negro", poq:"xuul"},
+                {nombre:"blanco", poq:"saq"},
+                {nombre:"gris", poq:"chaj"}
+            ];
+            let h = encabezadoHojaInfantil(8, "Pinta los colores 🎨", "Pinta cada círculo con el color que dice la palabra en Poqomam.");
+            h += `<div class="hoja-seccion"><div class="colorear-grid">`;
+            colores.forEach(c => {
+                h += `<div class="colorear-item"><div class="circulo-color"></div><div class="nombre-color">${c.nombre}</div><div style="font-size:14px; color:#8A2BE2; font-weight:900;">${c.poq}</div></div>`;
+            });
+            return h + `</div></div>` + pieHojaInfantil(8);
+        }
+
+        /* HOJA 9 — DIBUJA Y ESCRIBE */
+        function hoja9() {
+            const sel = tomar(VOCAB_HOJAS, 4);
+            let h = encabezadoHojaInfantil(9, "Dibuja y escribe 🎨✍️", "Dibuja lo que dice la frase y escribe su nombre en Poqomam.");
+            h += `<div class="hoja-seccion"><div class="contar-grid">`;
+            sel.forEach((p, i) => {
+                h += `<div class="contar-item"><div class="emoji-c">${dibujoDe(p.sustantivo)}</div><div class="nombre-c">${i+1}. ${p.es}</div><div class="caja-dibujo"></div><div style="margin-top:8px; font-size:13px; font-weight:800;">Escribe en Poqomam:</div><div style="border-bottom:3px dotted #8A2BE2; height:26px; margin-top:4px;"></div></div>`;
+            });
+            return h + `</div></div>` + pieHojaInfantil(9);
+        }
+
+        /* HOJA 10 — REPASO DIVERTIDO */
+        function hoja10() {
+            const sel = tomar(VOCAB_HOJAS, 6);
+            let h = encabezadoHojaInfantil(10, "¡Repaso divertido! 🎉", "Completa las 3 actividades. ¡Tú puedes! 💪");
+            h += `<div class="hoja-seccion"><h3>1️⃣ Une con una línea</h3>`;
+            sel.slice(0, 3).forEach((p, i) => {
+                h += `<div class="hoja-pregunta"><span class="num">${i+1}</span><span class="emoji-p">${dibujoDe(p.sustantivo)}</span><strong>${p.es}</strong><div class="hoja-linea"></div></div>`;
+            });
+            h += `</div><div class="hoja-seccion"><h3>2️⃣ Escribe la frase</h3>`;
+            sel.slice(3, 5).forEach((p, i) => {
+                h += `<div class="hoja-pregunta"><span class="num">${i+4}</span><span class="emoji-p">${dibujoDe(p.sustantivo)}</span><strong>${p.es}</strong><div class="hoja-linea"></div></div>`;
+            });
+            h += `</div><div class="hoja-seccion"><h3>3️⃣ Dibuja lo que dice</h3>`;
+            sel.slice(5, 6).forEach((p) => {
+                h += `<div class="contar-item"><div class="emoji-c">${dibujoDe(p.sustantivo)}</div><div class="nombre-c">${p.es} → ${p.poq}</div><div class="caja-dibujo"></div></div>`;
+            });
+            h += `</div>`;
+            return h + pieHojaInfantil(10);
+        }
+
+        const generadoresHojas = { 1: hoja1, 2: hoja2, 3: hoja3, 4: hoja4, 5: hoja5, 6: hoja6, 7: hoja7, 8: hoja8, 9: hoja9, 10: hoja10 };
+        const titulosHojas = { 1: "Mira el dibujo", 2: "Une con una línea", 3: "Escribe la frase", 4: "Colorea el correcto", 5: "Sopa de letras", 6: "Completa la frase", 7: "¿Bien o mal?", 8: "Pinta los colores", 9: "Dibuja y escribe", 10: "Repaso divertido" };
+
+        function abrirModalPDFs() {
+            const cont = document.getElementById("hojasLista");
+            cont.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "hoja-wrapper";
+                wrapper.innerHTML = `<h3>📄 Hoja ${i} · ${titulosHojas[i]}</h3>
+                    <div class="hoja-acciones">
+                        <button class="btn-pdf" onclick="descargarHoja(${i})">⬇️ Descargar PDF</button>
+                        <button class="btn-print" onclick="imprimirHoja(${i})">🖨️ Imprimir</button>
+                    </div>
+                    <div class="hoja-scroll"><div class="hoja-carta" id="hojaCarta${i}">${generadoresHojas[i]()}</div></div>`;
+                cont.appendChild(wrapper);
+            }
+            abrirModal("modalPDFs");
+        }
+
+        function descargarHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const nombre = "Hoja" + n + "_Poqomam_Bloque3.pdf";
+            const opciones = { margin: 0, filename: nombre, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' }, jsPDF: { unit: 'cm', format: 'letter', orientation: 'portrait' } };
+            html2pdf().set(opciones).from(el).save();
+        }
+
+        function imprimirHoja(n) {
+            const el = document.getElementById("hojaCarta" + n);
+            if (!el) return;
+            const ventana = window.open('', '', 'width=900,height=1200');
+            ventana.document.write('<html><head><title>Hoja ' + n + '</title>');
+            ventana.document.write('<style>body{margin:0;} ' + Array.from(document.styleSheets).map(s => { try { return Array.from(s.cssRules).map(r => r.cssText).join(''); } catch(e){ return ''; } }).join('') + '</style>');
+            ventana.document.write('</head><body>' + el.outerHTML + '</body></html>');
+            ventana.document.close();
+            ventana.focus();
+            setTimeout(() => { ventana.print(); ventana.close(); }, 400);
+        }
+    </script>
+</body>
+</html>
